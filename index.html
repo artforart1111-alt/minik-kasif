@@ -1,25 +1,16 @@
 <!DOCTYPE html>
 <html lang="tr">
 <head>
-  <link rel="manifest" href="./manifest.json" />
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Little Explorer • Minik Kaşif</title>
+  <title>Minik Kaşif • Little Explorer</title>
+  <link rel="manifest" href="./manifest.json" />
   <style>
     :root {
-      --bg-grad: linear-gradient(180deg, #e0f2fe 0%, #f0fdf4 52%, #fef9c3 100%);
-      --surface: #ffffff;
-      --surface-soft: #f8fafc;
-      --ink: #0f172a;
+      --card-bg: rgba(255, 255, 255, 0.96);
+      --ink: #1e293b;
       --muted: #475569;
-      --primary: #0284c7;
-      --primary-dark: #0369a1;
-      --gold: #eab308;
-      --gold-dark: #ca8a04;
-      --success: #16a34a;
-      --danger: #dc2626;
-      --border: #e2e8f0;
-      --shadow: 0 10px 25px rgba(15, 23, 42, 0.08);
+      --shadow: 0 12px 28px rgba(15, 23, 42, 0.16);
     }
 
     * {
@@ -33,7 +24,7 @@
       padding: 0;
       min-height: 100%;
       background: #0f172a;
-      font-family: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+      font-family: "Nunito", "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
       color: var(--ink);
       display: flex;
       justify-content: center;
@@ -43,28 +34,236 @@
       width: 100%;
       max-width: 440px;
       min-height: 100dvh;
-      background: var(--bg-grad);
-      display: flex;
-      flex-direction: column;
-      padding: 12px 14px 18px;
-      gap: 10px;
+      background: linear-gradient(180deg, #38bdf8 0%, #7dd3fc 42%, #bbf7d0 74%, #86efac 100%);
       position: relative;
-      box-shadow: 0 0 50px rgba(0, 0, 0, 0.45);
-    }
-
-    .card-panel {
-      background: rgba(255, 255, 255, 0.94);
-      backdrop-filter: blur(8px);
-      border: 1px solid rgba(255, 255, 255, 0.9);
-      border-radius: 22px;
-      box-shadow: var(--shadow);
-    }
-
-    .hud {
-      padding: 10px 12px;
+      overflow: hidden;
       display: flex;
       flex-direction: column;
-      gap: 8px;
+      box-shadow: 0 0 55px rgba(0, 0, 0, 0.55);
+    }
+
+    .splash-custom-bg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    .screen {
+      position: relative;
+      z-index: 1;
+      flex: 1;
+      display: none;
+      flex-direction: column;
+      padding: 14px 14px 18px;
+      gap: 10px;
+    }
+
+    .screen.active {
+      display: flex;
+    }
+
+    /* ================= GİRİŞ EKRANI ================= */
+    .splash-screen {
+      justify-content: space-between;
+      align-items: center;
+      text-align: center;
+      background: radial-gradient(circle at 50% 24%, rgba(255, 255, 255, 0.35), transparent 65%);
+    }
+
+    .wood-sign {
+      margin-top: 6px;
+      background: linear-gradient(180deg, #d97706 0%, #b45309 100%);
+      border: 4px solid #78350f;
+      border-radius: 26px;
+      padding: 13px 22px 15px;
+      box-shadow: 0 8px 0 #78350f, 0 14px 24px rgba(0, 0, 0, 0.22);
+      width: 94%;
+    }
+
+    .sign-top {
+      display: inline-block;
+      background: #0284c7;
+      color: #ffffff;
+      font-size: 1.25rem;
+      font-weight: 900;
+      padding: 2px 18px;
+      border-radius: 999px;
+      border: 3px solid #ffffff;
+      box-shadow: 0 4px 0 #0369a1;
+      margin-bottom: 4px;
+    }
+
+    .sign-main {
+      margin: 0;
+      font-size: clamp(1.75rem, 6.8vw, 2.45rem);
+      font-weight: 900;
+      color: #fde047;
+      text-shadow: 0 4px 0 #78350f, 0 0 12px rgba(254, 240, 138, 0.55);
+      line-height: 1.08;
+    }
+
+    .sign-sub {
+      margin-top: 6px;
+      background: #fef3c7;
+      color: #78350f;
+      font-size: 0.82rem;
+      font-weight: 900;
+      padding: 4px 14px;
+      border-radius: 999px;
+      display: inline-block;
+      border: 2px solid #d97706;
+    }
+
+    .mascot-stage {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+    }
+
+    .mascot-circle {
+      width: 158px;
+      height: 158px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 30%, #ffffff, #e0f2fe);
+      border: 5px solid #facc15;
+      box-shadow: 0 12px 26px rgba(15, 23, 42, 0.22);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .mascot-circle img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .lang-board {
+      width: 100%;
+      background: linear-gradient(180deg, #fde68a 0%, #fcd34d 100%);
+      border: 3px solid #b45309;
+      border-radius: 22px;
+      padding: 9px 10px 11px;
+      box-shadow: 0 6px 0 #92400e;
+    }
+
+    .lang-board-title {
+      display: inline-block;
+      background: #d97706;
+      color: #ffffff;
+      font-size: 0.82rem;
+      font-weight: 900;
+      padding: 3px 14px;
+      border-radius: 999px;
+      border: 2px solid #78350f;
+      margin-bottom: 8px;
+    }
+
+    .lang-grid {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 6px;
+    }
+
+    .lang-pill {
+      background: #ffffff;
+      border: 2.5px solid #cbd5e1;
+      border-radius: 14px;
+      padding: 5px 2px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      cursor: pointer;
+      font-weight: 900;
+      font-size: 0.72rem;
+      color: #1e293b;
+      transition: transform 0.1s ease;
+    }
+
+    .lang-pill span:first-child {
+      font-size: 1.15rem;
+      line-height: 1;
+    }
+
+    .lang-pill.active {
+      border-color: #ef4444;
+      background: #fef9c3;
+      box-shadow: 0 0 0 2px #facc15;
+      transform: scale(1.04);
+    }
+
+    .splash-actions {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: 2px;
+    }
+
+    .round-icon-btn {
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      border: 3px solid #ffffff;
+      background: linear-gradient(180deg, #a855f7, #7e22ce);
+      color: #ffffff;
+      font-size: 1.35rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: 0 5px 0 #581c87;
+      flex-shrink: 0;
+    }
+
+    .round-icon-btn:active {
+      transform: translateY(2px);
+      box-shadow: 0 3px 0 #581c87;
+    }
+
+    .start-btn {
+      flex: 1;
+      height: 58px;
+      border-radius: 999px;
+      border: 4px solid #facc15;
+      background: linear-gradient(180deg, #4ade80 0%, #16a34a 100%);
+      color: #ffffff;
+      font-size: 1.45rem;
+      font-weight: 900;
+      letter-spacing: 0.02em;
+      text-shadow: 0 3px 0 #14532d;
+      box-shadow: 0 6px 0 #15803d, 0 10px 20px rgba(0, 0, 0, 0.2);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    .start-btn:active {
+      transform: translateY(3px);
+      box-shadow: 0 3px 0 #15803d;
+    }
+
+    /* ================= OYUN EKRANI ================= */
+    .hud-panel {
+      background: var(--card-bg);
+      border-radius: 20px;
+      padding: 9px 11px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
     }
 
     .hud-row {
@@ -72,40 +271,38 @@
       align-items: center;
       justify-content: space-between;
       gap: 6px;
-      flex-wrap: wrap;
     }
 
-    .stat-chip {
-      background: var(--surface-soft);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 6px 9px;
+    .chip {
+      background: #f8fafc;
+      border: 1.5px solid #e2e8f0;
+      border-radius: 13px;
+      padding: 5px 9px;
       font-size: 0.82rem;
-      font-weight: 800;
+      font-weight: 900;
       display: inline-flex;
       align-items: center;
       gap: 4px;
     }
 
-    .chest-wrap {
+    .chest-box {
+      flex: 1;
+      background: #fefce8;
+      border: 1.5px solid #fde047;
+      border-radius: 13px;
+      padding: 5px 9px;
+      font-size: 0.8rem;
+      font-weight: 900;
       display: flex;
       align-items: center;
-      gap: 6px;
-      background: #fefce8;
-      border: 1px solid #fef08a;
-      border-radius: 14px;
-      padding: 6px 9px;
-      font-size: 0.8rem;
-      font-weight: 800;
-      flex: 1;
-      min-width: 112px;
       justify-content: flex-end;
+      gap: 6px;
     }
 
-    .chest-track {
-      width: 50px;
+    .chest-bar {
+      width: 52px;
       height: 9px;
-      background: #fde68a;
+      background: #fef08a;
       border-radius: 999px;
       overflow: hidden;
     }
@@ -117,63 +314,65 @@
       transition: width 0.25s ease;
     }
 
-    .ctrl-btn, .lang-select {
-      background: var(--surface-soft);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 6px 8px;
+    .mini-btn {
+      background: #f1f5f9;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 11px;
+      padding: 5px 8px;
       font-size: 0.76rem;
       font-weight: 800;
       color: var(--ink);
       cursor: pointer;
     }
 
-    .ctrl-btn:active {
+    .mini-btn:active {
       transform: scale(0.96);
     }
 
-    .levels-bar {
-      padding: 8px 10px;
+    .levels-strip {
+      background: var(--card-bg);
+      border-radius: 18px;
+      padding: 7px 9px;
+      box-shadow: var(--shadow);
       display: flex;
-      gap: 7px;
+      gap: 6px;
       overflow-x: auto;
       scrollbar-width: none;
     }
 
-    .levels-bar::-webkit-scrollbar {
+    .levels-strip::-webkit-scrollbar {
       display: none;
     }
 
-    .lvl-chip {
+    .lvl-btn {
       flex: 0 0 auto;
-      padding: 7px 10px;
-      border-radius: 14px;
-      border: 1.5px solid var(--border);
+      border-radius: 13px;
+      border: 2px solid #e2e8f0;
       background: #ffffff;
+      padding: 6px 10px;
       font-size: 0.76rem;
-      font-weight: 800;
+      font-weight: 900;
       cursor: pointer;
       display: flex;
       align-items: center;
       gap: 4px;
     }
 
-    .lvl-chip.active {
-      border-color: var(--primary);
+    .lvl-btn.active {
+      border-color: #0284c7;
       background: #e0f2fe;
-      color: var(--primary-dark);
+      color: #0369a1;
     }
 
-    .lvl-chip.done {
-      border-color: #86efac;
+    .lvl-btn.done {
+      border-color: #4ade80;
       background: #f0fdf4;
       color: #166534;
     }
 
-    .lvl-chip.locked {
+    .lvl-btn.locked {
       background: #f1f5f9;
       color: #94a3b8;
-      border-color: #e2e8f0;
       cursor: not-allowed;
     }
 
@@ -187,243 +386,295 @@
       animation: shake 0.28s ease;
     }
 
-    .play-area {
+    .arena {
       flex: 1;
-      padding: 14px;
+      background: var(--card-bg);
+      border-radius: 24px;
+      padding: 13px 12px;
+      box-shadow: var(--shadow);
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: 12px;
-    }
-
-    .q-header {
-      text-align: center;
-    }
-
-    .q-badge {
-      display: inline-block;
-      font-size: 0.73rem;
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 0.03em;
-      color: var(--primary-dark);
-      background: #e0f2fe;
-      padding: 4px 10px;
-      border-radius: 999px;
-      margin-bottom: 6px;
-    }
-
-    .q-title {
-      margin: 0;
-      font-size: 1.2rem;
-      font-weight: 900;
-      line-height: 1.25;
-    }
-
-    .q-sub {
-      margin-top: 4px;
-      font-size: 0.78rem;
-      font-weight: 700;
-      color: var(--muted);
-    }
-
-    .target-box {
-      background: linear-gradient(180deg, #f8fafc 0%, #eff6ff 100%);
-      border: 2px solid #bfdbfe;
-      border-radius: 22px;
-      padding: 16px 12px;
-      min-height: 166px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      touch-action: none;
-      position: relative;
-    }
-
-    .target-box.draggable {
-      cursor: grab;
-    }
-
-    .target-label {
-      font-size: 1.02rem;
-      font-weight: 900;
-      color: #1e293b;
-    }
-
-    .target-hint {
-      font-size: 0.73rem;
-      font-weight: 800;
-      color: var(--primary-dark);
-      background: #dbeafe;
-      padding: 3px 9px;
-      border-radius: 999px;
-    }
-
-    .choices-col {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: 9px;
     }
 
-    .choice-tile {
-      background: #ffffff;
-      border: 2px solid var(--border);
-      border-radius: 20px;
-      padding: 12px 6px;
-      min-height: 122px;
+    .arena-head {
+      text-align: center;
+    }
+
+    .lvl-tag {
+      display: inline-block;
+      background: #e0f2fe;
+      color: #0369a1;
+      font-size: 0.74rem;
+      font-weight: 900;
+      padding: 4px 11px;
+      border-radius: 999px;
+      margin-bottom: 4px;
+    }
+
+    .q-heading {
+      margin: 0;
+      font-size: 1.12rem;
+      font-weight: 900;
+      line-height: 1.24;
+    }
+
+    .q-progress {
+      margin-top: 3px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      color: var(--muted);
+    }
+
+    /* Üst Hedef Yuva */
+    .drop-zone {
+      background: linear-gradient(180deg, #eff6ff 0%, #dbeafe 100%);
+      border: 3px dashed #3b82f6;
+      border-radius: 24px;
+      min-height: 168px;
+      padding: 12px;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
       gap: 6px;
-      cursor: pointer;
-      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.05);
-      transition: transform 0.12s ease, border-color 0.14s ease;
+      transition: transform 0.15s ease, border-color 0.15s ease, background 0.15s ease;
     }
 
-    .choice-tile:active {
-      transform: scale(0.96);
+    .drop-zone.hover {
+      transform: scale(1.04);
+      border-style: solid;
+      border-color: #eab308;
+      background: #fef9c3;
     }
 
-    .choice-tile.drag-over {
-      border-color: var(--gold);
-      background: #fefce8;
-      transform: scale(1.03);
+    .drop-zone.matched {
+      border-style: solid;
+      border-color: #16a34a;
+      background: #dcfce7;
     }
 
-    .choice-tile.ok {
-      border-color: var(--success) !important;
-      background: #f0fdf4 !important;
+    .drop-visual {
+      width: 102px;
+      height: 102px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
     }
 
-    .choice-tile.no {
-      border-color: var(--danger) !important;
-      background: #fef2f2 !important;
+    .drop-visual img,
+    .drop-visual svg {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
     }
 
-    .choice-name {
-      font-size: 0.82rem;
-      font-weight: 800;
+    .drop-visual.silhouette img,
+    .drop-visual.silhouette svg {
+      filter: brightness(0) opacity(0.76);
+    }
+
+    .drop-title {
+      font-size: 1.02rem;
+      font-weight: 900;
+      color: #1e3a8a;
       text-align: center;
-      line-height: 1.2;
     }
 
-    .bottom-bar {
+    .drop-sub {
+      font-size: 0.73rem;
+      font-weight: 800;
+      color: #0369a1;
+      background: rgba(255, 255, 255, 0.88);
+      padding: 3px 10px;
+      border-radius: 999px;
+      text-align: center;
+    }
+
+    /* Alt 3 Sürüklenebilir Kart */
+    .cards-row {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 9px;
+    }
+
+    .drag-card {
+      background: #ffffff;
+      border: 2.5px solid #cbd5e1;
+      border-radius: 20px;
+      min-height: 128px;
+      padding: 10px 6px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      cursor: grab;
+      touch-action: none;
+      box-shadow: 0 5px 12px rgba(15, 23, 42, 0.08);
+      transition: border-color 0.15s ease, background 0.15s ease;
+      position: relative;
+    }
+
+    .drag-card:active {
+      cursor: grabbing;
+    }
+
+    .drag-card.dragging {
+      z-index: 30;
+      border-color: #0284c7;
+      box-shadow: 0 14px 26px rgba(15, 23, 42, 0.24);
+    }
+
+    .drag-card.ok {
+      border-color: #16a34a;
+      background: #f0fdf4;
+    }
+
+    .drag-card.no {
+      border-color: #ef4444;
+      background: #fef2f2;
+    }
+
+    .card-art {
+      width: 68px;
+      height: 68px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      pointer-events: none;
+    }
+
+    .card-art img,
+    .card-art svg {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+
+    .card-label {
+      font-size: 0.8rem;
+      font-weight: 900;
+      text-align: center;
+      line-height: 1.15;
+      pointer-events: none;
+    }
+
+    .arena-foot {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 8px;
-      padding-top: 4px;
     }
 
-    .trophy-line {
+    .rewards-bar {
       font-size: 0.78rem;
-      font-weight: 800;
+      font-weight: 900;
       color: #78350f;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
     }
 
-    .btn-main {
+    .action-btn {
       background: linear-gradient(180deg, #0ea5e9, #0284c7);
       color: #ffffff;
       border: none;
-      border-radius: 14px;
-      padding: 10px 14px;
-      font-size: 0.84rem;
-      font-weight: 800;
+      border-radius: 13px;
+      padding: 9px 13px;
+      font-size: 0.82rem;
+      font-weight: 900;
       cursor: pointer;
-      box-shadow: 0 4px 0 var(--primary-dark);
+      box-shadow: 0 4px 0 #0369a1;
       flex-shrink: 0;
     }
 
-    .btn-main:active {
+    .action-btn:active {
       transform: translateY(2px);
-      box-shadow: 0 2px 0 var(--primary-dark);
+      box-shadow: 0 2px 0 #0369a1;
     }
 
-    .toast-banner {
+    /* Bildirim (Övgü / Sandık) */
+    .toast {
       position: fixed;
-      top: 22%;
+      top: 21%;
       left: 50%;
-      transform: translate(-50%, -50%) scale(0.9);
+      transform: translate(-50%, -50%) scale(0.84);
       background: #ffffff;
-      border: 3px solid var(--success);
-      border-radius: 22px;
-      padding: 14px 20px;
+      border: 3.5px solid #16a34a;
+      border-radius: 24px;
+      padding: 13px 18px;
       text-align: center;
       box-shadow: 0 18px 36px rgba(15, 23, 42, 0.25);
-      z-index: 40;
+      z-index: 50;
       opacity: 0;
       pointer-events: none;
-      transition: opacity 0.18s ease, transform 0.2s ease;
-      width: min(86vw, 360px);
+      transition: opacity 0.16s ease, transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1);
+      width: min(86vw, 350px);
     }
 
-    .toast-banner.show {
+    .toast.show {
       opacity: 1;
       transform: translate(-50%, -50%) scale(1);
     }
 
-    .toast-banner.gold {
-      border-color: var(--gold-dark);
+    .toast.gold {
+      border-color: #ca8a04;
       background: #fffbeb;
     }
 
-    .toast-banner h3 {
-      margin: 0 0 4px;
-      font-size: 1.15rem;
+    .toast h3 {
+      margin: 0 0 3px;
+      font-size: 1.22rem;
       color: #15803d;
     }
 
-    .toast-banner.gold h3 {
+    .toast.gold h3 {
       color: #b45309;
     }
 
-    .toast-banner p {
+    .toast p {
       margin: 0;
-      font-size: 0.88rem;
+      font-size: 0.86rem;
       font-weight: 800;
       color: #334155;
     }
 
-    .modal-bg {
+    .modal-mask {
       position: fixed;
       inset: 0;
-      background: rgba(15, 23, 42, 0.6);
+      background: rgba(15, 23, 42, 0.62);
       display: none;
       align-items: center;
       justify-content: center;
       padding: 18px;
-      z-index: 50;
+      z-index: 60;
     }
 
-    .modal-bg.open {
+    .modal-mask.open {
       display: flex;
     }
 
-    .modal-box {
+    .modal-card {
       background: #ffffff;
       border-radius: 24px;
       padding: 22px;
-      width: min(100%, 360px);
+      width: min(100%, 350px);
       text-align: center;
       box-shadow: 0 20px 45px rgba(0, 0, 0, 0.3);
     }
 
-    .modal-box h2 {
-      margin: 0 0 8px;
+    .modal-card h2 {
+      margin: 6px 0 8px;
       font-size: 1.3rem;
     }
 
-    .modal-box p {
+    .modal-card p {
       margin: 0 0 16px;
       font-size: 0.92rem;
-      color: var(--muted);
       font-weight: 700;
+      color: var(--muted);
     }
 
     .confetti {
@@ -431,13 +682,13 @@
       width: 10px;
       height: 10px;
       top: -16px;
-      z-index: 60;
+      z-index: 70;
       pointer-events: none;
       border-radius: 2px;
-      animation: drop linear forwards;
+      animation: fall linear forwards;
     }
 
-    @keyframes drop {
+    @keyframes fall {
       to {
         transform: translateY(105vh) rotate(600deg);
         opacity: 0.85;
@@ -447,1252 +698,1309 @@
 </head>
 <body>
   <div class="phone-frame">
-    <header class="card-panel hud">
-      <div class="hud-row">
-        <div class="stat-chip">
-          <span id="heartsIcons">❤️❤️❤️</span>
-          <span id="livesNum">3</span>
+    <!-- İsteğe bağlı harici giriş arka planı -->
+    <img id="splashBgImg" class="splash-custom-bg" src="./assets/splash-bg.png" alt="" onerror="this.style.display='none'" />
+
+    <!-- 1. GİRİŞ EKRANI -->
+    <section class="screen splash-screen active" id="splashScreen">
+      <div class="wood-sign">
+        <div class="sign-top" id="splashTop">Minik</div>
+        <h1 class="sign-main" id="splashMain">Kaşif</h1>
+        <div class="sign-sub" id="splashSub">Keşfet • Öğren • Eğlen</div>
+      </div>
+
+      <div class="mascot-stage">
+        <div class="mascot-circle">
+          <img src="./assets/mascot.png" alt="Minik Kaşif" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
+          <svg viewBox="0 0 160 160" width="140" height="140" style="display:none;" aria-hidden="true">
+            <circle cx="80" cy="86" r="46" fill="#94a3b8"/>
+            <circle cx="34" cy="78" r="22" fill="#94a3b8"/>
+            <circle cx="34" cy="78" r="13" fill="#fda4af"/>
+            <circle cx="126" cy="78" r="22" fill="#94a3b8"/>
+            <circle cx="126" cy="78" r="13" fill="#fda4af"/>
+            <ellipse cx="80" cy="44" rx="44" ry="14" fill="#d97706"/>
+            <path d="M50 44 C50 22, 110 22, 110 44 Z" fill="#f59e0b"/>
+            <circle cx="80" cy="34" r="8" fill="#fef08a" stroke="#92400e" stroke-width="2"/>
+            <circle cx="64" cy="78" r="7" fill="#0f172a"/>
+            <circle cx="66" cy="76" r="2.5" fill="#ffffff"/>
+            <circle cx="96" cy="78" r="7" fill="#0f172a"/>
+            <circle cx="98" cy="76" r="2.5" fill="#ffffff"/>
+            <path d="M74 92 Q80 116 96 106" fill="none" stroke="#64748b" stroke-width="12" stroke-linecap="round"/>
+            <path d="M68 112 Q80 122 92 112" fill="none" stroke="#be123c" stroke-width="4" stroke-linecap="round"/>
+          </svg>
         </div>
-        <div class="stat-chip">
-          <span>⭐</span>
-          <span id="starsNum">0</span>
+      </div>
+
+      <div class="lang-board">
+        <div class="lang-board-title" id="langBoardTitle">Dil Seçin</div>
+        <div class="lang-grid" id="langGrid"></div>
+      </div>
+
+      <div class="splash-actions">
+        <button class="round-icon-btn" id="splashResetBtn" type="button">⚙️</button>
+        <button class="start-btn" id="startBtn" type="button">
+          <span>▶</span>
+          <span id="startBtnText">Başlat</span>
+        </button>
+        <button class="round-icon-btn" id="splashSoundBtn" type="button">🔊</button>
+      </div>
+    </section>
+
+    <!-- 2. OYUN EKRANI -->
+    <section class="screen" id="gameScreen">
+      <header class="hud-panel">
+        <div class="hud-row">
+          <div class="chip">
+            <span id="heartsView">❤️❤️❤️</span>
+            <span id="livesView">3</span>
+          </div>
+          <div class="chip">
+            <span>⭐</span>
+            <span id="starsView">0</span>
+          </div>
+          <div class="chest-box">
+            <span>🧰</span>
+            <div class="chest-bar"><div class="chest-fill" id="chestFill"></div></div>
+            <span id="chestText">0/10</span>
+          </div>
         </div>
-        <div class="chest-wrap">
-          <span>🧰</span>
-          <div class="chest-track"><div class="chest-fill" id="chestBar"></div></div>
-          <span id="chestTxt">0/10</span>
+        <div class="hud-row">
+          <button class="mini-btn" id="homeBtn" type="button"></button>
+          <button class="mini-btn" id="soundBtn" type="button"></button>
+          <button class="mini-btn" id="speakBtn" type="button"></button>
+          <button class="mini-btn" id="restartLvlBtn" type="button"></button>
         </div>
-      </div>
-      <div class="hud-row">
-        <select class="lang-select" id="langSelect" aria-label="Language / Dil">
-          <option value="tr">🇹🇷 Türkçe</option>
-          <option value="en">🇬🇧 English</option>
-          <option value="de">🇩🇪 Deutsch</option>
-          <option value="es">🇪🇸 Español</option>
-          <option value="zh">🇨🇳 中文</option>
-          <option value="hi">🇮🇳 हिन्दी</option>
-          <option value="ru">🇷🇺 Русский</option>
-          <option value="it">🇮🇹 Italiano</option>
-          <option value="fr">🇫🇷 Français</option>
-        </select>
-        <button class="ctrl-btn" id="btnSound" type="button">🔊</button>
-        <button class="ctrl-btn" id="btnSpeak" type="button">🗣️</button>
-        <button class="ctrl-btn" id="btnReset" type="button">🔄</button>
-      </div>
-    </header>
+      </header>
 
-    <nav class="card-panel levels-bar" id="levelsBar"></nav>
+      <nav class="levels-strip" id="levelsStrip" aria-label="Levels"></nav>
 
-    <main class="card-panel play-area">
-      <div class="q-header">
-        <div class="q-badge" id="lvlBadge"></div>
-        <h1 class="q-title" id="qTitle"></h1>
-        <div class="q-sub" id="qSub"></div>
-      </div>
+      <main class="arena">
+        <div class="arena-head">
+          <div class="lvl-tag" id="lvlTag"></div>
+          <h2 class="q-heading" id="qHeading"></h2>
+          <div class="q-progress" id="qProgress"></div>
+        </div>
 
-      <div class="target-box" id="targetBox">
-        <div id="targetArt"></div>
-        <div class="target-label" id="targetLabel"></div>
-        <div class="target-hint" id="targetHint"></div>
-      </div>
+        <div class="drop-zone" id="dropZone">
+          <div class="drop-visual" id="dropVisual"></div>
+          <div class="drop-title" id="dropTitle"></div>
+          <div class="drop-sub" id="dropSub"></div>
+        </div>
 
-      <div class="choices-col" id="choicesCol"></div>
+        <div class="cards-row" id="cardsRow"></div>
 
-      <div class="bottom-bar">
-        <div class="trophy-line" id="trophyLine"></div>
-        <button class="btn-main" id="btnRestartLevel" type="button"></button>
-      </div>
-    </main>
+        <div class="arena-foot">
+          <div class="rewards-bar" id="rewardsBar"></div>
+          <button class="action-btn" id="skipBtn" type="button"></button>
+        </div>
+      </main>
+    </section>
   </div>
 
-  <div class="toast-banner" id="toastBanner">
+  <div class="toast" id="toastBox">
     <h3 id="toastTitle"></h3>
     <p id="toastSub"></p>
   </div>
 
-  <div class="modal-bg" id="modalBg">
-    <div class="modal-box">
-      <div id="mEmoji" style="font-size:2.8rem; margin-bottom:6px;">🌟</div>
-      <h2 id="mTitle"></h2>
-      <p id="mDesc"></p>
-      <button class="btn-main" id="mBtn" type="button"></button>
+  <div class="modal-mask" id="modalMask">
+    <div class="modal-card">
+      <div id="modalIcon" style="font-size:2.8rem;">🌟</div>
+      <h2 id="modalTitle"></h2>
+      <p id="modalDesc"></p>
+      <button class="action-btn" id="modalBtn" type="button"></button>
     </div>
   </div>
 
   <script>
-    // 9 Dil Paketi (Türkçe, İngilizce, Almanca, İspanyolca, Çince, Hintçe, Rusça, İtalyanca, Fransızca)
-    const LANGS = {
+    // =========================================================================
+    // 1. 9 DİL, TÜM ARAYÜZ METİNLERİ VE 6 KADEMELİ HEYECANLI ÖVGÜLER
+    // =========================================================================
+    const LANG_META = [
+      { code: "tr", flag: "🇹🇷", short: "TR", tts: "tr-TR" },
+      { code: "en", flag: "🇬🇧", short: "EN", tts: "en-US" },
+      { code: "de", flag: "🇩🇪", short: "DE", tts: "de-DE" },
+      { code: "es", flag: "🇪🇸", short: "ES", tts: "es-ES" },
+      { code: "zh", flag: "🇨🇳", short: "ZH", tts: "zh-CN" },
+      { code: "hi", flag: "🇮🇳", short: "HI", tts: "hi-IN" },
+      { code: "ru", flag: "🇷🇺", short: "RU", tts: "ru-RU" },
+      { code: "it", flag: "🇮🇹", short: "IT", tts: "it-IT" },
+      { code: "fr", flag: "🇫🇷", short: "FR", tts: "fr-FR" }
+    ];
+
+    const UI_TEXT = {
       tr: {
-        tts: "tr-TR",
-        soundOn: "🔊 Açık", soundOff: "🔇 Kapalı", speak: "🗣️ Oku", reset: "🔄 Sıfırla", restart: "↻ Yeniden",
-        progress: "İlerleme", dragHint: "Dokun veya sürükle", pickHint: "Kartı seç",
-        lockedTitle: "🔒 Kilitli Bölüm", lockedDesc: (n) => `Önce ${n}. Bölümü bitir.`,
+        top: "Minik", main: "Kaşif", sub: "Keşfet • Öğren • Eğlen", langPick: "Dil Seçin", start: "Başlat",
+        settingsTitle: "İlerlemeyi Sıfırla", soundTitle: "Ses Durumu",
+        home: "🏠 Giriş", soundOn: "🔊 Ses Açık", soundOff: "🔇 Ses Kapalı", speak: "🗣️ Oku", restart: "↻ Yeniden", skip: "⏭️ Değiştir",
+        progress: "İlerleme", dropHint: "Doğru kartı yukarı sürükle (veya dokun)",
+        lockedTitle: "🔒 Kilitli Bölüm", lockedDesc: (n) => `Önce ${n}. Bölümü tamamla.`,
         starPlus: "+1 Yıldız", lifePlus: "+1 Can Kazandın! ❤️", lifeFull: "Canlar dolu!",
-        chestOpen: (tr) => `Sandık: ${tr}`,
-        praises: ["AFERİN", "HARİKA", "MÜKEMMEL"],
-        praiseBanner: (praise, w) => `${praise}! ${w}!`,
-        praiseSpeech: (praise, w) => `${praise}! ${w}`,
+        chestOpen: (name) => `Altın Sandık: ${name}`,
+        praises: ["AFERİN!", "HARİKA!", "MÜKEMMEL!", "SÜPERSİN!", "ŞAHANE!", "TAM BİR KAŞİF!"],
         tryAgain: "Tekrar Dene", lifeLost: "1 can azaldı.",
-        gameOverTitle: "Tekrar Deneyelim mi?", gameOverDesc: "Canların bitti, yeniden başlayabilirsin.", playAgain: "Yeniden Oyna",
-        lvlDoneTitle: (n) => `${n}. Bölüm Bitti!`, lvlDoneDesc: (n) => `${n}. Bölüm açıldı.`, nextLvlBtn: (n) => `${n}. Bölüme Geç`,
-        allDoneTitle: "Tüm Bölümler Bitti!", allDoneDesc: "İstediğin bölümü tekrar oynayabilirsin.", backFirstBtn: "1. Bölüme Dön",
-        resetToast: "1. Bölümden başlandı.", trophiesEmpty: "🏆 Her 10 doğruda sandık açılır", trophiesLabel: "🏆 Ödüller",
-        qShadow: (w) => `"${w}" gölgesi hangisi?`,
-        qEar: "Bu hangi hayvanın kulağı?", tagEar: "Kulak Detayı",
-        qEye: "Bu hangi hayvanın gözü?", tagEye: "Göz Detayı",
-        qMouth: "Bu hangi hayvanın ağzı?", tagMouth: "Ağız Detayı",
-        qWhich: (w) => `"${w}" hangisi?`,
-        qColor: (w) => `"${w}" rengi seç`,
-        qShape: (w) => `"${w}" şekli hangisi?`,
+        overTitle: "Tekrar Deneyelim mi?", overDesc: "Canların bitti, yeniden başlayabilirsin.", overBtn: "Yeniden Oyna",
+        doneTitle: (n) => `${n}. Bölüm Tamamlandı!`, doneDesc: (n) => `${n}. Bölüm kilidi açıldı.`, nextBtn: (n) => `${n}. Bölüme Geç`,
+        allTitle: "Tüm Bölümler Bitti!", allDesc: "İstediğin bölümü tekrar oynayabilirsin.", backBtn: "1. Bölüme Dön",
+        resetDone: "İlerleme sıfırlandı.",
+        chestEmpty: "🏆 Her 10 doğruda altın sandık açılır", chestHave: "🏆 Ödüller",
+        qPrompt: (lvlTitle, word) => `${lvlTitle}: "${word}" kartını yuvaya sürükle`,
         levels: [
-          { short: "1. Hayvanlar", title: "Hayvan Gölgesi" },
-          { short: "2. Detay Avı", title: "Kulak • Göz • Ağız" },
-          { short: "3. Nesneler", title: "Günlük Eşyalar" },
-          { short: "4. Görevler", title: "Nesnelerin Görevi" },
-          { short: "5. Araçlar", title: "Ulaşım Araçları" },
-          { short: "6. Ortamlar", title: "Araçların Ortamı" },
-          { short: "7. Renkler", title: "Renkleri Tanı" },
-          { short: "8. Şekiller", title: "Şekilleri Bul" },
-          { short: "9. Yiyecekler", title: "Meyve & Sebze" },
-          { short: "10. Doğa", title: "Doğa ve Yaşam" }
+          "1. Renkler", "2. Şekiller", "3. Yiyecekler", "4. Nesneler", "5. Taşıtlar",
+          "6. Hayvan & Gölge", "7. Doğa", "8. Yaşam Alanları", "9. İşlevler", "10. Meslekler"
         ]
       },
       en: {
-        tts: "en-US",
-        soundOn: "🔊 On", soundOff: "🔇 Off", speak: "🗣️ Say", reset: "🔄 Reset", restart: "↻ Restart",
-        progress: "Progress", dragHint: "Tap or drag", pickHint: "Pick a card",
+        top: "Little", main: "Explorer", sub: "Discover • Learn • Play", langPick: "Select Language", start: "Start",
+        settingsTitle: "Reset Progress", soundTitle: "Sound Toggle",
+        home: "🏠 Home", soundOn: "🔊 Sound On", soundOff: "🔇 Sound Off", speak: "🗣️ Say", restart: "↻ Restart", skip: "⏭️ Next",
+        progress: "Progress", dropHint: "Drag the matching card up (or tap)",
         lockedTitle: "🔒 Locked Level", lockedDesc: (n) => `Finish Level ${n} first.`,
         starPlus: "+1 Star", lifePlus: "+1 Life Earned! ❤️", lifeFull: "Lives full!",
-        chestOpen: (tr) => `Chest: ${tr}`,
-        praises: ["WELL DONE", "AWESOME", "PERFECT"],
-        praiseBanner: (praise, w) => `${praise}! ${w}!`,
-        praiseSpeech: (praise, w) => `${praise}! ${w}`,
+        chestOpen: (name) => `Gold Chest: ${name}`,
+        praises: ["WELL DONE!", "AWESOME!", "PERFECT!", "SUPER!", "FANTASTIC!", "TRUE EXPLORER!"],
         tryAgain: "Try Again", lifeLost: "Lost 1 life.",
-        gameOverTitle: "Try Again?", gameOverDesc: "Out of lives, you can start over!", playAgain: "Play Again",
-        lvlDoneTitle: (n) => `Level ${n} Complete!`, lvlDoneDesc: (n) => `Level ${n} unlocked.`, nextLvlBtn: (n) => `Go to Level ${n}`,
-        allDoneTitle: "All Levels Complete!", allDoneDesc: "Replay any level you like.", backFirstBtn: "Back to Level 1",
-        resetToast: "Started from Level 1.", trophiesEmpty: "🏆 Chest opens every 10 right", trophiesLabel: "🏆 Rewards",
-        qShadow: (w) => `Which shadow is "${w}"?`,
-        qEar: "Whose ear is this?", tagEar: "Ear Detail",
-        qEye: "Whose eye is this?", tagEye: "Eye Detail",
-        qMouth: "Whose mouth is this?", tagMouth: "Mouth Detail",
-        qWhich: (w) => `Which one is "${w}"?`,
-        qColor: (w) => `Pick "${w}"`,
-        qShape: (w) => `Which shape is "${w}"?`,
+        overTitle: "Try Again?", overDesc: "Out of lives, let's play again!", overBtn: "Play Again",
+        doneTitle: (n) => `Level ${n} Complete!`, doneDesc: (n) => `Level ${n} unlocked.`, nextBtn: (n) => `Go to Level ${n}`,
+        allTitle: "All Levels Complete!", allDesc: "Replay any level you like.", backBtn: "Back to Level 1",
+        resetDone: "Progress reset.",
+        chestEmpty: "🏆 Gold chest opens every 10 right", chestHave: "🏆 Rewards",
+        qPrompt: (lvlTitle, word) => `${lvlTitle}: Drag "${word}" to the slot`,
         levels: [
-          { short: "1. Animals", title: "Animal Shadow" },
-          { short: "2. Details", title: "Ear • Eye • Mouth" },
-          { short: "3. Objects", title: "Everyday Items" },
-          { short: "4. Uses", title: "What It Does" },
-          { short: "5. Vehicles", title: "Transport" },
-          { short: "6. Places", title: "Where It Goes" },
-          { short: "7. Colors", title: "Learn Colors" },
-          { short: "8. Shapes", title: "Find Shapes" },
-          { short: "9. Food", title: "Fruits & Food" },
-          { short: "10. Nature", title: "Nature & Habitats" }
+          "1. Colors", "2. Shapes", "3. Food", "4. Objects", "5. Vehicles",
+          "6. Animals & Shadows", "7. Nature", "8. Habitats", "9. Functions", "10. Professions"
         ]
       },
       de: {
-        tts: "de-DE",
-        soundOn: "🔊 An", soundOff: "🔇 Aus", speak: "🗣️ Sagen", reset: "🔄 Neu", restart: "↻ Nochmal",
-        progress: "Fortschritt", dragHint: "Tippen oder ziehen", pickHint: "Karte wählen",
+        top: "Kleiner", main: "Entdecker", sub: "Entdecken • Lernen • Spielen", langPick: "Sprache wählen", start: "Start",
+        settingsTitle: "Fortschritt zurücksetzen", soundTitle: "Ton umschalten",
+        home: "🏠 Start", soundOn: "🔊 Ton An", soundOff: "🔇 Ton Aus", speak: "🗣️ Sagen", restart: "↻ Neu", skip: "⏭️ Weiter",
+        progress: "Fortschritt", dropHint: "Richtige Karte nach oben ziehen",
         lockedTitle: "🔒 Gesperrt", lockedDesc: (n) => `Beende zuerst Level ${n}.`,
         starPlus: "+1 Stern", lifePlus: "+1 Leben erhalten! ❤️", lifeFull: "Leben voll!",
-        chestOpen: (tr) => `Truhe: ${tr}`,
-        praises: ["GUT GEMACHT", "TOLL", "PERFEKT"],
-        praiseBanner: (praise, w) => `${praise}! ${w}!`,
-        praiseSpeech: (praise, w) => `${praise}! ${w}`,
+        chestOpen: (name) => `Goldtruhe: ${name}`,
+        praises: ["GUT GEMACHT!", "TOLL!", "PERFEKT!", "SUPER!", "FANTASTISCH!", "ECHTER ENTDECKER!"],
         tryAgain: "Nochmal", lifeLost: "1 Leben verloren.",
-        gameOverTitle: "Nochmal versuchen?", gameOverDesc: "Keine Leben mehr, du kannst neu starten.", playAgain: "Neu spielen",
-        lvlDoneTitle: (n) => `Level ${n} geschafft!`, lvlDoneDesc: (n) => `Level ${n} freigeschaltet.`, nextLvlBtn: (n) => `Zu Level ${n}`,
-        allDoneTitle: "Alle Level geschafft!", allDoneDesc: "Spiele jedes Level erneut.", backFirstBtn: "Zu Level 1",
-        resetToast: "Neu gestartet.", trophiesEmpty: "🏆 Truhe alle 10 Treffer", trophiesLabel: "🏆 Preise",
-        qShadow: (w) => `Welcher Schatten ist "${w}"?`,
-        qEar: "Wessen Ohr ist das?", tagEar: "Ohr-Detail",
-        qEye: "Wessen Auge ist das?", tagEye: "Augen-Detail",
-        qMouth: "Wessen Mund ist das?", tagMouth: "Mund-Detail",
-        qWhich: (w) => `Was ist "${w}"?`,
-        qColor: (w) => `Wähle "${w}"`,
-        qShape: (w) => `Welche Form ist "${w}"?`,
+        overTitle: "Nochmal versuchen?", overDesc: "Keine Leben mehr, starte neu!", overBtn: "Neu spielen",
+        doneTitle: (n) => `Level ${n} geschafft!`, doneDesc: (n) => `Level ${n} freigeschaltet.`, nextBtn: (n) => `Zu Level ${n}`,
+        allTitle: "Alle Level geschafft!", allDesc: "Spiele jedes Level erneut.", backBtn: "Zu Level 1",
+        resetDone: "Zurückgesetzt.",
+        chestEmpty: "🏆 Goldtruhe alle 10 Treffer", chestHave: "🏆 Preise",
+        qPrompt: (lvlTitle, word) => `${lvlTitle}: Ziehe „${word}“ ins Feld`,
         levels: [
-          { short: "1. Tiere", title: "Tierschatten" },
-          { short: "2. Details", title: "Ohr • Auge • Mund" },
-          { short: "3. Dinge", title: "Alltagsdinge" },
-          { short: "4. Nutzen", title: "Wofür ist das?" },
-          { short: "5. Fahrzeuge", title: "Fahrzeuge" },
-          { short: "6. Orte", title: "Wo fährt es?" },
-          { short: "7. Farben", title: "Farben erkennen" },
-          { short: "8. Formen", title: "Formen finden" },
-          { short: "9. Essen", title: "Essen & Obst" },
-          { short: "10. Natur", title: "Natur & Lebensraum" }
+          "1. Farben", "2. Formen", "3. Essen", "4. Dinge", "5. Fahrzeuge",
+          "6. Tiere & Schatten", "7. Natur", "8. Lebensräume", "9. Funktionen", "10. Berufe"
         ]
       },
       es: {
-        tts: "es-ES",
-        soundOn: "🔊 Sí", soundOff: "🔇 No", speak: "🗣️ Decir", reset: "🔄 Reiniciar", restart: "↻ Repetir",
-        progress: "Progreso", dragHint: "Toca o arrastra", pickHint: "Elige una tarjeta",
+        top: "Pequeño", main: "Explorador", sub: "Descubre • Aprende • Juega", langPick: "Elige idioma", start: "Iniciar",
+        settingsTitle: "Reiniciar progreso", soundTitle: "Cambiar sonido",
+        home: "🏠 Inicio", soundOn: "🔊 Sonido Sí", soundOff: "🔇 Sonido No", speak: "🗣️ Decir", restart: "↻ Repetir", skip: "⏭️ Cambiar",
+        progress: "Progreso", dropHint: "Arrastra la tarjeta correcta arriba",
         lockedTitle: "🔒 Bloqueado", lockedDesc: (n) => `Completa el nivel ${n} primero.`,
-        starPlus: "+1 Estrella", lifePlus: "¡+1 Vida ganada! ❤️", lifeFull: "¡Vidas al máximo!",
-        chestOpen: (tr) => `Cofre: ${tr}`,
-        praises: ["MUY BIEN", "GENIAL", "PERFECTO"],
-        praiseBanner: (praise, w) => `¡${praise}! ${w}!`,
-        praiseSpeech: (praise, w) => `${praise}! ${w}`,
+        starPlus: "+1 Estrella", lifePlus: "¡+1 Vida ganada! ❤️", lifeFull: "¡Vidas llenas!",
+        chestOpen: (name) => `Cofre de oro: ${name}`,
+        praises: ["¡MUY BIEN!", "¡GENIAL!", "¡PERFECTO!", "¡SÚPER!", "¡FANTÁSTICO!", "¡GRAN EXPLORADOR!"],
         tryAgain: "Inténtalo de nuevo", lifeLost: "Perdiste 1 vida.",
-        gameOverTitle: "¿Intentar de nuevo?", gameOverDesc: "¡Sin vidas, puedes volver a empezar!", playAgain: "Jugar de nuevo",
-        lvlDoneTitle: (n) => `¡Nivel ${n} listo!`, lvlDoneDesc: (n) => `Nivel ${n} desbloqueado.`, nextLvlBtn: (n) => `Ir al nivel ${n}`,
-        allDoneTitle: "¡Todos los niveles listos!", allDoneDesc: "Repite el nivel que quieras.", backFirstBtn: "Volver al nivel 1",
-        resetToast: "Reiniciado desde el nivel 1.", trophiesEmpty: "🏆 Cofre cada 10 aciertos", trophiesLabel: "🏆 Premios",
-        qShadow: (w) => `¿Qué sombra es "${w}"?`,
-        qEar: "¿De qué animal es esta oreja?", tagEar: "Detalle de oreja",
-        qEye: "¿De qué animal es este ojo?", tagEye: "Detalle de ojo",
-        qMouth: "¿De qué animal es esta boca?", tagMouth: "Detalle de boca",
-        qWhich: (w) => `¿Cuál es "${w}"?`,
-        qColor: (w) => `Elige "${w}"`,
-        qShape: (w) => `¿Qué forma es "${w}"?`,
+        overTitle: "¿Intentar de nuevo?", overDesc: "¡Sin vidas, vuelve a empezar!", overBtn: "Jugar de nuevo",
+        doneTitle: (n) => `¡Nivel ${n} listo!`, doneDesc: (n) => `Nivel ${n} desbloqueado.`, nextBtn: (n) => `Ir al nivel ${n}`,
+        allTitle: "¡Todos los niveles listos!", allDesc: "Repite el nivel que quieras.", backBtn: "Volver al nivel 1",
+        resetDone: "Progreso reiniciado.",
+        chestEmpty: "🏆 Cofre de oro cada 10 aciertos", chestHave: "🏆 Premios",
+        qPrompt: (lvlTitle, word) => `${lvlTitle}: Arrastra «${word}» arriba`,
         levels: [
-          { short: "1. Animales", title: "Sombra animal" },
-          { short: "2. Detalles", title: "Oreja • Ojo • Boca" },
-          { short: "3. Objetos", title: "Cosas diarias" },
-          { short: "4. Usos", title: "¿Para qué sirve?" },
-          { short: "5. Vehículos", title: "Transporte" },
-          { short: "6. Lugares", title: "¿Dónde va?" },
-          { short: "7. Colores", title: "Colores" },
-          { short: "8. Formas", title: "Formas" },
-          { short: "9. Comida", title: "Comida y frutas" },
-          { short: "10. Naturaleza", title: "Naturaleza" }
+          "1. Colores", "2. Formas", "3. Comida", "4. Objetos", "5. Vehículos",
+          "6. Animales y Sombras", "7. Naturaleza", "8. Hábitats", "9. Funciones", "10. Profesiones"
         ]
       },
       zh: {
-        tts: "zh-CN",
-        soundOn: "🔊 开", soundOff: "🔇 关", speak: "🗣️ 朗读", reset: "🔄 重置", restart: "↻ 重来",
-        progress: "进度", dragHint: "点击或拖动", pickHint: "选择卡片",
+        top: "小小", main: "探险家", sub: "探索 • 学习 • 快乐", langPick: "选择语言", start: "开始",
+        settingsTitle: "重置进度", soundTitle: "声音开关",
+        home: "🏠 主页", soundOn: "🔊 声音开", soundOff: "🔇 声音关", speak: "🗣️ 朗读", restart: "↻ 重来", skip: "⏭️ 换一题",
+        progress: "进度", dropHint: "把正确卡片拖到上方框中",
         lockedTitle: "🔒 尚未解锁", lockedDesc: (n) => `请先完成第 ${n} 关。`,
-        starPlus: "+1 星星", lifePlus: "获得 +1 生命！❤️", lifeFull: "生命已满！",
-        chestOpen: (tr) => `宝箱：${tr}`,
-        praises: ["做得好", "太棒了", "完美"],
-        praiseBanner: (praise, w) => `${praise}！${w}！`,
-        praiseSpeech: (praise, w) => `${praise}，${w}`,
-        tryAgain: "再试一次", lifeLost: "失去 1 点生命。",
-        gameOverTitle: "再试一次吗？", gameOverDesc: "生命用完了，重新开始吧！", playAgain: "重新开始",
-        lvlDoneTitle: (n) => `第 ${n} 关完成！`, lvlDoneDesc: (n) => `已解锁第 ${n} 关。`, nextLvlBtn: (n) => `进入第 ${n} 关`,
-        allDoneTitle: "全部关卡完成！", allDoneDesc: "可以随时重玩任意关卡。", backFirstBtn: "回到第 1 关",
-        resetToast: "已从第 1 关重新开始。", trophiesEmpty: "🏆 每答对10题开宝箱", trophiesLabel: "🏆 奖励",
-        qShadow: (w) => `哪个影子是“${w}”？`,
-        qEar: "这是谁的耳朵？", tagEar: "耳朵细节",
-        qEye: "这是谁的眼睛？", tagEye: "眼睛细节",
-        qMouth: "这是谁的嘴巴？", tagMouth: "嘴巴细节",
-        qWhich: (w) => `哪个是“${w}”？`,
-        qColor: (w) => `选出“${w}”`,
-        qShape: (w) => `哪个形状是“${w}”？`,
+        starPlus: "+1 颗星星", lifePlus: "获得 +1 颗爱心！❤️", lifeFull: "爱心已满！",
+        chestOpen: (name) => `黄金宝箱：${name}`,
+        praises: ["真棒！", "太厉害了！", "完美！", "超级棒！", "太精彩了！", "小小探险家！"],
+        tryAgain: "再试一次", lifeLost: "减少 1 颗爱心。",
+        overTitle: "再试一次吗？", overDesc: "爱心用完了，重新开始吧！", overBtn: "重新开始",
+        doneTitle: (n) => `第 ${n} 关完成！`, doneDesc: (n) => `已解锁第 ${n} 关。`, nextBtn: (n) => `进入第 ${n} 关`,
+        allTitle: "全部关卡完成！", allDesc: "可以重新游玩任意关卡。", backBtn: "返回第 1 关",
+        resetDone: "进度已重置。",
+        chestEmpty: "🏆 每答对 10 题开启黄金宝箱", chestHave: "🏆 宝箱奖励",
+        qPrompt: (lvlTitle, word) => `${lvlTitle}：把“${word}”拖到框里`,
         levels: [
-          { short: "1. 动物", title: "动物影子" },
-          { short: "2. 细节", title: "耳朵 • 眼睛 • 嘴巴" },
-          { short: "3. 物品", title: "日常物品" },
-          { short: "4. 用途", title: "物品用途" },
-          { short: "5. 交通", title: "交通工具" },
-          { short: "6. 场景", title: "出行环境" },
-          { short: "7. 颜色", title: "认识颜色" },
-          { short: "8. 形状", title: "认识形状" },
-          { short: "9. 美食", title: "食物与水果" },
-          { short: "10. 自然", title: "自然与家园" }
+          "1. 颜色", "2. 形状", "3. 食物", "4. 物品", "5. 交通工具",
+          "6. 动物与影子", "7. 自然", "8. 栖息地", "9. 功能", "10. 职业"
         ]
       },
       hi: {
-        tts: "hi-IN",
-        soundOn: "🔊 चालू", soundOff: "🔇 बंद", speak: "🗣️ बोलें", reset: "🔄 रीसेट", restart: "↻ फिर से",
-        progress: "प्रगति", dragHint: "छुएं या खींचें", pickHint: "कार्ड चुनें",
+        top: "नन्हा", main: "खोजकर्ता", sub: "खोजो • सीखो • खेलो", langPick: "भाषा चुनें", start: "शुरू करें",
+        settingsTitle: "प्रगति रीसेट करें", soundTitle: "ध्वनि बदलें",
+        home: "🏠 मुख्य", soundOn: "🔊 ध्वनि चालू", soundOff: "🔇 ध्वनि बंद", speak: "🗣️ बोलें", restart: "↻ फिर से", skip: "⏭️ बदलें",
+        progress: "प्रगति", dropHint: "सही कार्ड ऊपर खींचें",
         lockedTitle: "🔒 बंद स्तर", lockedDesc: (n) => `पहले स्तर ${n} पूरा करें।`,
-        starPlus: "+1 तारा", lifePlus: "+1 जीवन मिला! ❤️", lifeFull: "जीवन पूरे हैं!",
-        chestOpen: (tr) => `संदूक: ${tr}`,
-        praises: ["शाबाश", "बहुत बढ़िया", "उत्कृष्ट"],
-        praiseBanner: (praise, w) => `${praise}! ${w}!`,
-        praiseSpeech: (praise, w) => `${praise}! ${w}`,
+        starPlus: "+1 सितारा", lifePlus: "+1 जीवन मिला! ❤️", lifeFull: "जीवन पूरे हैं!",
+        chestOpen: (name) => `सोने का संदूक: ${name}`,
+        praises: ["शाबाश!", "बहुत बढ़िया!", "लाजवाब!", "सुपर!", "शानदार!", "सच्चे खोजकर्ता!"],
         tryAgain: "फिर कोशिश करें", lifeLost: "1 जीवन कम हुआ।",
-        gameOverTitle: "फिर से खेलें?", gameOverDesc: "जीवन खत्म हो गए, फिर शुरू करें!", playAgain: "फिर खेलें",
-        lvlDoneTitle: (n) => `स्तर ${n} पूरा!`, lvlDoneDesc: (n) => `स्तर ${n} खुला।`, nextLvlBtn: (n) => `स्तर ${n} पर जाएं`,
-        allDoneTitle: "सभी स्तर पूरे!", allDoneDesc: "कोई भी स्तर फिर खेलें।", backFirstBtn: "स्तर 1 पर जाएं",
-        resetToast: "स्तर 1 से शुरू किया गया।", trophiesEmpty: "🏆 हर 10 सही पर संदूक", trophiesLabel: "🏆 इनाम",
-        qShadow: (w) => `"${w}" की परछाई कौन सी है?`,
-        qEar: "यह किसका कान है?", tagEar: "कान",
-        qEye: "यह किसकी आँख है?", tagEye: "आँख",
-        qMouth: "यह किसका मुँह है?", tagMouth: "मुँह",
-        qWhich: (w) => `"${w}" कौन सा है?`,
-        qColor: (w) => `"${w}" रंग चुनें`,
-        qShape: (w) => `"${w}" आकार कौन सा है?`,
+        overTitle: "फिर से खेलें?", overDesc: "जीवन समाप्त हो गए, फिर से शुरू करें!", overBtn: "फिर खेलें",
+        doneTitle: (n) => `स्तर ${n} पूरा!`, doneDesc: (n) => `स्तर ${n} खुल गया।`, nextBtn: (n) => `स्तर ${n} पर जाएं`,
+        allTitle: "सभी स्तर पूरे!", allDesc: "कोई भी स्तर फिर से खेलें।", backBtn: "स्तर 1 पर जाएं",
+        resetDone: "रीसेट हो गया।",
+        chestEmpty: "🏆 हर 10 सही उत्तर पर सोने का संदूक", chestHave: "🏆 इनाम",
+        qPrompt: (lvlTitle, word) => `${lvlTitle}: "${word}" को ऊपर खींचें`,
         levels: [
-          { short: "1. जानवर", title: "जानवर की परछाई" },
-          { short: "2. हिस्से", title: "कान • आँख • मुँह" },
-          { short: "3. चीज़ें", title: "रोज़मर्रा की चीज़ें" },
-          { short: "4. काम", title: "चीज़ों का काम" },
-          { short: "5. वाहन", title: "यातायात" },
-          { short: "6. जगह", title: "वाहन कहाँ चलते हैं" },
-          { short: "7. रंग", title: "रंग पहचानें" },
-          { short: "8. आकार", title: "आकार पहचानें" },
-          { short: "9. खाना", title: "फल और खाना" },
-          { short: "10. प्रकृति", title: "प्रकृति और घर" }
+          "1. रंग", "2. आकार", "3. भोजन", "4. वस्तुएं", "5. वाहन",
+          "6. जानवर और परछाई", "7. प्रकृति", "8. आवास", "9. कार्य", "10. व्यवसाय"
         ]
       },
       ru: {
-        tts: "ru-RU",
-        soundOn: "🔊 Вкл", soundOff: "🔇 Выкл", speak: "🗣️ Озвучить", reset: "🔄 Сброс", restart: "↻ Заново",
-        progress: "Прогресс", dragHint: "Нажми или перетащи", pickHint: "Выбери карточку",
+        top: "Маленький", main: "Исследователь", sub: "Открывай • Учись • Играй", langPick: "Выберите язык", start: "Старт",
+        settingsTitle: "Сбросить прогресс", soundTitle: "Переключить звук",
+        home: "🏠 Меню", soundOn: "🔊 Звук Вкл", soundOff: "🔇 Звук Выкл", speak: "🗣️ Сказать", restart: "↻ Заново", skip: "⏭️ Дальше",
+        progress: "Прогресс", dropHint: "Перетащи нужную карточку вверх",
         lockedTitle: "🔒 Закрыто", lockedDesc: (n) => `Сначала пройди уровень ${n}.`,
-        starPlus: "+1 Звезда", lifePlus: "+1 Жизнь! ❤️", lifeFull: "Жизни полные!",
-        chestOpen: (tr) => `Сундук: ${tr}`,
-        praises: ["МОЛОДЕЦ", "ЗДОРОВО", "ПРЕВОСХОДНО"],
-        praiseBanner: (praise, w) => `${praise}! ${w}!`,
-        praiseSpeech: (praise, w) => `${praise}! ${w}`,
+        starPlus: "+1 Звезда", lifePlus: "+1 Жизнь! ❤️", lifeFull: "Максимум жизней!",
+        chestOpen: (name) => `Золотой сундук: ${name}`,
+        praises: ["МОЛОДЕЦ!", "ЗДОРОВО!", "ОТЛИЧНО!", "СУПЕР!", "ВЕЛИКОЛЕПНО!", "НАСТОЯЩИЙ ИССЛЕДОВАТЕЛЬ!"],
         tryAgain: "Попробуй ещё", lifeLost: "Минус 1 жизнь.",
-        gameOverTitle: "Попробуем снова?", gameOverDesc: "Жизни закончились, начнём заново!", playAgain: "Играть снова",
-        lvlDoneTitle: (n) => `Уровень ${n} пройден!`, lvlDoneDesc: (n) => `Открыт уровень ${n}.`, nextLvlBtn: (n) => `К уровню ${n}`,
-        allDoneTitle: "Все уровни пройдены!", allDoneDesc: "Можно переиграть любой уровень.", backFirstBtn: "К уровню 1",
-        resetToast: "Начали с 1 уровня.", trophiesEmpty: "🏆 Сундук за каждые 10", trophiesLabel: "🏆 Награды",
-        qShadow: (w) => `Где тень «${w}»?`,
-        qEar: "Чьё это ухо?", tagEar: "Ухо",
-        qEye: "Чей это глаз?", tagEye: "Глаз",
-        qMouth: "Чей это рот?", tagMouth: "Рот",
-        qWhich: (w) => `Где «${w}»?`,
-        qColor: (w) => `Выбери цвет «${w}»`,
-        qShape: (w) => `Какая фигура «${w}»?`,
+        overTitle: "Попробуем снова?", overDesc: "Жизни закончились, начни заново!", overBtn: "Играть снова",
+        doneTitle: (n) => `Уровень ${n} пройден!`, doneDesc: (n) => `Открыт уровень ${n}.`, nextBtn: (n) => `К уровню ${n}`,
+        allTitle: "Все уровни пройдены!", allDesc: "Можно переиграть любой уровень.", backBtn: "К уровню 1",
+        resetDone: "Прогресс сброшен.",
+        chestEmpty: "🏆 Золотой сундук каждые 10 ответов", chestHave: "🏆 Награды",
+        qPrompt: (lvlTitle, word) => `${lvlTitle}: Перетащи «${word}» вверх`,
         levels: [
-          { short: "1. Звери", title: "Тени животных" },
-          { short: "2. Детали", title: "Ухо • Глаз • Рот" },
-          { short: "3. Вещи", title: "Предметы" },
-          { short: "4. Зачем", title: "Для чего нужно" },
-          { short: "5. Транспорт", title: "Транспорт" },
-          { short: "6. Среда", title: "Где едет/плывёт" },
-          { short: "7. Цвета", title: "Цвета" },
-          { short: "8. Фигуры", title: "Фигуры" },
-          { short: "9. Еда", title: "Еда и фрукты" },
-          { short: "10. Природа", title: "Природа" }
+          "1. Цвета", "2. Фигуры", "3. Еда", "4. Предметы", "5. Транспорт",
+          "6. Животные и тени", "7. Природа", "8. Среда обитания", "9. Функции", "10. Профессии"
         ]
       },
       it: {
-        tts: "it-IT",
-        soundOn: "🔊 Sì", soundOff: "🔇 No", speak: "🗣️ Leggi", reset: "🔄 Azzera", restart: "↻ Ricomincia",
-        progress: "Progresso", dragHint: "Tocca o trascina", pickHint: "Scegli carta",
+        top: "Piccolo", main: "Esploratore", sub: "Scopri • Impara • Gioca", langPick: "Scegli lingua", start: "Inizia",
+        settingsTitle: "Azzera progressi", soundTitle: "Attiva/disattiva audio",
+        home: "🏠 Home", soundOn: "🔊 Audio On", soundOff: "🔇 Audio Off", speak: "🗣️ Leggi", restart: "↻ Riavvia", skip: "⏭️ Cambia",
+        progress: "Progresso", dropHint: "Trascina la carta giusta in alto",
         lockedTitle: "🔒 Bloccato", lockedDesc: (n) => `Completa prima il livello ${n}.`,
-        starPlus: "+1 Stella", lifePlus: "+1 Vita vinta! ❤️", lifeFull: "Vite al massimo!",
-        chestOpen: (tr) => `Scrigno: ${tr}`,
-        praises: ["BRAVO", "FANTASTICO", "PERFETTO"],
-        praiseBanner: (praise, w) => `${praise}! ${w}!`,
-        praiseSpeech: (praise, w) => `${praise}! ${w}`,
+        starPlus: "+1 Stella", lifePlus: "+1 Vita guadagnata! ❤️", lifeFull: "Vite al massimo!",
+        chestOpen: (name) => `Forziere d'oro: ${name}`,
+        praises: ["BRAVISSIMO!", "FANTASTICO!", "PERFETTO!", "SUPER!", "MERAVIGLIOSO!", "VERO ESPLORATORE!"],
         tryAgain: "Riprova", lifeLost: "Persa 1 vita.",
-        gameOverTitle: "Riproviamo?", gameOverDesc: "Vite finite, puoi ricominciare!", playAgain: "Gioca ancora",
-        lvlDoneTitle: (n) => `Livello ${n} completato!`, lvlDoneDesc: (n) => `Sbloccato il livello ${n}.`, nextLvlBtn: (n) => `Vai al livello ${n}`,
-        allDoneTitle: "Tutti i livelli finiti!", allDoneDesc: "Rigioca il livello che vuoi.", backFirstBtn: "Torna al livello 1",
-        resetToast: "Ripartito dal livello 1.", trophiesEmpty: "🏆 Scrigno ogni 10 giuste", trophiesLabel: "🏆 Premi",
-        qShadow: (w) => `Qual è l'ombra di "${w}"?`,
-        qEar: "Di che animale è questo orecchio?", tagEar: "Orecchio",
-        qEye: "Di che animale è questo occhio?", tagEye: "Occhio",
-        qMouth: "Di che animale è questa bocca?", tagMouth: "Bocca",
-        qWhich: (w) => `Dov'è "${w}"?`,
-        qColor: (w) => `Scegli "${w}"`,
-        qShape: (w) => `Quale forma è "${w}"?`,
+        overTitle: "Riproviamo?", overDesc: "Vite finite, ricomincia subito!", overBtn: "Gioca ancora",
+        doneTitle: (n) => `Livello ${n} completato!`, doneDesc: (n) => `Livello ${n} sbloccato.`, nextBtn: (n) => `Vai al livello ${n}`,
+        allTitle: "Tutti i livelli completati!", allDesc: "Rigioca qualsiasi livello.", backBtn: "Torna al livello 1",
+        resetDone: "Progresso azzerato.",
+        chestEmpty: "🏆 Forziere d'oro ogni 10 risposte", chestHave: "🏆 Premi",
+        qPrompt: (lvlTitle, word) => `${lvlTitle}: Trascina «${word}» in alto`,
         levels: [
-          { short: "1. Animali", title: "Ombra animale" },
-          { short: "2. Dettagli", title: "Orecchio • Occhio • Bocca" },
-          { short: "3. Oggetti", title: "Oggetti comuni" },
-          { short: "4. A cosa serve", title: "Funzione oggetti" },
-          { short: "5. Veicoli", title: "Mezzi di trasporto" },
-          { short: "6. Dove va", title: "Terra, aria, acqua" },
-          { short: "7. Colori", title: "Colori" },
-          { short: "8. Forme", title: "Forme" },
-          { short: "9. Cibo", title: "Cibo e frutta" },
-          { short: "10. Natura", title: "Natura" }
+          "1. Colori", "2. Forme", "3. Cibo", "4. Oggetti", "5. Veicoli",
+          "6. Animali e Ombre", "7. Natura", "8. Habitat", "9. Funzioni", "10. Mestieri"
         ]
       },
       fr: {
-        tts: "fr-FR",
-        soundOn: "🔊 Oui", soundOff: "🔇 Non", speak: "🗣️ Lire", reset: "🔄 Réinit.", restart: "↻ Rejouer",
-        progress: "Progression", dragHint: "Touche ou glisse", pickHint: "Choisis une carte",
+        top: "Petit", main: "Explorateur", sub: "Découvre • Apprends • Joue", langPick: "Choisir la langue", start: "Jouer",
+        settingsTitle: "Réinitialiser", soundTitle: "Son",
+        home: "🏠 Accueil", soundOn: "🔊 Son Oui", soundOff: "🔇 Son Non", speak: "🗣️ Dire", restart: "↻ Rejouer", skip: "⏭️ Passer",
+        progress: "Progrès", dropHint: "Glisse la bonne carte en haut",
         lockedTitle: "🔒 Verrouillé", lockedDesc: (n) => `Termine d'abord le niveau ${n}.`,
         starPlus: "+1 Étoile", lifePlus: "+1 Vie gagnée ! ❤️", lifeFull: "Vies au max !",
-        chestOpen: (tr) => `Coffre : ${tr}`,
-        praises: ["BRAVO", "SUPER", "PARFAIT"],
-        praiseBanner: (praise, w) => `${praise} ! ${w} !`,
-        praiseSpeech: (praise, w) => `${praise} ! ${w}`,
+        chestOpen: (name) => `Coffre d'or : ${name}`,
+        praises: ["BRAVO !", "GÉNIAL !", "PARFAIT !", "SUPER !", "FANTASTIQUE !", "VRAI EXPLORATEUR !"],
         tryAgain: "Réessaie", lifeLost: "1 vie perdue.",
-        gameOverTitle: "On réessaie ?", gameOverDesc: "Plus de vies, tu peux recommencer !", playAgain: "Rejouer",
-        lvlDoneTitle: (n) => `Niveau ${n} réussi !`, lvlDoneDesc: (n) => `Niveau ${n} débloqué.`, nextLvlBtn: (n) => `Niveau ${n}`,
-        allDoneTitle: "Tous les niveaux finis !", allDoneDesc: "Rejoue n'importe quel niveau.", backFirstBtn: "Retour au niveau 1",
-        resetToast: "Réinitialisé au niveau 1.", trophiesEmpty: "🏆 Coffre toutes les 10", trophiesLabel: "🏆 Trophées",
-        qShadow: (w) => `Quelle ombre est « ${w} » ?`,
-        qEar: "À quel animal est cette oreille ?", tagEar: "Oreille",
-        qEye: "À quel animal est cet œil ?", tagEye: "Œil",
-        qMouth: "À quel animal est cette bouche ?", tagMouth: "Bouche",
-        qWhich: (w) => `Lequel est « ${w} » ?`,
-        qColor: (w) => `Choisis « ${w} »`,
-        qShape: (w) => `Quelle forme est « ${w} » ?`,
+        overTitle: "On réessaie ?", overDesc: "Plus de vies, recommence !", overBtn: "Rejouer",
+        doneTitle: (n) => `Niveau ${n} terminé !`, doneDesc: (n) => `Niveau ${n} débloqué.`, nextBtn: (n) => `Aller au niveau ${n}`,
+        allTitle: "Tous les niveaux terminés !", allDesc: "Rejoue le niveau de ton choix.", backBtn: "Retour au niveau 1",
+        resetDone: "Progrès réinitialisé.",
+        chestEmpty: "🏆 Coffre d'or toutes les 10 réponses", chestHave: "🏆 Récompenses",
+        qPrompt: (lvlTitle, word) => `${lvlTitle} : Glisse « ${word} » en haut`,
         levels: [
-          { short: "1. Animaux", title: "Ombre d'animal" },
-          { short: "2. Détails", title: "Oreille • Œil • Bouche" },
-          { short: "3. Objets", title: "Objets du quotidien" },
-          { short: "4. Utilité", title: "À quoi ça sert" },
-          { short: "5. Véhicules", title: "Transports" },
-          { short: "6. Milieux", title: "Où il va" },
-          { short: "7. Couleurs", title: "Couleurs" },
-          { short: "8. Formes", title: "Formes" },
-          { short: "9. Nourriture", title: "Nourriture & fruits" },
-          { short: "10. Nature", title: "Nature" }
+          "1. Couleurs", "2. Formes", "3. Aliments", "4. Objets", "5. Véhicules",
+          "6. Animaux et Ombres", "7. Nature", "8. Habitats", "9. Fonctions", "10. Métiers"
         ]
       }
     };
 
-    // 100 Hayvan (bilindikten nadire sıralı) — 9 dil karşılığıyla
-    const ANIMAL_ROWS = [
-      ["🐱","Kedi","Cat","Katze","Gato","猫","बिल्ली","Кошка","Gatto","Chat"],
-      ["🐶","Köpek","Dog","Hund","Perro","狗","कुत्ता","Собака","Cane","Chien"],
-      ["🐮","İnek","Cow","Kuh","Vaca","奶牛","गाय","Корова","Mucca","Vache"],
-      ["🐔","Tavuk","Chicken","Huhn","Gallina","鸡","मुर्गी","Курица","Gallina","Poule"],
-      ["🦆","Ördek","Duck","Ente","Pato","鸭子","बतख","Утка","Anatra","Canard"],
-      ["🐴","At","Horse","Pferd","Caballo","马","घोड़ा","Лошадь","Cavallo","Cheval"],
-      ["🐑","Koyun","Sheep","Schaf","Oveja","绵羊","भेड़","Овца","Pecora","Mouton"],
-      ["🐷","Domuz","Pig","Schwein","Cerdo","猪","सूअर","Свинья","Maiale","Cochon"],
-      ["🐰","Tavşan","Rabbit","Hase","Conejo","兔子","खरगोश","Кролик","Coniglio","Lapin"],
-      ["🦁","Aslan","Lion","Löwe","León","狮子","शेर","Лев","Leone","Lion"],
-      ["🐘","Fil","Elephant","Elefant","Elefante","大象","हाथी","Слон","Elefante","Éléphant"],
-      ["🐵","Maymun","Monkey","Affe","Mono","猴子","बंदर","Обезьяна","Scimmia","Singe"],
-      ["🐻","Ayı","Bear","Bär","Oso","熊","भालू","Медведь","Orso","Ours"],
-      ["🐸","Kurbağa","Frog","Frosch","Rana","青蛙","मेंढक","Лягушка","Rana","Grenouille"],
-      ["🐟","Balık","Fish","Fisch","Pez","鱼","मछली","Рыба","Pesce","Poisson"],
-      ["🐦","Kuş","Bird","Vogel","Pájaro","鸟","पक्षी","Птица","Uccello","Oiseau"],
-      ["🦋","Kelebek","Butterfly","Schmetterling","Mariposa","蝴蝶","तितली","Бабочка","Farfalla","Papillon"],
-      ["🐝","Arı","Bee","Biene","Abeja","蜜蜂","मधुमक्खी","Пчела","Ape","Abeille"],
-      ["🐢","Kaplumbağa","Turtle","Schildkröte","Tortuga","乌龟","कछुआ","Черепаха","Tartaruga","Tortue"],
-      ["🐍","Yılan","Snake","Schlange","Serpiente","蛇","साँप","Змея","Serpente","Serpent"],
-      ["🦒","Zürafa","Giraffe","Giraffe","Jirafa","长颈鹿","जिराफ़","Жираф","Giraffa","Girafe"],
-      ["🦓","Zebra","Zebra","Zebra","Cebra","斑马","ज़ेबरा","Зебра","Zebra","Zèbre"],
-      ["🐧","Penguen","Penguin","Pinguin","Pingüino","企鹅","पेंगुइन","Пингвин","Pinguino","Pingouin"],
-      ["🦉","Baykuş","Owl","Eule","Búho","猫头鹰","उल्लू","Сова","Gufo","Hibou"],
-      ["🐿️","Sincap","Squirrel","Eichhörnchen","Ardilla","松鼠","गिलहरी","Белка","Scoiattolo","Écureuil"],
-      ["🦊","Tilki","Fox","Fuchs","Zorro","狐狸","लोमड़ी","Лиса","Volpe","Renard"],
-      ["🐺","Kurt","Wolf","Wolf","Lobo","狼","भेड़िया","Волк","Lupo","Loup"],
-      ["🐼","Panda","Panda","Panda","Panda","熊猫","पांडा","Панда","Panda","Panda"],
-      ["🐨","Koala","Koala","Koala","Koala","考拉","कोआला","Коала","Koala","Koala"],
-      ["🦘","Kanguru","Kangaroo","Känguru","Canguro","袋鼠","कंगारू","Кенгуру","Canguro","Kangourou"],
-      ["🐪","Deve","Camel","Kamel","Camello","骆驼","ऊँट","Верблюд","Cammello","Chameau"],
-      ["🦌","Geyik","Deer","Hirsch","Ciervo","鹿","हिरण","Олень","Cervo","Cerf"],
-      ["🐐","Keçi","Goat","Ziege","Cabra","山羊","बकरी","Коза","Capra","Chèvre"],
-      ["🐭","Fare","Mouse","Maus","Ratón","老鼠","चूहा","Мышь","Topo","Souris"],
-      ["🦔","Kirpi","Hedgehog","Igel","Erizo","刺猬","काँटेदार चूहा","Ёж","Riccio","Hérisson"],
-      ["🐬","Yunus","Dolphin","Delfin","Delfín","海豚","डॉल्फिन","Дельфин","Delfino","Dauphin"],
-      ["🐳","Balina","Whale","Wal","Ballena","鲸鱼","व्हेल","Кит","Balena","Baleine"],
-      ["🦈","Köpekbalığı","Shark","Hai","Tiburón","鲨鱼","शार्क","Акула","Squalo","Requin"],
-      ["🐙","Ahtapot","Octopus","Krake","Pulpo","章鱼","ऑक्टोपस","Осьминог","Polpo","Poulpe"],
-      ["🦀","Yengeç","Crab","Krabbe","Cangrejo","螃蟹","केकड़ा","Краб","Granchio","Crabe"],
-      ["🦐","Karides","Shrimp","Garnele","Gamba","虾","झींगा","Креветка","Gambero","Crevette"],
-      ["🐌","Salyangoz","Snail","Schnecke","Caracol","蜗牛","घोंघा","Улитка","Lumaca","Escargot"],
-      ["🐞","Uğur Böceği","Ladybug","Marienkäfer","Mariquita","瓢虫","लेडीबग","Божья коровка","Coccinella","Coccinelle"],
-      ["🐜","Karınca","Ant","Ameise","Hormiga","蚂蚁","चींटी","Муравей","Formica","Fourmi"],
-      ["🐊","Timsah","Crocodile","Krokodil","Cocodrilo","鳄鱼","मगरमच्छ","Крокодил","Coccodrillo","Crocodile"],
-      ["🦛","Su Aygırı","Hippo","Nilpferd","Hipopótamo","河马","दरियाई घोड़ा","Бегемот","Ippopotamo","Hippopotame"],
-      ["🦏","Gergedan","Rhino","Nashorn","Rinoceronte","犀牛","गैंडा","Носорог","Rinoceronte","Rhinocéros"],
-      ["🦅","Kartal","Eagle","Adler","Águila","老鹰","चील","Орёл","Aquila","Aigle"],
-      ["🦚","Tavus Kuşu","Peacock","Pfau","Pavo real","孔雀","मोर","Павлин","Pavone","Paon"],
-      ["🦩","Flamingo","Flamingo","Flamingo","Flamenco","火烈鸟","फ़्लेमिंगो","Фламинго","Fenicottero","Flamant"],
-      ["🦢","Kuğu","Swan","Schwan","Cisne","天鹅","हंस","Лебедь","Cigno","Cygne"],
-      ["🦃","Hindi","Turkey","Truthahn","Pavo","火鸡","टर्की","Индюк","Tacchino","Dinde"],
-      ["🕊️","Güvercin","Dove","Taube","Paloma","鸽子","कबूतर","Голубь","Colomba","Colombe"],
-      ["🐦‍⬛","Karga","Crow","Krähe","Cuervo","乌鸦","कौआ","Ворона","Corvo","Corbeau"],
-      ["🦇","Yarasa","Bat","Fledermaus","Murciélago","蝙蝠","चमगादड़","Летучая мышь","Pipistrello","Chauve-souris"],
-      ["🦎","Bukalemun","Chameleon","Chamäleon","Camaleón","变色龙","गिरगिट","Хамелеон","Camaleonte","Caméléon"],
-      ["🦎","İguana","Iguana","Leguan","Iguana","鬣蜥","इगुआना","Игуана","Iguana","Iguane"],
-      ["🦦","Mirket","Meerkat","Erdmännchen","Suricata","猫鼬","मीयरकैट","Сурикат","Suricato","Suricate"],
-      ["🦫","Kunduz","Beaver","Biber","Castor","海狸","बीवर","Бобёр","Castoro","Castor"],
-      ["🦡","Porsuk","Badger","Dachs","Tejón","獾","बैजर","Барсук","Tasso","Blaireau"],
-      ["🦙","Lama","Llama","Lama","Llama","羊驼","लामा","Лама","Llama","Lama"],
-      ["🦙","Alpaka","Alpaca","Alpaka","Alpaca","羊驼","अल्पैका","Альпака","Alpaca","Alpaga"],
-      ["🐃","Manda","Buffalo","Büffel","Búfalo","水牛","भैंस","Буйвол","Bufalo","Buffle"],
-      ["🐗","Yaban Domuzu","Wild Boar","Wildschwein","Jabalí","野猪","जंगली सूअर","Кабан","Cinghiale","Sanglier"],
-      ["🐻‍❄️","Kutup Ayısı","Polar Bear","Eisbär","Oso polar","北极熊","ध्रुवीय भालू","Белый медведь","Orso polare","Ours polaire"],
-      ["🦭","Fok","Seal","Seehund","Foca","海豹","सील","Тюлень","Foca","Phoque"],
-      ["🐠","Denizatı","Seahorse","Seepferdchen","Caballito de mar","海马","समुद्री घोड़ा","Морской конёк","Cavalluccio","Hippocampe"],
-      ["🪼","Denizanası","Jellyfish","Qualle","Medusa","水母","जेलिफ़िश","Медуза","Medusa","Méduse"],
-      ["⭐","Denizyıldızı","Starfish","Seestern","Estrella de mar","海星","तारा मछली","Морская звезда","Stella marina","Étoile de mer"],
-      ["🦑","Kalamar","Squid","Tintenfisch","Calamar","鱿鱼","स्क्विड","Кальмар","Calamaro","Calamar"],
-      ["🦞","Istakoz","Lobster","Hummer","Langosta","龙虾","झींगा मछली","Омар","Aragosta","Homard"],
-      ["🦂","Akrep","Scorpion","Skorpion","Escorpión","蝎子","बिच्छू","Скорпион","Scorpione","Scorpion"],
-      ["🕷️","Örümcek","Spider","Spinne","Araña","蜘蛛","मकड़ी","Паук","Ragno","Araignée"],
-      ["🦗","Çekirge","Grasshopper","Heuschrecke","Saltamontes","蚱蜢","टिड्डा","Кузнечик","Cavalletta","Sauterelle"],
-      ["🪰","Yusufçuk","Dragonfly","Libelle","Libélula","蜻蜓","व्याधपतंग","Стрекоза","Libellula","Libellule"],
-      ["🦥","Tembel Hayvan","Sloth","Faultier","Perezoso","树懒","आलसी जानवर","Ленивец","Bradipo","Paresseux"],
-      ["🦦","Su Samuru","Otter","Fischotter","Nutria","水獭","ऊदबिलाव","Выдра","Lontra","Loutre"],
-      ["🦢","Pelikan","Pelican","Pelikan","Pelícano","鹈鹕","पेलिकन","Пеликан","Pellicano","Pélican"],
-      ["🐆","Çita","Cheetah","Gepard","Guepardo","猎豹","चीता","Гепард","Ghepardo","Guépard"],
-      ["🐆","Leopar","Leopard","Leopard","Leopardo","豹子","तेंदुआ","Леопард","Leopardo","Léopard"],
-      ["🐆","Jaguar","Jaguar","Jaguar","Jaguar","美洲豹","जगुआर","Ягуар","Giaguaro","Jaguar"],
-      ["🐱","Vaşak","Lynx","Luchs","Lince","猞猁","लिंक्स","Рысь","Lince","Lynx"],
-      ["🐺","Sırtlan","Hyena","Hyäne","Hiena","鬣狗","लकड़बग्घा","Гиена","Iena","Hyène"],
-      ["🦊","Çakal","Jackal","Schakal","Chacal","豺","सियार","Шакал","Sciacallo","Chacal"],
-      ["🦦","Gelincik","Weasel","Wiesel","Comadreja","黄鼠狼","नेवला","Ласка","Donnola","Belette"],
-      ["🐭","Tarla Faresi","Field Mouse","Feldmaus","Ratón de campo","田鼠","मैदानी चूहा","Полёвка","Arvicola","Campagnol"],
-      ["🐹","Çöl Gelinciği","Ferret","Frettchen","Hurón","雪貂","फ़ेरेट","Хорёк","Furetto","Furet"],
-      ["🐹","Hamster","Hamster","Hamster","Hámster","仓鼠","हैम्स्टर","Хомяк","Criceto","Hamster"],
-      ["🐹","Kobay","Guinea Pig","Meerschweinchen","Conejillo","豚鼠","गिनी पिग","Морская свинка","Porcellino","Cochon d'Inde"],
-      ["🦬","Bizon","Bison","Bison","Bisonte","野牛","बाइसन","Бизон","Bisonte","Bison"],
-      ["🦌","Ren Geyiği","Reindeer","Rentier","Reno","驯鹿","बारहसिंगा","Северный олень","Renna","Renne"],
-      ["🐬","Orka","Orca","Schwertwal","Orca","虎鲸","ओर्का","Косатка","Orca","Orque"],
-      ["🐟","Vatoz","Stingray","Rochen","Mantarraya","鳐鱼","स्टिंग्रे","Скат","Razza","Raie"],
-      ["🐡","Kirpi Balığı","Pufferfish","Kugelfisch","Pez globo","河豚","पफ़रफ़िश","Иглобрюх","Pesce palla","Poisson-globe"],
-      ["🐠","Palyaço Balığı","Clownfish","Clownfisch","Pez payaso","小丑鱼","क्लाउनफ़िश","Клоун","Pesce pagliaccio","Poisson-clown"],
-      ["🐦","Sinek Kuşu","Hummingbird","Kolibri","Colibrí","蜂鸟","गुंजन पक्षी","Колибри","Colibrì","Colibri"],
-      ["🦢","Leylek","Stork","Storch","Cigüeña","鹳","सारस","Аист","Cicogna","Cigogne"],
-      ["🐦‍⬛","Karabatak","Cormorant","Kormoran","Cormorán","鸬鹚","कॉर्मोरेंट","Баклан","Cormorano","Cormoran"],
-      ["🦎","Axolotl","Axolotl","Axolotl","Ajolote","墨西哥钝口螈","एक्सोलॉटल","Аксолотль","Axolotl","Axolotl"],
-      ["🦎","Narval","Narwhal","Narwal","Narval","独角鲸","नारव्हेल","Нарвал","Narvalo","Narval"]
+    const CHEST_REWARDS = [
+      { icon: "🧭", tr: "Altın Pusula", en: "Gold Compass", de: "Goldkompass", es: "Brújula de oro", zh: "黄金罗盘", hi: "सुनहरा कंपास", ru: "Золотой компас", it: "Bussola d'oro", fr: "Boussole d'or" },
+      { icon: "🔭", tr: "Kaşif Dürbünü", en: "Explorer Spyglass", de: "Fernglas", es: "Catalejo", zh: "探险望远镜", hi: "दूरबीन", ru: "Подзорная труба", it: "Cannocchiale", fr: "Longue-vue" },
+      { icon: "👑", tr: "Yıldız Tacı", en: "Star Crown", de: "Sternenkrone", es: "Corona estrella", zh: "星星皇冠", hi: "सितारा मुकुट", ru: "Звёздная корона", it: "Corona stellare", fr: "Couronne étoilée" },
+      { icon: "🗺️", tr: "Gizli Harita", en: "Secret Map", de: "Geheimkarte", es: "Mapa secreto", zh: "神秘地图", hi: "गुप्त नक्शा", ru: "Тайная карта", it: "Mappa segreta", fr: "Carte secrète" },
+      { icon: "🏅", tr: "Usta Rozeti", en: "Master Badge", de: "Meisterabzeichen", es: "Insignia maestra", zh: "大师徽章", hi: "मास्टर बैज", ru: "Значок мастера", it: "Distintivo d'oro", fr: "Badge d'or" }
     ];
 
-    const PART_TRANSFORMS = [
-      { key: "ear", t: "scale(2.35) translate(0%, 14%)" },
-      { key: "eye", t: "scale(2.45) translate(0%, 4%)" },
-      { key: "mouth", t: "scale(2.45) translate(0%, -14%)" }
-    ];
-
-    const LANG_INDEX = { tr: 1, en: 2, de: 3, es: 4, zh: 5, hi: 6, ru: 7, it: 8, fr: 9 };
-
-    function getAnimalName(row, lang) {
-      return row[LANG_INDEX[lang] || 2];
-    }
-
-    const OBJ_3_ROWS = [
-      ["⚽", "Top", "Ball", "Ball", "Pelota", "球", "गेंद", "Мяч", "Palla", "Ballon"],
-      ["👟", "Ayakkabı", "Shoe", "Schuh", "Zapato", "鞋子", "जूता", "Ботинок", "Scarpa", "Chaussure"],
-      ["🥄", "Kaşık", "Spoon", "Löffel", "Cuchara", "勺子", "चम्मच", "Ложка", "Cucchiaio", "Cuillère"],
-      ["🥛", "Bardak", "Cup", "Becher", "Taza", "杯子", "कप", "Чашка", "Tazza", "Tasse"],
-      ["📕", "Kitap", "Book", "Buch", "Libro", "书", "किताब", "Книга", "Libro", "Livre"],
-      ["☂️", "Şemsiye", "Umbrella", "Regenschirm", "Paraguas", "雨伞", "छाता", "Зонт", "Ombrello", "Parapluie"],
-      ["🔑", "Anahtar", "Key", "Schlüssel", "Llave", "钥匙", "चाबी", "Ключ", "Chiave", "Clé"],
-      ["⏰", "Saat", "Clock", "Uhr", "Reloj", "钟", "घड़ी", "Часы", "Orologio", "Horloge"],
-      ["🎒", "Çanta", "Bag", "Tasche", "Mochila", "书包", "बैग", "Рюкзак", "Zaino", "Sac"],
-      ["🧢", "Şapka", "Cap", "Mütze", "Gorra", "帽子", "टोपी", "Шапка", "Cappello", "Chapeau"]
-    ];
-
-    const VEH_5_ROWS = [
-      ["🚗", "Araba", "Car", "Auto", "Coche", "汽车", "कार", "Машина", "Auto", "Voiture"],
-      ["🚌", "Otobüs", "Bus", "Bus", "Autobús", "公交车", "बस", "Автобус", "Autobus", "Bus"],
-      ["🚂", "Tren", "Train", "Zug", "Tren", "火车", "ट्रेन", "Поезд", "Treno", "Train"],
-      ["✈️", "Uçak", "Plane", "Flugzeug", "Avión", "飞机", "हवाई जहाज", "Самолёт", "Aereo", "Avion"],
-      ["🚢", "Gemi", "Ship", "Schiff", "Barco", "船", "जहाज", "Корабль", "Nave", "Bateau"],
-      ["🚲", "Bisiklet", "Bicycle", "Fahrrad", "Bicicleta", "自行车", "साइकिल", "Велосипед", "Bicicletta", "Vélo"],
-      ["🚁", "Helikopter", "Helicopter", "Hubschrauber", "Helicóptero", "直升机", "हेलीकॉप्टर", "Вертолёт", "Elicottero", "Hélicoptère"],
-      ["🚒", "İtfaiye", "Fire Truck", "Feuerwehr", "Camión de bomberos", "消防车", "दमकल", "Пожарная", "Camion pompieri", "Pompiers"],
-      ["🚀", "Roket", "Rocket", "Rakete", "Cohete", "火箭", "रॉकेट", "Ракета", "Razzo", "Fusée"]
-    ];
-
-    const COLOR_7_ROWS = [
-      ["#ef4444", "🍓", "Kırmızı", "Red", "Rot", "Rojo", "红色", "लाल", "Красный", "Rosso", "Rouge"],
-      ["#3b82f6", "🦋", "Mavi", "Blue", "Blau", "Azul", "蓝色", "नीला", "Синий", "Blu", "Bleu"],
-      ["#eab308", "🍌", "Sarı", "Yellow", "Gelb", "Amarillo", "黄色", "पीला", "Жёлтый", "Giallo", "Jaune"],
-      ["#22c55e", "🐸", "Yeşil", "Green", "Grün", "Verde", "绿色", "हरा", "Зелёный", "Verde", "Vert"],
-      ["#f97316", "🍊", "Turuncu", "Orange", "Orange", "Naranja", "橙色", "नारंगी", "Оранжевый", "Arancione", "Orange"],
-      ["#a855f7", "🍇", "Mor", "Purple", "Lila", "Morado", "紫色", "बैंगनी", "Фиолетовый", "Viola", "Violet"]
-    ];
-
-    const SHAPE_8_ROWS = [
-      ["⚪", "Daire", "Circle", "Kreis", "Círculo", "圆形", "गोला", "Круг", "Cerchio", "Cercle"],
-      ["🟦", "Kare", "Square", "Quadrat", "Cuadrado", "正方形", "वर्ग", "Квадрат", "Quadrato", "Carré"],
-      ["🔺", "Üçgen", "Triangle", "Dreieck", "Triángulo", "三角形", "त्रिकोण", "Треугольник", "Triangolo", "Triangle"],
-      ["⭐", "Yıldız", "Star", "Stern", "Estrella", "星星", "तारा", "Звезда", "Stella", "Étoile"],
-      ["❤️", "Kalp", "Heart", "Herz", "Corazón", "爱心", "दिल", "Сердце", "Cuore", "Cœur"],
-      ["💎", "Elmas", "Diamond", "Diamant", "Diamante", "钻石", "हीरा", "Алмаз", "Diamante", "Diamant"]
-    ];
-
-    const FOOD_9_ROWS = [
-      ["🍓", "Çilek", "Strawberry", "Erdbeere", "Fresa", "草莓", "स्ट्रॉबेरी", "Клубника", "Fragola", "Fraise"],
-      ["🍌", "Muz", "Banana", "Banane", "Plátano", "香蕉", "केला", "Банан", "Banana", "Banane"],
-      ["🍎", "Elma", "Apple", "Apfel", "Manzana", "苹果", "सेब", "Яблоко", "Mela", "Pomme"],
-      ["🥕", "Havuç", "Carrot", "Karotte", "Zanahoria", "胡萝卜", "गाजर", "Морковь", "Carota", "Carotte"],
-      ["🍅", "Domates", "Tomato", "Tomate", "Tomate", "番茄", "टमाटर", "Помидор", "Pomodoro", "Tomate"],
-      ["🍉", "Karpuz", "Watermelon", "Wassermelone", "Sandía", "西瓜", "तरबूज", "Арбуз", "Anguria", "Pastèque"],
-      ["🍞", "Ekmek", "Bread", "Brot", "Pan", "面包", "रोटी", "Хлеб", "Pane", "Pain"],
-      ["🧀", "Peynir", "Cheese", "Käse", "Queso", "奶酪", "पनीर", "Сыр", "Formaggio", "Fromage"]
-    ];
-
-    const FUNC_4_ITEMS = [
-      { hint: "🪥", ansIdx: 0, opts: [OBJ_3_ROWS[5], OBJ_3_ROWS[2], OBJ_3_ROWS[1]],
-        q: { tr:"Hangisi yağmurda korur?", en:"Which protects from rain?", de:"Was schützt vor Regen?", es:"¿Qué protege de la lluvia?", zh:"哪个挡雨？", hi:"बारिश से कौन बचाता है?", ru:"Что защитит от дождя?", it:"Cosa ripara dalla pioggia?", fr:"Quoi pour la pluie ?" } },
-      { hint: "⏳", ansIdx: 0, opts: [OBJ_3_ROWS[7], OBJ_3_ROWS[3], OBJ_3_ROWS[0]],
-        q: { tr:"Saati ne gösterir?", en:"What shows the time?", de:"Was zeigt die Zeit?", es:"¿Qué muestra la hora?", zh:"什么看时间？", hi:"समय क्या दिखाता है?", ru:"Что показывает время?", it:"Cosa indica l'ora?", fr:"Quoi pour l'heure ?" } },
-      { hint: "🚪", ansIdx: 0, opts: [OBJ_3_ROWS[6], OBJ_3_ROWS[4], OBJ_3_ROWS[9]],
-        q: { tr:"Kapıyı ne açar?", en:"What opens the door?", de:"Was öffnet die Tür?", es:"¿Qué abre la puerta?", zh:"什么开门？", hi:"दरवाज़ा क्या खोलता है?", ru:"Что открывает дверь?", it:"Cosa apre la porta?", fr:"Quoi pour la porte ?" } },
-      { hint: "📚", ansIdx: 0, opts: [OBJ_3_ROWS[8], OBJ_3_ROWS[2], OBJ_3_ROWS[0]],
-        q: { tr:"Eşyalar neye konur?", en:"Where go school things?", de:"Wohin kommen Sachen?", es:"¿Dónde van las cosas?", zh:"书本放哪里？", hi:"सामान किसमें रखते हैं?", ru:"Куда класть вещи?", it:"Dove metti le cose?", fr:"Où ranger les affaires ?" } }
-    ];
-
-    const HAB_6_ITEMS = [
-      { hint: "☁️", ansIdx: 0, opts: [VEH_5_ROWS[3], VEH_5_ROWS[4], VEH_5_ROWS[2]],
-        q: { tr:"Hangisi gökte uçar?", en:"Which flies in the sky?", de:"Was fliegt am Himmel?", es:"¿Qué vuela en el cielo?", zh:"哪个在天上飞？", hi:"आसमान में कौन उड़ता है?", ru:"Кто летит в небе?", it:"Cosa vola nel cielo?", fr:"Quoi vole dans le ciel ?" } },
-      { hint: "🌊", ansIdx: 0, opts: [VEH_5_ROWS[4], VEH_5_ROWS[1], VEH_5_ROWS[5]],
-        q: { tr:"Hangisi suda yüzer?", en:"Which sails on water?", de:"Was fährt auf Wasser?", es:"¿Qué flota en el agua?", zh:"哪个在水上行驶？", hi:"पानी में कौन चलता है?", ru:"Что плывёт по воде?", it:"Cosa va sull'acqua?", fr:"Quoi flotte sur l'eau ?" } },
-      { hint: "🛤️", ansIdx: 0, opts: [VEH_5_ROWS[2], VEH_5_ROWS[6], VEH_5_ROWS[4]],
-        q: { tr:"Hangisi rayda gider?", en:"Which rides on tracks?", de:"Was fährt auf Schienen?", es:"¿Qué va por vías?", zh:"哪个在轨道上行驶？", hi:"पटरी पर कौन चलता है?", ru:"Что едет по рельсам?", it:"Cosa va sui binari?", fr:"Quoi va sur les rails ?" } },
-      { hint: "🌙", ansIdx: 0, opts: [VEH_5_ROWS[8], VEH_5_ROWS[1], VEH_5_ROWS[5]],
-        q: { tr:"Uzaya hangisi gider?", en:"Which goes to space?", de:"Was fliegt ins All?", es:"¿Qué va al espacio?", zh:"哪个去太空？", hi:"अंतरिक्ष में कौन जाता है?", ru:"Что летит в космос?", it:"Cosa va nello spazio?", fr:"Quoi va dans l'espace ?" } }
-    ];
-
-    const NAT_10_ITEMS = [
-      { hint: "🌊", ansRow: ANIMAL_ROWS[14], optRows: [ANIMAL_ROWS[14], ANIMAL_ROWS[3], ANIMAL_ROWS[0]],
-        q: { tr:"Hangisi suda yaşar?", en:"Which lives in water?", de:"Wer lebt im Wasser?", es:"¿Cuál vive en el agua?", zh:"哪个住在水里？", hi:"पानी में कौन रहता है?", ru:"Кто живёт в воде?", it:"Chi vive nell'acqua?", fr:"Qui vit dans l'eau ?" } },
-      { hint: "🏜️", ansRow: ANIMAL_ROWS[30], optRows: [ANIMAL_ROWS[30], ANIMAL_ROWS[22], ANIMAL_ROWS[35]],
-        q: { tr:"Çölde hangisi yürür?", en:"Which walks in desert?", de:"Wer läuft in der Wüste?", es:"¿Cuál anda en el desierto?", zh:"哪个在沙漠走？", hi:"रेगिस्तान में कौन चलता है?", ru:"Кто идёт по пустыне?", it:"Chi cammina nel deserto?", fr:"Qui marche au désert ?" } },
-      { hint: "❄️", ansRow: ANIMAL_ROWS[64], optRows: [ANIMAL_ROWS[64], ANIMAL_ROWS[9], ANIMAL_ROWS[12]],
-        q: { tr:"Buzda hangisi yaşar?", en:"Which lives on ice?", de:"Wer lebt im Eis?", es:"¿Cuál vive en el hielo?", zh:"哪个住在冰上？", hi:"बर्फ़ में कौन रहता है?", ru:"Кто живёт на льду?", it:"Chi vive sul ghiaccio?", fr:"Qui vit sur la glace ?" } },
-      { hint: "🌳", ansRow: ANIMAL_ROWS[24], optRows: [ANIMAL_ROWS[24], ANIMAL_ROWS[36], ANIMAL_ROWS[18]],
-        q: { tr:"Ormanda hangisi tırmanır?", en:"Which climbs trees?", de:"Wer klettert auf Bäume?", es:"¿Cuál trepa árboles?", zh:"哪个会爬树？", hi:"पेड़ पर कौन चढ़ता है?", ru:"Кто лазает по деревьям?", it:"Chi sale sugli alberi?", fr:"Qui grimpe aux arbres ?" } }
-    ];
-
-    const LEVEL_TARGETS = [8, 10, 8, 8, 8, 8, 8, 8, 8, 8];
-    const TROPHIES = ["🏆", "🥇", "🎖️", "👑", "🌈", "💎"];
-    const SAVE_KEY = "minik_kasif_9lang_v2";
-
-    function detectDeviceLanguage() {
-      const supported = Object.keys(LANGS);
-      const candidates = Array.isArray(navigator.languages) && navigator.languages.length
-        ? navigator.languages
-        : [navigator.language || "en"];
-
-      for (const raw of candidates) {
-        const base = String(raw || "").toLowerCase().split("-")[0];
-        if (base === "zh") return "zh";
-        if (supported.includes(base)) return base;
+    // =========================================================================
+    // 2. KOLAYDAN ZORA 10 BÖLÜM × 25 ÖĞE VERİ HAVUZU
+    // =========================================================================
+    const RAW_LEVELS = [
+      {
+        mode: "match",
+        items: [
+          { hex: "#ef4444", tr: "Kırmızı", en: "Red", de: "Rot", es: "Rojo", zh: "红色", hi: "लाल", ru: "Красный", it: "Rosso", fr: "Rouge" },
+          { hex: "#3b82f6", tr: "Mavi", en: "Blue", de: "Blau", es: "Azul", zh: "蓝色", hi: "नीला", ru: "Синий", it: "Blu", fr: "Bleu" },
+          { hex: "#facc15", tr: "Sarı", en: "Yellow", de: "Gelb", es: "Amarillo", zh: "黄色", hi: "पीला", ru: "Жёлтый", it: "Giallo", fr: "Jaune" },
+          { hex: "#22c55e", tr: "Yeşil", en: "Green", de: "Grün", es: "Verde", zh: "绿色", hi: "हरा", ru: "Зелёный", it: "Verde", fr: "Vert" },
+          { hex: "#f97316", tr: "Turuncu", en: "Orange", de: "Orange", es: "Naranja", zh: "橙色", hi: "नारंगी", ru: "Оранжевый", it: "Arancione", fr: "Orange" },
+          { hex: "#a855f7", tr: "Mor", en: "Purple", de: "Lila", es: "Morado", zh: "紫色", hi: "बैंगनी", ru: "Фиолетовый", it: "Viola", fr: "Violet" },
+          { hex: "#ec4899", tr: "Pembe", en: "Pink", de: "Rosa", es: "Rosa", zh: "粉色", hi: "गुलाबी", ru: "Розовый", it: "Rosa", fr: "Rose" },
+          { hex: "#92400e", tr: "Kahverengi", en: "Brown", de: "Braun", es: "Marrón", zh: "棕色", hi: "भूरा", ru: "Коричневый", it: "Marrone", fr: "Marron" },
+          { hex: "#1e293b", tr: "Siyah", en: "Black", de: "Schwarz", es: "Negro", zh: "黑色", hi: "काला", ru: "Чёрный", it: "Nero", fr: "Noir" },
+          { hex: "#f8fafc", tr: "Beyaz", en: "White", de: "Weiß", es: "Blanco", zh: "白色", hi: "सफ़ेद", ru: "Белый", it: "Bianco", fr: "Blanc" },
+          { hex: "#94a3b8", tr: "Gri", en: "Gray", de: "Grau", es: "Gris", zh: "灰色", hi: "स्लेटी", ru: "Серый", it: "Grigio", fr: "Gris" },
+          { hex: "#06b6d4", tr: "Turkuaz", en: "Turquoise", de: "Türkis", es: "Turquesa", zh: "青色", hi: "फ़िरोज़ी", ru: "Бирюзовый", it: "Turchese", fr: "Turquoise" },
+          { hex: "#1e3a8a", tr: "Lacivert", en: "Navy", de: "Marineblau", es: "Azul marino", zh: "深蓝色", hi: "गहरा नीला", ru: "Тёмно-синий", it: "Blu scuro", fr: "Bleu marine" },
+          { hex: "#eab308", tr: "Altın", en: "Gold", de: "Gold", es: "Dorado", zh: "金色", hi: "सुनहरा", ru: "Золотой", it: "Oro", fr: "Or" },
+          { hex: "#cbd5e1", tr: "Gümüş", en: "Silver", de: "Silber", es: "Plateado", zh: "银色", hi: "चाँदी", ru: "Серебряный", it: "Argento", fr: "Argent" },
+          { hex: "#84cc16", tr: "Açık Yeşil", en: "Lime", de: "Hellgrün", es: "Verde lima", zh: "黄绿色", hi: "हल्का हरा", ru: "Салатовый", it: "Lime", fr: "Vert clair" },
+          { hex: "#38bdf8", tr: "Gök Mavisi", en: "Sky Blue", de: "Himmelblau", es: "Celeste", zh: "天蓝色", hi: "आसमानी", ru: "Голубой", it: "Celeste", fr: "Bleu ciel" },
+          { hex: "#fde68a", tr: "Bej", en: "Beige", de: "Beige", es: "Beige", zh: "米色", hi: "बेज", ru: "Бежевый", it: "Beige", fr: "Beige" },
+          { hex: "#881337", tr: "Bordo", en: "Maroon", de: "Bordeaux", es: "Granate", zh: "酒红色", hi: "मैरून", ru: "Бордовый", it: "Bordeaux", fr: "Bordeaux" },
+          { hex: "#c084fc", tr: "Lila", en: "Lilac", de: "Flieder", es: "Lila", zh: "淡紫色", hi: "हल्का बैंगनी", ru: "Сиреневый", it: "Lilla", fr: "Lilas" },
+          { hex: "#fb7185", tr: "Mercan", en: "Coral", de: "Koralle", es: "Coral", zh: "珊瑚色", hi: "मूंगा", ru: "Коралловый", it: "Corallo", fr: "Corail" },
+          { hex: "#14b8a6", tr: "Deniz Yeşili", en: "Teal", de: "Petrol", es: "Verde azulado", zh: "蓝绿色", hi: "चैती", ru: "Морской", it: "Verde acqua", fr: "Sarcelle" },
+          { hex: "#65a30d", tr: "Zeytin Yeşili", en: "Olive", de: "Olivgrün", es: "Oliva", zh: "橄榄绿", hi: "जैतूनी", ru: "Оливковый", it: "Oliva", fr: "Olive" },
+          { hex: "#fef3c7", tr: "Krem", en: "Cream", de: "Creme", es: "Crema", zh: "奶油色", hi: "क्रीम", ru: "Кремовый", it: "Crema", fr: "Crème" },
+          { hex: "#d97706", tr: "Kehribar", en: "Amber", de: "Bernstein", es: "Ámbar", zh: "琥珀色", hi: "अंबर", ru: "Янтарный", it: "Ambra", fr: "Ambre" }
+        ]
+      },
+      {
+        mode: "match",
+        items: [
+          { shape: "circle", hex: "#ef4444", tr: "Daire", en: "Circle", de: "Kreis", es: "Círculo", zh: "圆形", hi: "वृत्त", ru: "Круг", it: "Cerchio", fr: "Cercle" },
+          { shape: "square", hex: "#3b82f6", tr: "Kare", en: "Square", de: "Quadrat", es: "Cuadrado", zh: "正方形", hi: "वर्ग", ru: "Квадрат", it: "Quadrato", fr: "Carré" },
+          { shape: "triangle", hex: "#22c55e", tr: "Üçgen", en: "Triangle", de: "Dreieck", es: "Triángulo", zh: "三角形", hi: "त्रिभुज", ru: "Треугольник", it: "Triangolo", fr: "Triangle" },
+          { shape: "star", hex: "#facc15", tr: "Yıldız", en: "Star", de: "Stern", es: "Estrella", zh: "星形", hi: "तारा", ru: "Звезда", it: "Stella", fr: "Étoile" },
+          { shape: "heart", hex: "#ec4899", tr: "Kalp", en: "Heart", de: "Herz", es: "Corazón", zh: "心形", hi: "दिल", ru: "Сердце", it: "Cuore", fr: "Cœur" },
+          { shape: "rect", hex: "#f97316", tr: "Dikdörtgen", en: "Rectangle", de: "Rechteck", es: "Rectángulo", zh: "长方形", hi: "आयत", ru: "Прямоугольник", it: "Rettangolo", fr: "Rectangle" },
+          { shape: "oval", hex: "#a855f7", tr: "Oval", en: "Oval", de: "Oval", es: "Óvalo", zh: "椭圆形", hi: "अंडाकार", ru: "Овал", it: "Ovale", fr: "Ovale" },
+          { shape: "diamond", hex: "#06b6d4", tr: "Elmas", en: "Diamond", de: "Raute", es: "Rombo", zh: "菱形", hi: "हीरा", ru: "Ромб", it: "Rombo", fr: "Losange" },
+          { shape: "pentagon", hex: "#84cc16", tr: "Beşgen", en: "Pentagon", de: "Fünfeck", es: "Pentágono", zh: "五边形", hi: "पंचभुज", ru: "Пятиугольник", it: "Pentagono", fr: "Pentagone" },
+          { shape: "hexagon", hex: "#eab308", tr: "Altıgen", en: "Hexagon", de: "Sechseck", es: "Hexágono", zh: "六边形", hi: "षट्भुज", ru: "Шестиугольник", it: "Esagono", fr: "Hexagone" },
+          { shape: "moon", hex: "#fbbf24", tr: "Hilal", en: "Crescent", de: "Halbmond", es: "Media luna", zh: "月牙", hi: "अर्धचंद्र", ru: "Полумесяц", it: "Mezzaluna", fr: "Croissant" },
+          { shape: "plus", hex: "#14b8a6", tr: "Artı", en: "Cross", de: "Kreuz", es: "Cruz", zh: "十字", hi: "जमा", ru: "Крест", it: "Croce", fr: "Croix" },
+          { shape: "ring", hex: "#6366f1", tr: "Halka", en: "Ring", de: "Ring", es: "Anillo", zh: "圆环", hi: "छल्ला", ru: "Кольцо", it: "Anello", fr: "Anneau" },
+          { shape: "arrow", hex: "#f43f5e", tr: "Ok", en: "Arrow", de: "Pfeil", es: "Flecha", zh: "箭头", hi: "तीर", ru: "Стрелка", it: "Freccia", fr: "Flèche" },
+          { shape: "cloud", hex: "#38bdf8", tr: "Bulut Şekli", en: "Cloud", de: "Wolke", es: "Nube", zh: "云朵形", hi: "बादल", ru: "Облако", it: "Nuvola", fr: "Nuage" },
+          { shape: "drop", hex: "#0284c7", tr: "Damla", en: "Drop", de: "Tropfen", es: "Gota", zh: "水滴形", hi: "बूँद", ru: "Капля", it: "Goccia", fr: "Goutte" },
+          { shape: "cube", hex: "#d97706", tr: "Küp", en: "Cube", de: "Würfel", es: "Cubo", zh: "立方体", hi: "घन", ru: "Куб", it: "Cubo", fr: "Cube" },
+          { shape: "cone", hex: "#ea580c", tr: "Koni", en: "Cone", de: "Kegel", es: "Cono", zh: "圆锥", hi: "शंकु", ru: "Конус", it: "Cono", fr: "Cône" },
+          { shape: "sphere", hex: "#2563eb", tr: "Küre", en: "Sphere", de: "Kugel", es: "Esfera", zh: "球体", hi: "गोला", ru: "Сфера", it: "Sfera", fr: "Sphère" },
+          { shape: "cylinder", hex: "#16a34a", tr: "Silindir", en: "Cylinder", de: "Zylinder", es: "Cilindro", zh: "圆柱", hi: "बेलन", ru: "Цилиндр", it: "Cilindro", fr: "Cylindre" },
+          { shape: "pyramid", hex: "#ca8a04", tr: "Piramit", en: "Pyramid", de: "Pyramide", es: "Pirámide", zh: "金字塔", hi: "पिरामिड", ru: "Пирамида", it: "Piramide", fr: "Pyramide" },
+          { shape: "semi", hex: "#9333ea", tr: "Yarım Daire", en: "Semicircle", de: "Halbkreis", es: "Semicírculo", zh: "半圆", hi: "अर्धवृत्त", ru: "Полукруг", it: "Semicerchio", fr: "Demi-cercle" },
+          { shape: "trapezoid", hex: "#0d9488", tr: "Yamuk", en: "Trapezoid", de: "Trapez", es: "Trapecio", zh: "梯形", hi: "समलंब", ru: "Трапеция", it: "Trapezio", fr: "Trapèze" },
+          { shape: "octagon", hex: "#dc2626", tr: "Sekizgen", en: "Octagon", de: "Achteck", es: "Octágono", zh: "八边形", hi: "अष्टभुज", ru: "Восьмиугольник", it: "Ottagono", fr: "Octogone" },
+          { shape: "spiral", hex: "#4f46e5", tr: "Sarmal", en: "Spiral", de: "Spirale", es: "Espiral", zh: "螺旋", hi: "सर्पिल", ru: "Спираль", it: "Spirale", fr: "Spirale" }
+        ]
+      },
+      {
+        mode: "match",
+        items: [
+          { hex: "#ef4444", tr: "Elma", en: "Apple", de: "Apfel", es: "Manzana", zh: "苹果", hi: "सेब", ru: "Яблоко", it: "Mela", fr: "Pomme" },
+          { hex: "#facc15", tr: "Muz", en: "Banana", de: "Banane", es: "Plátano", zh: "香蕉", hi: "केला", ru: "Банан", it: "Banana", fr: "Banane" },
+          { hex: "#f97316", tr: "Portakal", en: "Orange", de: "Orange", es: "Naranja", zh: "橙子", hi: "संतरा", ru: "Апельсин", it: "Arancia", fr: "Orange" },
+          { hex: "#fb7185", tr: "Çilek", en: "Strawberry", de: "Erdbeere", es: "Fresa", zh: "草莓", hi: "स्ट्रॉबेरी", ru: "Клубника", it: "Fragola", fr: "Fraise" },
+          { hex: "#22c55e", tr: "Karpuz", en: "Watermelon", de: "Wassermelone", es: "Sandía", zh: "西瓜", hi: "तरबूज", ru: "Арбуз", it: "Anguria", fr: "Pastèque" },
+          { hex: "#a855f7", tr: "Üzüm", en: "Grapes", de: "Trauben", es: "Uvas", zh: "葡萄", hi: "अंगूर", ru: "Виноград", it: "Uva", fr: "Raisin" },
+          { hex: "#ea580c", tr: "Havuç", en: "Carrot", de: "Karotte", es: "Zanahoria", zh: "胡萝卜", hi: "गाजर", ru: "Морковь", it: "Carota", fr: "Carotte" },
+          { hex: "#dc2626", tr: "Domates", en: "Tomato", de: "Tomate", es: "Tomate", zh: "西红柿", hi: "टमाटर", ru: "Помидор", it: "Pomodoro", fr: "Tomate" },
+          { hex: "#16a34a", tr: "Salatalık", en: "Cucumber", de: "Gurke", es: "Pepino", zh: "黄瓜", hi: "खीरा", ru: "Огурец", it: "Cetriolo", fr: "Concombre" },
+          { hex: "#d97706", tr: "Patates", en: "Potato", de: "Kartoffel", es: "Patata", zh: "土豆", hi: "आलू", ru: "Картофель", it: "Patata", fr: "Pomme de terre" },
+          { hex: "#f59e0b", tr: "Ekmek", en: "Bread", de: "Brot", es: "Pan", zh: "面包", hi: "रोटी", ru: "Хлеб", it: "Pane", fr: "Pain" },
+          { hex: "#fde047", tr: "Peynir", en: "Cheese", de: "Käse", es: "Queso", zh: "奶酪", hi: "पनीर", ru: "Сыр", it: "Formaggio", fr: "Fromage" },
+          { hex: "#f8fafc", tr: "Süt", en: "Milk", de: "Milch", es: "Leche", zh: "牛奶", hi: "दूध", ru: "Молоко", it: "Latte", fr: "Lait" },
+          { hex: "#fef3c7", tr: "Yumurta", en: "Egg", de: "Ei", es: "Huevo", zh: "鸡蛋", hi: "अंडा", ru: "Яйцо", it: "Uovo", fr: "Œuf" },
+          { hex: "#eab308", tr: "Mısır", en: "Corn", de: "Mais", es: "Maíz", zh: "玉米", hi: "मक्का", ru: "Кукуруза", it: "Mais", fr: "Maïs" },
+          { hex: "#15803d", tr: "Brokoli", en: "Broccoli", de: "Brokkoli", es: "Brócoli", zh: "西兰花", hi: "ब्रोकोली", ru: "Брокколи", it: "Broccoli", fr: "Brocoli" },
+          { hex: "#be123c", tr: "Kiraz", en: "Cherry", de: "Kirsche", es: "Cereza", zh: "樱桃", hi: "चेरी", ru: "Вишня", it: "Ciliegia", fr: "Cerise" },
+          { hex: "#84cc16", tr: "Armut", en: "Pear", de: "Birne", es: "Pera", zh: "梨", hi: "नाशपाती", ru: "Груша", it: "Pera", fr: "Poire" },
+          { hex: "#f43f5e", tr: "Şeftali", en: "Peach", de: "Pfirsich", es: "Melocotón", zh: "桃子", hi: "आड़ू", ru: "Персик", it: "Pesca", fr: "Pêche" },
+          { hex: "#ca8a04", tr: "Ananas", en: "Pineapple", de: "Ananas", es: "Piña", zh: "菠萝", hi: "अनानास", ru: "Ананас", it: "Ananas", fr: "Ananas" },
+          { hex: "#d97706", tr: "Bal", en: "Honey", de: "Honig", es: "Miel", zh: "蜂蜜", hi: "शहद", ru: "Мёд", it: "Miele", fr: "Miel" },
+          { hex: "#38bdf8", tr: "Su", en: "Water", de: "Wasser", es: "Agua", zh: "水", hi: "पानी", ru: "Вода", it: "Acqua", fr: "Eau" },
+          { hex: "#65a30d", tr: "Zeytin", en: "Olive", de: "Olive", es: "Aceituna", zh: "橄榄", hi: "जैतून", ru: "Оливка", it: "Oliva", fr: "Olive" },
+          { hex: "#92400e", tr: "Ceviz", en: "Walnut", de: "Walnuss", es: "Nuez", zh: "核桃", hi: "अखरोट", ru: "Грецкий орех", it: "Noce", fr: "Noix" },
+          { hex: "#fde047", tr: "Limon", en: "Lemon", de: "Zitrone", es: "Limón", zh: "柠檬", hi: "नींबू", ru: "Лимон", it: "Limone", fr: "Citron" }
+        ]
+      },
+      {
+        mode: "match",
+        items: [
+          { hex: "#ef4444", tr: "Top", en: "Ball", de: "Ball", es: "Pelota", zh: "球", hi: "गेंद", ru: "Мяч", it: "Palla", fr: "Ballon" },
+          { hex: "#3b82f6", tr: "Kitap", en: "Book", de: "Buch", es: "Libro", zh: "书", hi: "किताब", ru: "Книга", it: "Libro", fr: "Livre" },
+          { hex: "#f59e0b", tr: "Kalem", en: "Pencil", de: "Bleistift", es: "Lápiz", zh: "铅笔", hi: "पेंसिल", ru: "Карандаш", it: "Matita", fr: "Crayon" },
+          { hex: "#22c55e", tr: "Çanta", en: "Bag", de: "Tasche", es: "Mochila", zh: "书包", hi: "बस्ता", ru: "Рюкзак", it: "Zaino", fr: "Sac" },
+          { hex: "#92400e", tr: "Sandalye", en: "Chair", de: "Stuhl", es: "Silla", zh: "椅子", hi: "कुर्सी", ru: "Стул", it: "Sedia", fr: "Chaise" },
+          { hex: "#b45309", tr: "Masa", en: "Table", de: "Tisch", es: "Mesa", zh: "桌子", hi: "मेज़", ru: "Стол", it: "Tavolo", fr: "Table" },
+          { hex: "#0284c7", tr: "Bardak", en: "Cup", de: "Becher", es: "Vaso", zh: "杯子", hi: "गिलास", ru: "Стакан", it: "Bicchiere", fr: "Verre" },
+          { hex: "#64748b", tr: "Kaşık", en: "Spoon", de: "Löffel", es: "Cuchara", zh: "勺子", hi: "चम्मच", ru: "Ложка", it: "Cucchiaio", fr: "Cuillère" },
+          { hex: "#eab308", tr: "Anahtar", en: "Key", de: "Schlüssel", es: "Llave", zh: "钥匙", hi: "चाबी", ru: "Ключ", it: "Chiave", fr: "Clé" },
+          { hex: "#ec4899", tr: "Şemsiye", en: "Umbrella", de: "Regenschirm", es: "Paraguas", zh: "雨伞", hi: "छाता", ru: "Зонт", it: "Ombrello", fr: "Parapluie" },
+          { hex: "#a855f7", tr: "Saat", en: "Clock", de: "Uhr", es: "Reloj", zh: "时钟", hi: "घड़ी", ru: "Часы", it: "Orologio", fr: "Horloge" },
+          { hex: "#facc15", tr: "Lamba", en: "Lamp", de: "Lampe", es: "Lámpara", zh: "台灯", hi: "लैंप", ru: "Лампа", it: "Lampada", fr: "Lampe" },
+          { hex: "#06b6d4", tr: "Diş Fırçası", en: "Toothbrush", de: "Zahnbürste", es: "Cepillo", zh: "牙刷", hi: "टूथब्रश", ru: "Зубная щётка", it: "Spazzolino", fr: "Brosse à dents" },
+          { hex: "#38bdf8", tr: "Sabun", en: "Soap", de: "Seife", es: "Jabón", zh: "肥皂", hi: "साबुन", ru: "Мыло", it: "Sapone", fr: "Savon" },
+          { hex: "#f97316", tr: "Havlu", en: "Towel", de: "Handtuch", es: "Toalla", zh: "毛巾", hi: "तौलिया", ru: "Полотенце", it: "Asciugamano", fr: "Serviette" },
+          { hex: "#6366f1", tr: "Yastık", en: "Pillow", de: "Kissen", es: "Almohada", zh: "枕头", hi: "तकिया", ru: "Подушка", it: "Cuscino", fr: "Oreiller" },
+          { hex: "#14b8a6", tr: "Battaniye", en: "Blanket", de: "Decke", es: "Manta", zh: "毯子", hi: "कंबल", ru: "Одеяло", it: "Coperta", fr: "Couverture" },
+          { hex: "#1e293b", tr: "Gözlük", en: "Glasses", de: "Brille", es: "Gafas", zh: "眼镜", hi: "चश्मा", ru: "Очки", it: "Occhiali", fr: "Lunettes" },
+          { hex: "#d97706", tr: "Şapka", en: "Hat", de: "Hut", es: "Sombrero", zh: "帽子", hi: "टोपी", ru: "Шляпа", it: "Cappello", fr: "Chapeau" },
+          { hex: "#dc2626", tr: "Ayakkabı", en: "Shoe", de: "Schuh", es: "Zapato", zh: "鞋子", hi: "जूता", ru: "Ботинок", it: "Scarpa", fr: "Chaussure" },
+          { hex: "#84cc16", tr: "Makas", en: "Scissors", de: "Schere", es: "Tijeras", zh: "剪刀", hi: "कैंची", ru: "Ножницы", it: "Forbici", fr: "Ciseaux" },
+          { hex: "#0284c7", tr: "Şişe", en: "Bottle", de: "Flasche", es: "Botella", zh: "瓶子", hi: "बोतल", ru: "Бутылка", it: "Bottiglia", fr: "Bouteille" },
+          { hex: "#f43f5e", tr: "Balon", en: "Balloon", de: "Luftballon", es: "Globo", zh: "气球", hi: "गुब्बारा", ru: "Шарик", it: "Palloncino", fr: "Ballon" },
+          { hex: "#7c3aed", tr: "Gitar", en: "Guitar", de: "Gitarre", es: "Guitarra", zh: "吉他", hi: "गिटार", ru: "Гитара", it: "Chitarra", fr: "Guitare" },
+          { hex: "#ca8a04", tr: "Kutu", en: "Box", de: "Kiste", es: "Caja", zh: "盒子", hi: "डिब्बा", ru: "Коробка", it: "Scatola", fr: "Boîte" }
+        ]
+      },
+      {
+        mode: "match",
+        items: [
+          { hex: "#ef4444", tr: "Araba", en: "Car", de: "Auto", es: "Coche", zh: "汽车", hi: "कार", ru: "Машина", it: "Auto", fr: "Voiture" },
+          { hex: "#facc15", tr: "Otobüs", en: "Bus", de: "Bus", es: "Autobús", zh: "公交车", hi: "बस", ru: "Автобус", it: "Autobus", fr: "Bus" },
+          { hex: "#3b82f6", tr: "Tren", en: "Train", de: "Zug", es: "Tren", zh: "火车", hi: "रेलगाड़ी", ru: "Поезд", it: "Treno", fr: "Train" },
+          { hex: "#0ea5e9", tr: "Uçak", en: "Airplane", de: "Flugzeug", es: "Avión", zh: "飞机", hi: "हवाई जहाज़", ru: "Самолёт", it: "Aereo", fr: "Avion" },
+          { hex: "#0284c7", tr: "Gemi", en: "Ship", de: "Schiff", es: "Barco", zh: "轮船", hi: "जहाज़", ru: "Корабль", it: "Nave", fr: "Bateau" },
+          { hex: "#22c55e", tr: "Bisiklet", en: "Bicycle", de: "Fahrrad", es: "Bicicleta", zh: "自行车", hi: "साइकिल", ru: "Велосипед", it: "Bicicletta", fr: "Vélo" },
+          { hex: "#f97316", tr: "Kamyon", en: "Truck", de: "Lastwagen", es: "Camión", zh: "卡车", hi: "ट्रक", ru: "Грузовик", it: "Camion", fr: "Camion" },
+          { hex: "#16a34a", tr: "Traktör", en: "Tractor", de: "Traktor", es: "Tractor", zh: "拖拉机", hi: "ट्रैक्टर", ru: "Трактор", it: "Trattore", fr: "Tracteur" },
+          { hex: "#a855f7", tr: "Helikopter", en: "Helicopter", de: "Hubschrauber", es: "Helicóptero", zh: "直升机", hi: "हेलीकॉप्टर", ru: "Вертолёт", it: "Elicottero", fr: "Hélicoptère" },
+          { hex: "#dc2626", tr: "İtfaiye", en: "Fire Truck", de: "Feuerwehr", es: "Camión de bomberos", zh: "消防车", hi: "दमकल", ru: "Пожарная машина", it: "Pompieri", fr: "Pompier" },
+          { hex: "#f8fafc", tr: "Ambulans", en: "Ambulance", de: "Krankenwagen", es: "Ambulancia", zh: "救护车", hi: "एम्बुलेंस", ru: "Скорая помощь", it: "Ambulanza", fr: "Ambulance" },
+          { hex: "#1d4ed8", tr: "Polis Arabası", en: "Police Car", de: "Polizeiauto", es: "Coche de policía", zh: "警车", hi: "पुलिस कार", ru: "Полицейская машина", it: "Polizia", fr: "Voiture de police" },
+          { hex: "#eab308", tr: "Taksi", en: "Taxi", de: "Taxi", es: "Taxi", zh: "出租车", hi: "टैक्सी", ru: "Такси", it: "Taxi", fr: "Taxi" },
+          { hex: "#64748b", tr: "Motosiklet", en: "Motorcycle", de: "Motorrad", es: "Motocicleta", zh: "摩托车", hi: "मोटरसाइकिल", ru: "Мотоцикл", it: "Moto", fr: "Moto" },
+          { hex: "#ec4899", tr: "Skuter", en: "Scooter", de: "Roller", es: "Patinete", zh: "滑板车", hi: "स्कूटर", ru: "Самокат", it: "Monopattino", fr: "Trottinette" },
+          { hex: "#38bdf8", tr: "Yelkenli", en: "Sailboat", de: "Segelboot", es: "Velero", zh: "帆船", hi: "पाल नाव", ru: "Парусник", it: "Barca a vela", fr: "Voilier" },
+          { hex: "#ca8a04", tr: "Denizaltı", en: "Submarine", de: "U-Boot", es: "Submarino", zh: "潜水艇", hi: "पनडुब्बी", ru: "Подводная лодка", it: "Sottomarino", fr: "Sous-marin" },
+          { hex: "#6366f1", tr: "Roket", en: "Rocket", de: "Rakete", es: "Cohete", zh: "火箭", hi: "रॉकेट", ru: "Ракета", it: "Razzo", fr: "Fusée" },
+          { hex: "#f43f5e", tr: "Sıcak Hava Balonu", en: "Hot Air Balloon", de: "Heißluftballon", es: "Globo aerostático", zh: "热气球", hi: "गर्म हवा का गुब्बारा", ru: "Воздушный шар", it: "Mongolfiera", fr: "Montgolfière" },
+          { hex: "#0d9488", tr: "Metro", en: "Subway", de: "U-Bahn", es: "Metro", zh: "地铁", hi: "मेट्रो", ru: "Метро", it: "Metropolitana", fr: "Métro" },
+          { hex: "#b45309", tr: "Tramvay", en: "Tram", de: "Straßenbahn", es: "Tranvía", zh: "有轨电车", hi: "ट्राम", ru: "Трамвай", it: "Tram", fr: "Tramway" },
+          { hex: "#84cc16", tr: "Karavan", en: "Camper", de: "Wohnmobil", es: "Caravana", zh: "房车", hi: "कैम्पर", ru: "Автодом", it: "Camper", fr: "Camping-car" },
+          { hex: "#d97706", tr: "Kano", en: "Canoe", de: "Kanu", es: "Canoa", zh: "独木舟", hi: "डोंगी", ru: "Каноэ", it: "Canoa", fr: "Canoë" },
+          { hex: "#eab308", tr: "Kepçe", en: "Excavator", de: "Bagger", es: "Excavadora", zh: "挖掘机", hi: "खुदाई मशीन", ru: "Экскаватор", it: "Escavatore", fr: "Pelleteuse" },
+          { hex: "#06b6d4", tr: "Feribot", en: "Ferry", de: "Fähre", es: "Ferri", zh: "渡轮", hi: "नौका", ru: "Паром", it: "Traghetto", fr: "Ferry" }
+        ]
+      },
+      {
+        mode: "shadow",
+        items: [
+          { hex: "#94a3b8", tr: "Fil", en: "Elephant", de: "Elefant", es: "Elefante", zh: "大象", hi: "हाथी", ru: "Слон", it: "Elefante", fr: "Éléphant" },
+          { hex: "#f59e0b", tr: "Aslan", en: "Lion", de: "Löwe", es: "León", zh: "狮子", hi: "शेर", ru: "Лев", it: "Leone", fr: "Lion" },
+          { hex: "#eab308", tr: "Zürafa", en: "Giraffe", de: "Giraffe", es: "Jirafa", zh: "长颈鹿", hi: "जिराफ़", ru: "Жираф", it: "Giraffa", fr: "Girafe" },
+          { hex: "#b45309", tr: "Maymun", en: "Monkey", de: "Affe", es: "Mono", zh: "猴子", hi: "बंदर", ru: "Обезьяна", it: "Scimmia", fr: "Singe" },
+          { hex: "#22c55e", tr: "Kaplumbağa", en: "Turtle", de: "Schildkröte", es: "Tortuga", zh: "乌龟", hi: "कछुआ", ru: "Черепаха", it: "Tartaruga", fr: "Tortue" },
+          { hex: "#64748b", tr: "Zebra", en: "Zebra", de: "Zebra", es: "Cebra", zh: "斑马", hi: "ज़ेबरा", ru: "Зебра", it: "Zebra", fr: "Zèbre" },
+          { hex: "#78350f", tr: "Baykuş", en: "Owl", de: "Eule", es: "Búho", zh: "猫头鹰", hi: "उल्लू", ru: "Сова", it: "Gufo", fr: "Hibou" },
+          { hex: "#f97316", tr: "Kedi", en: "Cat", de: "Katze", es: "Gato", zh: "猫", hi: "बिल्ली", ru: "Кошка", it: "Gatto", fr: "Chat" },
+          { hex: "#d97706", tr: "Köpek", en: "Dog", de: "Hund", es: "Perro", zh: "狗", hi: "कुत्ता", ru: "Собака", it: "Cane", fr: "Chien" },
+          { hex: "#f43f5e", tr: "Tavşan", en: "Rabbit", de: "Hase", es: "Conejo", zh: "兔子", hi: "खरगोश", ru: "Кролик", it: "Coniglio", fr: "Lapin" },
+          { hex: "#92400e", tr: "Ayı", en: "Bear", de: "Bär", es: "Oso", zh: "熊", hi: "भालू", ru: "Медведь", it: "Orso", fr: "Ours" },
+          { hex: "#1e293b", tr: "Penguen", en: "Penguin", de: "Pinguin", es: "Pingüino", zh: "企鹅", hi: "पेंगुइन", ru: "Пингвин", it: "Pinguino", fr: "Manchot" },
+          { hex: "#0284c7", tr: "Yunus", en: "Dolphin", de: "Delfin", es: "Delfín", zh: "海豚", hi: "डॉल्फ़िन", ru: "Дельфин", it: "Delfino", fr: "Dauphin" },
+          { hex: "#16a34a", tr: "Kurbağa", en: "Frog", de: "Frosch", es: "Rana", zh: "青蛙", hi: "मेंढक", ru: "Лягушка", it: "Rana", fr: "Grenouille" },
+          { hex: "#ec4899", tr: "Kelebek", en: "Butterfly", de: "Schmetterling", es: "Mariposa", zh: "蝴蝶", hi: "तितली", ru: "Бабочка", it: "Farfalla", fr: "Papillon" },
+          { hex: "#facc15", tr: "Arı", en: "Bee", de: "Biene", es: "Abeja", zh: "蜜蜂", hi: "मधुमक्खी", ru: "Пчела", it: "Ape", fr: "Abeille" },
+          { hex: "#7c2d12", tr: "At", en: "Horse", de: "Pferd", es: "Caballo", zh: "马", hi: "घोड़ा", ru: "Лошадь", it: "Cavallo", fr: "Cheval" },
+          { hex: "#cbd5e1", tr: "Koyun", en: "Sheep", de: "Schaf", es: "Oveja", zh: "绵羊", hi: "भेड़", ru: "Овца", it: "Pecora", fr: "Mouton" },
+          { hex: "#475569", tr: "İnek", en: "Cow", de: "Kuh", es: "Vaca", zh: "奶牛", hi: "गाय", ru: "Корова", it: "Mucca", fr: "Vache" },
+          { hex: "#ea580c", tr: "Tilki", en: "Fox", de: "Fuchs", es: "Zorro", zh: "狐狸", hi: "लोमड़ी", ru: "Лиса", it: "Volpe", fr: "Renard" },
+          { hex: "#854d0e", tr: "Sincap", en: "Squirrel", de: "Eichhörnchen", es: "Ardilla", zh: "松鼠", hi: "गिलहरी", ru: "Белка", it: "Scoiattolo", fr: "Écureuil" },
+          { hex: "#15803d", tr: "Timsah", en: "Crocodile", de: "Krokodil", es: "Cocodrilo", zh: "鳄鱼", hi: "मगरमच्छ", ru: "Крокодил", it: "Coccodrillo", fr: "Crocodile" },
+          { hex: "#0369a1", tr: "Balina", en: "Whale", de: "Wal", es: "Ballena", zh: "鲸鱼", hi: "व्हेल", ru: "Кит", it: "Balena", fr: "Baleine" },
+          { hex: "#9333ea", tr: "Ahtapot", en: "Octopus", de: "Krake", es: "Pulpo", zh: "章鱼", hi: "ऑक्टोपस", ru: "Осьминог", it: "Polpo", fr: "Poulpe" },
+          { hex: "#38bdf8", tr: "Kuş", en: "Bird", de: "Vogel", es: "Pájaro", zh: "小鸟", hi: "चिड़िया", ru: "Птица", it: "Uccello", fr: "Oiseau" }
+        ]
+      },
+      {
+        mode: "match",
+        items: [
+          { hex: "#facc15", tr: "Güneş", en: "Sun", de: "Sonne", es: "Sol", zh: "太阳", hi: "सूरज", ru: "Солнце", it: "Sole", fr: "Soleil" },
+          { hex: "#fef08a", tr: "Ay", en: "Moon", de: "Mond", es: "Luna", zh: "月亮", hi: "चाँद", ru: "Луна", it: "Luna", fr: "Lune" },
+          { hex: "#fde047", tr: "Yıldız", en: "Star", de: "Stern", es: "Estrella", zh: "星星", hi: "तारा", ru: "Звезда", it: "Stella", fr: "Étoile" },
+          { hex: "#bae6fd", tr: "Bulut", en: "Cloud", de: "Wolke", es: "Nube", zh: "云", hi: "बादल", ru: "Облако", it: "Nuvola", fr: "Nuage" },
+          { hex: "#38bdf8", tr: "Yağmur", en: "Rain", de: "Regen", es: "Lluvia", zh: "雨", hi: "बारिश", ru: "Дождь", it: "Pioggia", fr: "Pluie" },
+          { hex: "#e0f2fe", tr: "Kar", en: "Snow", de: "Schnee", es: "Nieve", zh: "雪", hi: "बर्फ़", ru: "Снег", it: "Neve", fr: "Neige" },
+          { hex: "#ec4899", tr: "Gökkuşağı", en: "Rainbow", de: "Regenbogen", es: "Arcoíris", zh: "彩虹", hi: "इंद्रधनुष", ru: "Радуга", it: "Arcobaleno", fr: "Arc-en-ciel" },
+          { hex: "#16a34a", tr: "Ağaç", en: "Tree", de: "Baum", es: "Árbol", zh: "树", hi: "पेड़", ru: "Дерево", it: "Albero", fr: "Arbre" },
+          { hex: "#f43f5e", tr: "Çiçek", en: "Flower", de: "Blume", es: "Flor", zh: "花", hi: "फूल", ru: "Цветок", it: "Fiore", fr: "Fleur" },
+          { hex: "#22c55e", tr: "Yaprak", en: "Leaf", de: "Blatt", es: "Hoja", zh: "树叶", hi: "पत्ता", ru: "Лист", it: "Foglia", fr: "Feuille" },
+          { hex: "#64748b", tr: "Dağ", en: "Mountain", de: "Berg", es: "Montaña", zh: "山", hi: "पहाड़", ru: "Гора", it: "Montagna", fr: "Montagne" },
+          { hex: "#0284c7", tr: "Deniz", en: "Sea", de: "Meer", es: "Mar", zh: "大海", hi: "समुद्र", ru: "Море", it: "Mare", fr: "Mer" },
+          { hex: "#0ea5e9", tr: "Nehir", en: "River", de: "Fluss", es: "Río", zh: "河流", hi: "नदी", ru: "Река", it: "Fiume", fr: "Rivière" },
+          { hex: "#94a3b8", tr: "Taş", en: "Stone", de: "Stein", es: "Piedra", zh: "石头", hi: "पत्थर", ru: "Камень", it: "Pietra", fr: "Pierre" },
+          { hex: "#fde68a", tr: "Kum", en: "Sand", de: "Sand", es: "Arena", zh: "沙子", hi: "रेत", ru: "Песок", it: "Sabbia", fr: "Sable" },
+          { hex: "#4ade80", tr: "Çimen", en: "Grass", de: "Gras", es: "Hierba", zh: "草地", hi: "घास", ru: "Трава", it: "Erba", fr: "Herbe" },
+          { hex: "#b45309", tr: "Mantar", en: "Mushroom", de: "Pilz", es: "Seta", zh: "蘑菇", hi: "मशरूम", ru: "Гриб", it: "Fungo", fr: "Champignon" },
+          { hex: "#15803d", tr: "Kaktüs", en: "Cactus", de: "Kaktus", es: "Cactus", zh: "仙人掌", hi: "कैक्टस", ru: "Кактус", it: "Cactus", fr: "Cactus" },
+          { hex: "#65a30d", tr: "Palmiye", en: "Palm Tree", de: "Palme", es: "Palmera", zh: "棕榈树", hi: "ताड़ का पेड़", ru: "Пальма", it: "Palma", fr: "Palmier" },
+          { hex: "#38bdf8", tr: "Şelale", en: "Waterfall", de: "Wasserfall", es: "Cascada", zh: "瀑布", hi: "झरना", ru: "Водопад", it: "Cascata", fr: "Cascade" },
+          { hex: "#f59e0b", tr: "Şimşek", en: "Lightning", de: "Blitz", es: "Relámpago", zh: "闪电", hi: "बिजली", ru: "Молния", it: "Fulmine", fr: "Éclair" },
+          { hex: "#7dd3fc", tr: "Rüzgâr", en: "Wind", de: "Wind", es: "Viento", zh: "风", hi: "हवा", ru: "Ветер", it: "Vento", fr: "Vent" },
+          { hex: "#92400e", tr: "Toprak", en: "Soil", de: "Erde", es: "Tierra", zh: "泥土", hi: "मिट्टी", ru: "Земля", it: "Terra", fr: "Terre" },
+          { hex: "#166534", tr: "Çam Kozalağı", en: "Pinecone", de: "Tannenzapfen", es: "Piña de pino", zh: "松果", hi: "चीड़ का शंकु", ru: "Шишка", it: "Pigna", fr: "Pomme de pin" },
+          { hex: "#f9a8d4", tr: "Deniz Kabuğu", en: "Seashell", de: "Muschel", es: "Concha", zh: "贝壳", hi: "सीप", ru: "Ракушка", it: "Conchiglia", fr: "Coquillage" }
+        ]
+      },
+      {
+        mode: "habitat",
+        items: [
+          { hex: "#16a34a", place: { tr: "Orman", en: "Forest", de: "Wald", es: "Bosque", zh: "森林", hi: "जंगल", ru: "Лес", it: "Foresta", fr: "Forêt" }, tr: "Ayı", en: "Bear", de: "Bär", es: "Oso", zh: "熊", hi: "भालू", ru: "Медведь", it: "Orso", fr: "Ours" },
+          { hex: "#0284c7", place: { tr: "Okyanus", en: "Ocean", de: "Ozean", es: "Océano", zh: "海洋", hi: "महासागर", ru: "Океан", it: "Oceano", fr: "Océan" }, tr: "Balina", en: "Whale", de: "Wal", es: "Ballena", zh: "鲸鱼", hi: "व्हेल", ru: "Кит", it: "Balena", fr: "Baleine" },
+          { hex: "#f59e0b", place: { tr: "Çöl", en: "Desert", de: "Wüste", es: "Desierto", zh: "沙漠", hi: "रेगिस्तान", ru: "Пустыня", it: "Deserto", fr: "Désert" }, tr: "Deve", en: "Camel", de: "Kamel", es: "Camello", zh: "骆驼", hi: "ऊँट", ru: "Верблюд", it: "Cammello", fr: "Chameau" },
+          { hex: "#bae6fd", place: { tr: "Kutup", en: "Arctic", de: "Polargebiet", es: "Polo", zh: "极地", hi: "ध्रुवीय क्षेत्र", ru: "Арктика", it: "Polo", fr: "Pôle" }, tr: "Penguen", en: "Penguin", de: "Pinguin", es: "Pingüino", zh: "企鹅", hi: "पेंगुइन", ru: "Пингвин", it: "Pinguino", fr: "Manchot" },
+          { hex: "#84cc16", place: { tr: "Çiftlik", en: "Farm", de: "Bauernhof", es: "Granja", zh: "农场", hi: "खेत", ru: "Ферма", it: "Fattoria", fr: "Ferme" }, tr: "İnek", en: "Cow", de: "Kuh", es: "Vaca", zh: "奶牛", hi: "गाय", ru: "Корова", it: "Mucca", fr: "Vache" },
+          { hex: "#22c55e", place: { tr: "Gölet", en: "Pond", de: "Teich", es: "Estanque", zh: "池塘", hi: "तालाब", ru: "Пруд", it: "Stagno", fr: "Étang" }, tr: "Kurbağa", en: "Frog", de: "Frosch", es: "Rana", zh: "青蛙", hi: "मेंढक", ru: "Лягушка", it: "Rana", fr: "Grenouille" },
+          { hex: "#eab308", place: { tr: "Savan", en: "Savanna", de: "Savanne", es: "Sabana", zh: "草原", hi: "सवाना", ru: "Саванна", it: "Savana", fr: "Savane" }, tr: "Zürafa", en: "Giraffe", de: "Giraffe", es: "Jirafa", zh: "长颈鹿", hi: "जिराफ़", ru: "Жираф", it: "Giraffa", fr: "Girafe" },
+          { hex: "#facc15", place: { tr: "Kovan", en: "Beehive", de: "Bienenstock", es: "Colmena", zh: "蜂巢", hi: "छत्ता", ru: "Улей", it: "Alveare", fr: "Ruche" }, tr: "Arı", en: "Bee", de: "Biene", es: "Abeja", zh: "蜜蜂", hi: "मधुमक्खी", ru: "Пчела", it: "Ape", fr: "Abeille" },
+          { hex: "#15803d", place: { tr: "Yağmur Ormanı", en: "Rainforest", de: "Regenwald", es: "Selva", zh: "雨林", hi: "वर्षावन", ru: "Джунгли", it: "Giungla", fr: "Jungle" }, tr: "Maymun", en: "Monkey", de: "Affe", es: "Mono", zh: "猴子", hi: "बंदर", ru: "Обезьяна", it: "Scimmia", fr: "Singe" },
+          { hex: "#0369a1", place: { tr: "Mercan Kayalığı", en: "Coral Reef", de: "Korallenriff", es: "Arrecife", zh: "珊瑚礁", hi: "मूंगा चट्टान", ru: "Риф", it: "Barriera corallina", fr: "Récif" }, tr: "Palyaço Balığı", en: "Clownfish", de: "Clownfisch", es: "Pez payaso", zh: "小丑鱼", hi: "क्लाउनफ़िश", ru: "Рыба-клоун", it: "Pesce pagliaccio", fr: "Poisson-clown" },
+          { hex: "#78350f", place: { tr: "Ağaç Kovuğu", en: "Tree Hollow", de: "Baumhöhle", es: "Hueco del árbol", zh: "树洞", hi: "पेड़ का कोटर", ru: "Дупло", it: "Tronco cavo", fr: "Creux d'arbre" }, tr: "Baykuş", en: "Owl", de: "Eule", es: "Búho", zh: "猫头鹰", hi: "उल्लू", ru: "Сова", it: "Gufo", fr: "Hibou" },
+          { hex: "#64748b", place: { tr: "Yüksek Dağlar", en: "High Mountains", de: "Hochgebirge", es: "Montañas", zh: "高山", hi: "ऊँचे पहाड़", ru: "Высокие горы", it: "Alta montagna", fr: "Hautes montagnes" }, tr: "Kartal", en: "Eagle", de: "Adler", es: "Águila", zh: "老鹰", hi: "गरुड़", ru: "Орёл", it: "Aquila", fr: "Aigle" },
+          { hex: "#92400e", place: { tr: "Toprak Yuva", en: "Burrow", de: "Erdhöhle", es: "Madriguera", zh: "洞穴", hi: "बिल", ru: "Нора", it: "Tana", fr: "Terrier" }, tr: "Tavşan", en: "Rabbit", de: "Hase", es: "Conejo", zh: "兔子", hi: "खरगोश", ru: "Кролик", it: "Coniglio", fr: "Lapin" },
+          { hex: "#b45309", place: { tr: "Karınca Yuvası", en: "Anthill", de: "Ameisenhaufen", es: "Hormiguero", zh: "蚁丘", hi: "बाँबी", ru: "Муравейник", it: "Formicaio", fr: "Fourmilière" }, tr: "Karınca", en: "Ant", de: "Ameise", es: "Hormiga", zh: "蚂蚁", hi: "चींटी", ru: "Муравей", it: "Formica", fr: "Fourmi" },
+          { hex: "#38bdf8", place: { tr: "Gökyüzü", en: "Sky", de: "Himmel", es: "Cielo", zh: "天空", hi: "आसमान", ru: "Небо", it: "Cielo", fr: "Ciel" }, tr: "Kırlangıç", en: "Swallow", de: "Schwalbe", es: "Golondrina", zh: "燕子", hi: "अबाबील", ru: "Ласточка", it: "Rondine", fr: "Hirondelle" },
+          { hex: "#0d9488", place: { tr: "Nehir Kıyısı", en: "Riverbank", de: "Flussufer", es: "Orilla del río", zh: "河岸", hi: "नदी तट", ru: "Берег реки", it: "Riva del fiume", fr: "Rive" }, tr: "Kunduz", en: "Beaver", de: "Biber", es: "Castor", zh: "海狸", hi: "ऊदबिलाव", ru: "Бобр", it: "Castoro", fr: "Castor" },
+          { hex: "#ca8a04", place: { tr: "Kümes", en: "Coop", de: "Hühnerstall", es: "Gallinero", zh: "鸡舍", hi: "दड़बा", ru: "Курятник", it: "Pollaio", fr: "Poulailler" }, tr: "Tavuk", en: "Chicken", de: "Huhn", es: "Gallina", zh: "母鸡", hi: "मुर्गी", ru: "Курица", it: "Gallina", fr: "Poule" },
+          { hex: "#4ade80", place: { tr: "Çayır", en: "Meadow", de: "Wiese", es: "Pradera", zh: "草甸", hi: "चरागाह", ru: "Луг", it: "Prato", fr: "Prairie" }, tr: "Koyun", en: "Sheep", de: "Schaf", es: "Oveja", zh: "绵羊", hi: "भेड़", ru: "Овца", it: "Pecora", fr: "Mouton" },
+          { hex: "#1e3a8a", place: { tr: "Derin Deniz", en: "Deep Sea", de: "Tiefsee", es: "Mar profundo", zh: "深海", hi: "गहरा समुद्र", ru: "Глубокое море", it: "Mare profondo", fr: "Mer profonde" }, tr: "Yunus", en: "Dolphin", de: "Delfin", es: "Delfín", zh: "海豚", hi: "डॉल्फ़िन", ru: "Дельфин", it: "Delfino", fr: "Dauphin" },
+          { hex: "#ea580c", place: { tr: "Çalılık", en: "Bushland", de: "Buschland", es: "Matorral", zh: "灌木丛", hi: "झाड़ी", ru: "Кустарник", it: "Boscaglia", fr: "Brousse" }, tr: "Tilki", en: "Fox", de: "Fuchs", es: "Zorro", zh: "狐狸", hi: "लोमड़ी", ru: "Лиса", it: "Volpe", fr: "Renard" },
+          { hex: "#854d0e", place: { tr: "Ağaç Dalı", en: "Tree Branch", de: "Ast", es: "Rama", zh: "树枝", hi: "डाली", ru: "Ветка", it: "Ramo", fr: "Branche" }, tr: "Sincap", en: "Squirrel", de: "Eichhörnchen", es: "Ardilla", zh: "松鼠", hi: "गिलहरी", ru: "Белка", it: "Scoiattolo", fr: "Écureuil" },
+          { hex: "#15803d", place: { tr: "Bataklık", en: "Swamp", de: "Sumpf", es: "Pantano", zh: "沼泽", hi: "दलदल", ru: "Болото", it: "Palude", fr: "Marais" }, tr: "Timsah", en: "Crocodile", de: "Krokodil", es: "Cocodrilo", zh: "鳄鱼", hi: "मगरमच्छ", ru: "Крокодил", it: "Coccodrillo", fr: "Crocodile" },
+          { hex: "#6366f1", place: { tr: "Gece Göğü", en: "Night Sky", de: "Nachthimmel", es: "Cielo nocturno", zh: "夜空", hi: "रात का आसमान", ru: "Ночное небо", it: "Cielo notturno", fr: "Ciel nocturne" }, tr: "Yarasa", en: "Bat", de: "Fledermaus", es: "Murciélago", zh: "蝙蝠", hi: "चमगादड़", ru: "Летучая мышь", it: "Pipistrello", fr: "Chauve-souris" },
+          { hex: "#fde68a", place: { tr: "Kumsal", en: "Beach", de: "Strand", es: "Playa", zh: "沙滩", hi: "समुद्र तट", ru: "Пляж", it: "Spiaggia", fr: "Plage" }, tr: "Yengeç", en: "Crab", de: "Krabbe", es: "Cangrejo", zh: "螃蟹", hi: "केकड़ा", ru: "Краб", it: "Granchio", fr: "Crabe" },
+          { hex: "#166534", place: { tr: "Çam Ormanı", en: "Pine Forest", de: "Kiefernwald", es: "Pinar", zh: "松林", hi: "देवदार जंगल", ru: "Сосновый лес", it: "Pineta", fr: "Pinède" }, tr: "Geyik", en: "Deer", de: "Hirsch", es: "Ciervo", zh: "鹿", hi: "हिरण", ru: "Олень", it: "Cervo", fr: "Cerf" }
+        ]
+      },
+      {
+        mode: "function",
+        items: [
+          { hex: "#3b82f6", task: { tr: "Boyama Yapmak", en: "To Paint", de: "Malen", es: "Pintar", zh: "涂色", hi: "रंग भरना", ru: "Рисовать", it: "Dipingere", fr: "Peindre" }, tr: "Fırça", en: "Brush", de: "Pinsel", es: "Pincel", zh: "画笔", hi: "ब्रश", ru: "Кисть", it: "Pennello", fr: "Pinceau" },
+          { hex: "#eab308", task: { tr: "Kapı Açmak", en: "Unlock Door", de: "Tür öffnen", es: "Abrir puerta", zh: "开门", hi: "दरवाज़ा खोलना", ru: "Открыть дверь", it: "Aprire porta", fr: "Ouvrir porte" }, tr: "Anahtar", en: "Key", de: "Schlüssel", es: "Llave", zh: "钥匙", hi: "चाबी", ru: "Ключ", it: "Chiave", fr: "Clé" },
+          { hex: "#ec4899", task: { tr: "Yağmurdan Korunmak", en: "Stay Dry in Rain", de: "Schutz vor Regen", es: "Cubrirse de lluvia", zh: "遮雨", hi: "बारिश से बचना", ru: "Защита от дождя", it: "Riparo pioggia", fr: "Abri pluie" }, tr: "Şemsiye", en: "Umbrella", de: "Regenschirm", es: "Paraguas", zh: "雨伞", hi: "छाता", ru: "Зонт", it: "Ombrello", fr: "Parapluie" },
+          { hex: "#06b6d4", task: { tr: "Diş Temizlemek", en: "Brush Teeth", de: "Zähne putzen", es: "Lavarse dientes", zh: "刷牙", hi: "दाँत साफ़ करना", ru: "Чистить зубы", it: "Lavare denti", fr: "Brosser dents" }, tr: "Diş Fırçası", en: "Toothbrush", de: "Zahnbürste", es: "Cepillo", zh: "牙刷", hi: "टूथब्रश", ru: "Зубная щётка", it: "Spazzolino", fr: "Brosse à dents" },
+          { hex: "#f59e0b", task: { tr: "Yazı Yazmak", en: "To Write", de: "Schreiben", es: "Escribir", zh: "写字", hi: "लिखना", ru: "Писать", it: "Scrivere", fr: "Écrire" }, tr: "Kalem", en: "Pencil", de: "Bleistift", es: "Lápiz", zh: "铅笔", hi: "पेंसिल", ru: "Карандаш", it: "Matita", fr: "Crayon" },
+          { hex: "#facc15", task: { tr: "Odayı Aydınlatmak", en: "Light the Room", de: "Zimmer beleuchten", es: "Iluminar", zh: "照明", hi: "रोशनी करना", ru: "Освещать", it: "Illuminare", fr: "Éclairer" }, tr: "Lamba", en: "Lamp", de: "Lampe", es: "Lámpara", zh: "台灯", hi: "लैंप", ru: "Лампа", it: "Lampada", fr: "Lampe" },
+          { hex: "#64748b", task: { tr: "Çorba İçmek", en: "Eat Soup", de: "Suppe essen", es: "Comer sopa", zh: "喝汤", hi: "सूप पीना", ru: "Есть суп", it: "Mangiare zuppa", fr: "Manger soupe" }, tr: "Kaşık", en: "Spoon", de: "Löffel", es: "Cuchara", zh: "勺子", hi: "चम्मच", ru: "Ложка", it: "Cucchiaio", fr: "Cuillère" },
+          { hex: "#84cc16", task: { tr: "Kağıt Kesmek", en: "Cut Paper", de: "Papier schneiden", es: "Cortar papel", zh: "剪纸", hi: "कागज़ काटना", ru: "Резать бумагу", it: "Tagliare carta", fr: "Couper papier" }, tr: "Makas", en: "Scissors", de: "Schere", es: "Tijeras", zh: "剪刀", hi: "कैंची", ru: "Ножницы", it: "Forbici", fr: "Ciseaux" },
+          { hex: "#38bdf8", task: { tr: "El Yıkamak", en: "Wash Hands", de: "Hände waschen", es: "Lavar manos", zh: "洗手", hi: "हाथ धोना", ru: "Мыть руки", it: "Lavare mani", fr: "Laver mains" }, tr: "Sabun", en: "Soap", de: "Seife", es: "Jabón", zh: "肥皂", hi: "साबुन", ru: "Мыло", it: "Sapone", fr: "Savon" },
+          { hex: "#f97316", task: { tr: "Kurulanmak", en: "Dry Off", de: "Abtrocknen", es: "Secarse", zh: "擦干", hi: "पोंछना", ru: "Вытираться", it: "Asciugarsi", fr: "S'essuyer" }, tr: "Havlu", en: "Towel", de: "Handtuch", es: "Toalla", zh: "毛巾", hi: "तौलिया", ru: "Полотенце", it: "Asciugamano", fr: "Serviette" },
+          { hex: "#6366f1", task: { tr: "Rahat Uyumak", en: "Sleep Comfortably", de: "Bequem schlafen", es: "Dormir cómodo", zh: "舒适睡觉", hi: "आराम से सोना", ru: "Удобно спать", it: "Dormire comodo", fr: "Dormir confort" }, tr: "Yastık", en: "Pillow", de: "Kissen", es: "Almohada", zh: "枕头", hi: "तकिया", ru: "Подушка", it: "Cuscino", fr: "Oreiller" },
+          { hex: "#a855f7", task: { tr: "Zamanı Görmek", en: "Tell Time", de: "Zeit ablesen", es: "Ver la hora", zh: "看时间", hi: "समय देखना", ru: "Смотреть время", it: "Guardare ora", fr: "Voir l'heure" }, tr: "Saat", en: "Clock", de: "Uhr", es: "Reloj", zh: "时钟", hi: "घड़ी", ru: "Часы", it: "Orologio", fr: "Horloge" },
+          { hex: "#7c3aed", task: { tr: "Müzik Çalmak", en: "Play Music", de: "Musik spielen", es: "Tocar música", zh: "演奏音乐", hi: "संगीत बजाना", ru: "Играть музыку", it: "Suonare musica", fr: "Jouer musique" }, tr: "Gitar", en: "Guitar", de: "Gitarre", es: "Guitarra", zh: "吉他", hi: "गिटार", ru: "Гитара", it: "Chitarra", fr: "Guitare" },
+          { hex: "#1e293b", task: { tr: "Net Görmek", en: "See Clearly", de: "Klar sehen", es: "Ver mejor", zh: "看清楚", hi: "साफ़ देखना", ru: "Чётко видеть", it: "Vedere bene", fr: "Voir clair" }, tr: "Gözlük", en: "Glasses", de: "Brille", es: "Gafas", zh: "眼镜", hi: "चश्मा", ru: "Очки", it: "Occhiali", fr: "Lunettes" },
+          { hex: "#dc2626", task: { tr: "Yürümek", en: "Walk Safely", de: "Sicher gehen", es: "Caminar", zh: "走路", hi: "चलना", ru: "Ходить", it: "Camminare", fr: "Marcher" }, tr: "Ayakkabı", en: "Shoe", de: "Schuh", es: "Zapato", zh: "鞋子", hi: "जूता", ru: "Ботинок", it: "Scarpa", fr: "Chaussure" },
+          { hex: "#3b82f6", task: { tr: "Hikaye Okumak", en: "Read Stories", de: "Geschichten lesen", es: "Leer cuentos", zh: "读故事", hi: "कहानी पढ़ना", ru: "Читать сказки", it: "Leggere storie", fr: "Lire histoires" }, tr: "Kitap", en: "Book", de: "Buch", es: "Libro", zh: "书", hi: "किताब", ru: "Книга", it: "Libro", fr: "Livre" },
+          { hex: "#22c55e", task: { tr: "Eşya Taşımak", en: "Carry Things", de: "Sachen tragen", es: "Llevar cosas", zh: "背东西", hi: "सामान ले जाना", ru: "Носить вещи", it: "Portare cose", fr: "Transporter" }, tr: "Çanta", en: "Bag", de: "Tasche", es: "Mochila", zh: "书包", hi: "बस्ता", ru: "Рюкзак", it: "Zaino", fr: "Sac" },
+          { hex: "#92400e", task: { tr: "Oturmak", en: "Sit Down", de: "Sitzen", es: "Sentarse", zh: "坐下", hi: "बैठना", ru: "Сидеть", it: "Sedersi", fr: "S'asseoir" }, tr: "Sandalye", en: "Chair", de: "Stuhl", es: "Silla", zh: "椅子", hi: "कुर्सी", ru: "Стул", it: "Sedia", fr: "Chaise" },
+          { hex: "#b45309", task: { tr: "Yemek Koymak", en: "Set Food", de: "Essen abstellen", es: "Poner comida", zh: "放食物", hi: "खाना रखना", ru: "Накрыть стол", it: "Appoggiare cibo", fr: "Poser repas" }, tr: "Masa", en: "Table", de: "Tisch", es: "Mesa", zh: "桌子", hi: "मेज़", ru: "Стол", it: "Tavolo", fr: "Table" },
+          { hex: "#0284c7", task: { tr: "Su İçmek", en: "Drink Water", de: "Wasser trinken", es: "Beber agua", zh: "喝水", hi: "पानी पीना", ru: "Пить воду", it: "Bere acqua", fr: "Boire eau" }, tr: "Bardak", en: "Cup", de: "Becher", es: "Vaso", zh: "杯子", hi: "गिलास", ru: "Стакан", it: "Bicchiere", fr: "Verre" },
+          { hex: "#14b8a6", task: { tr: "Sıcak Tutmak", en: "Keep Warm", de: "Warm halten", es: "Abrigar", zh: "保暖", hi: "गर्म रखना", ru: "Согревать", it: "Tenere caldo", fr: "Tenir chaud" }, tr: "Battaniye", en: "Blanket", de: "Decke", es: "Manta", zh: "毯子", hi: "कंबल", ru: "Одеяло", it: "Coperta", fr: "Couverture" },
+          { hex: "#d97706", task: { tr: "Güneşten Korunmak", en: "Shade from Sun", de: "Sonnenschutz", es: "Proteger del sol", zh: "遮阳", hi: "धूप से बचाव", ru: "Защита от солнца", it: "Riparo sole", fr: "Ombre soleil" }, tr: "Şapka", en: "Hat", de: "Hut", es: "Sombrero", zh: "帽子", hi: "टोपी", ru: "Шляпа", it: "Cappello", fr: "Chapeau" },
+          { hex: "#ef4444", task: { tr: "Zıplayıp Oynamak", en: "Bounce & Play", de: "Springen & Spielen", es: "Botar y jugar", zh: "拍球玩耍", hi: "उछलना और खेलना", ru: "Прыгать и играть", it: "Rimbalzare", fr: "Rebondir" }, tr: "Top", en: "Ball", de: "Ball", es: "Pelota", zh: "球", hi: "गेंद", ru: "Мяч", it: "Palla", fr: "Ballon" },
+          { hex: "#f43f5e", task: { tr: "Kutlama Yapmak", en: "Celebrate Joy", de: "Feiern", es: "Celebrar", zh: "庆祝", hi: "जश्न मनाना", ru: "Праздновать", it: "Festeggiare", fr: "Fêter" }, tr: "Balon", en: "Balloon", de: "Luftballon", es: "Globo", zh: "气球", hi: "गुब्बारा", ru: "Шарик", it: "Palloncino", fr: "Ballon" },
+          { hex: "#ca8a04", task: { tr: "Eşya Saklamak", en: "Store Items", de: "Dinge aufbewahren", es: "Guardar cosas", zh: "收纳物品", hi: "सामान रखना", ru: "Хранить вещи", it: "Conservare", fr: "Ranger" }
+        ]
+      },
+      {
+        mode: "profession",
+        items: [
+          { hex: "#ef4444", tool: { tr: "Hortum & Kask", en: "Hose & Helmet", de: "Schlauch & Helm", es: "Manguera y casco", zh: "水带和头盔", hi: "हौज़ और हेलमेट", ru: "Шланг и каска", it: "Manichetta e casco", fr: "Tuyau et casque" }, tr: "İtfaiyeci", en: "Firefighter", de: "Feuerwehrmann", es: "Bombero", zh: "消防员", hi: "दमकलकर्मी", ru: "Пожарный", it: "Pompiere", fr: "Pompier" },
+          { hex: "#f8fafc", tool: { tr: "Stetoskop", en: "Stethoscope", de: "Stethoskop", es: "Estetoscopio", zh: "听诊器", hi: "स्टेथोस्कोप", ru: "Стетоскоп", it: "Stetoscopio", fr: "Stéthoscope" }, tr: "Doktor", en: "Doctor", de: "Arzt", es: "Doctor", zh: "医生", hi: "डॉक्टर", ru: "Врач", it: "Dottore", fr: "Médecin" },
+          { hex: "#3b82f6", tool: { tr: "Fırça & Tuval", en: "Brush & Canvas", de: "Pinsel & Leinwand", es: "Pincel y lienzo", zh: "画笔和画布", hi: "ब्रश और कैनवास", ru: "Кисть и холст", it: "Pennello e tela", fr: "Pinceau et toile" }, tr: "Ressam", en: "Painter", de: "Maler", es: "Pintor", zh: "画家", hi: "चित्रकार", ru: "Художник", it: "Pittore", fr: "Peintre" },
+          { hex: "#f97316", tool: { tr: "Tencere & Kepçe", en: "Pot & Ladle", de: "Topf & Kelle", es: "Olla y cucharón", zh: "锅和汤勺", hi: "बर्तन और करछुल", ru: "Кастрюля и половник", it: "Pentola e mestolo", fr: "Casserole et louche" }, tr: "Aşçı", en: "Chef", de: "Koch", es: "Cocinero", zh: "厨师", hi: "रसोइया", ru: "Повар", it: "Cuoco", fr: "Chef" },
+          { hex: "#16a34a", tool: { tr: "Traktör & Kürek", en: "Tractor & Spade", de: "Traktor & Spaten", es: "Tractor y pala", zh: "拖拉机和铲子", hi: "ट्रैक्टर और फावड़ा", ru: "Трактор и лопата", it: "Trattore e vanga", fr: "Tracteur et pelle" }, tr: "Çiftçi", en: "Farmer", de: "Bauer", es: "Granjero", zh: "农民", hi: "किसान", ru: "Фермер", it: "Contadino", fr: "Agriculteur" },
+          { hex: "#6366f1", tool: { tr: "Roket & Kask", en: "Rocket & Helmet", de: "Rakete & Helm", es: "Cohete y casco", zh: "火箭和头盔", hi: "रॉकेट और हेलमेट", ru: "Ракета и шлем", it: "Razzo e casco", fr: "Fusée et casque" }, tr: "Astronot", en: "Astronaut", de: "Astronaut", es: "Astronauta", zh: "宇航员", hi: "अंतरिक्ष यात्री", ru: "Космонавт", it: "Astronauta", fr: "Astronaute" },
+          { hex: "#f59e0b", tool: { tr: "Kitap & Kalem", en: "Book & Pen", de: "Buch & Stift", es: "Libro y lápiz", zh: "书本和笔", hi: "किताब और कलम", ru: "Книга и ручка", it: "Libro e penna", fr: "Livre et stylo" }, tr: "Öğretmen", en: "Teacher", de: "Lehrer", es: "Maestro", zh: "老师", hi: "शिक्षक", ru: "Учитель", it: "Insegnante", fr: "Professeur" },
+          { hex: "#7c3aed", tool: { tr: "Nota & Gitar", en: "Notes & Guitar", de: "Noten & Gitarre", es: "Notas y guitarra", zh: "乐谱和吉他", hi: "सुर और गिटार", ru: "Ноты и гитара", it: "Note e chitarra", fr: "Notes et guitare" }, tr: "Müzisyen", en: "Musician", de: "Musiker", es: "Músico", zh: "音乐家", hi: "संगीतकार", ru: "Музыкант", it: "Musicista", fr: "Musicien" },
+          { hex: "#0284c7", tool: { tr: "Dümen & Pusula", en: "Helm & Compass", de: "Ruder & Kompass", es: "Timón y brújula", zh: "船舵和指南针", hi: "पतवार और कंपास", ru: "Штурвал и компас", it: "Timone e bussola", fr: "Barre et boussole" }, tr: "Kaptan", en: "Captain", de: "Kapitän", es: "Capitán", zh: "船长", hi: "कप्तान", ru: "Капитан", it: "Capitano", fr: "Capitaine" },
+          { hex: "#eab308", tool: { tr: "Baret & Cetvel", en: "Hardhat & Ruler", de: "Helm & Lineal", es: "Casco y regla", zh: "安全帽和尺子", hi: "हेलमेट और स्केल", ru: "Каска и линейка", it: "Casco e riga", fr: "Casque et règle" }, tr: "Mimar", en: "Architect", de: "Architekt", es: "Arquitecto", zh: "建筑师", hi: "वास्तुकार", ru: "Архитектор", it: "Architetto", fr: "Architecte" },
+          { hex: "#ec4899", tool: { tr: "Makas & Tarak", en: "Scissors & Comb", de: "Schere & Kamm", es: "Tijeras y peine", zh: "剪刀和梳子", hi: "कैंची और कंघी", ru: "Ножницы и расчёска", it: "Forbici e pettine", fr: "Ciseaux et peigne" }, tr: "Kuaför", en: "Hairdresser", de: "Friseur", es: "Peluquero", zh: "理发师", hi: "नाई", ru: "Парикмахер", it: "Parrucchiere", fr: "Coiffeur" },
+          { hex: "#d97706", tool: { tr: "Fırın & Hamur", en: "Oven & Dough", de: "Ofen & Teig", es: "Horno y masa", zh: "烤箱和面团", hi: "ओवन और आटा", ru: "Печь и тесто", it: "Forno e impasto", fr: "Four et pâte" }, tr: "Fırıncı", en: "Baker", de: "Bäcker", es: "Panadero", zh: "面包师", hi: "बेक़र", ru: "Пекарь", it: "Panettiere", fr: "Boulanger" },
+          { hex: "#22c55e", tool: { tr: "Sulama Kabı", en: "Watering Can", de: "Gießkanne", es: "Regadera", zh: "洒水壶", hi: "पानी का झारा", ru: "Лейка", it: "Annaffiatoio", fr: "Arrosoir" }, tr: "Bahçıvan", en: "Gardener", de: "Gärtner", es: "Jardinero", zh: "园丁", hi: "माली", ru: "Садовник", it: "Giardiniere", fr: "Jardinier" },
+          { hex: "#64748b", tool: { tr: "Fotoğraf Makinesi", en: "Camera", de: "Kamera", es: "Cámara", zh: "相机", hi: "कैमरा", ru: "Фотоаппарат", it: "Fotocamera", fr: "Appareil photo" }, tr: "Fotoğrafçı", en: "Photographer", de: "Fotograf", es: "Fotógrafo", zh: "摄影师", hi: "फ़ोटोग्राफ़र", ru: "Фотограф", it: "Fotografo", fr: "Photographe" },
+          { hex: "#1d4ed8", tool: { tr: "Düdük & Rozet", en: "Whistle & Badge", de: "Pfeife & Marke", es: "Silbato y placa", zh: "哨子和徽章", hi: "सीटी और बैज", ru: "Свисток и значок", it: "Fischietto e distintivo", fr: "Sifflet et badge" }, tr: "Polis", en: "Police Officer", de: "Polizist", es: "Policía", zh: "警察", hi: "पुलिसकर्मी", ru: "Полицейский", it: "Poliziotto", fr: "Policier" },
+          { hex: "#06b6d4", tool: { tr: "Mikroskop", en: "Microscope", de: "Mikroskop", es: "Microscopio", zh: "显微镜", hi: "माइक्रोस्कोप", ru: "Микроскоп", it: "Microscopio", fr: "Microscope" }, tr: "Bilim İnsanı", en: "Scientist", de: "Wissenschaftler", es: "Científico", zh: "科学家", hi: "वैज्ञानिक", ru: "Учёный", it: "Scienziato", fr: "Scientifique" },
+          { hex: "#f43f5e", tool: { tr: "Mektup Çantası", en: "Mail Bag", de: "Posttasche", es: "Bolsa de correo", zh: "邮包", hi: "डाक थैला", ru: "Почтовая сумка", it: "Borsa posta", fr: "Sac postal" }, tr: "Postacı", en: "Mail Carrier", de: "Briefträger", es: "Cartero", zh: "邮递员", hi: "डाकिया", ru: "Почтальон", it: "Postino", fr: "Facteur" },
+          { hex: "#0d9488", tool: { tr: "Düdük & Kronometre", en: "Whistle & Timer", de: "Pfeife & Stoppuhr", es: "Silbato y cronómetro", zh: "哨子和秒表", hi: "सीटी और घड़ी", ru: "Свисток и таймер", it: "Fischietto e timer", fr: "Sifflet et chrono" }, tr: "Antrenör", en: "Coach", de: "Trainer", es: "Entrenador", zh: "教练", hi: "प्रशिक्षक", ru: "Тренер", it: "Allenatore", fr: "Entraîneur" },
+          { hex: "#ca8a04", tool: { tr: "İğne & İplik", en: "Needle & Thread", de: "Nadel & Faden", es: "Aguja e hilo", zh: "针和线", hi: "सुई और धागा", ru: "Игла и нитка", it: "Ago e filo", fr: "Aiguille et fil" }, tr: "Terzi", en: "Tailor", de: "Schneider", es: "Sastre", zh: "裁缝", hi: "दर्ज़ी", ru: "Портной", it: "Sarto", fr: "Couturier" },
+          { hex: "#b45309", tool: { tr: "Testere & Çekiç", en: "Saw & Hammer", de: "Säge & Hammer", es: "Sierra y martillo", zh: "锯子和锤子", hi: "आरी और हथौड़ा", ru: "Пила и молоток", it: "Sega e martello", fr: "Scie et marteau" }, tr: "Marangoz", en: "Carpenter", de: "Tischler", es: "Carpintero", zh: "木匠", hi: "बढ़ई", ru: "Столяр", it: "Falegname", fr: "Menuisier" },
+          { hex: "#38bdf8", tool: { tr: "Kova & Fırça", en: "Bucket & Brush", de: "Eimer & Bürste", es: "Cubo y cepillo", zh: "水桶和刷子", hi: "बाल्टी और ब्रश", ru: "Ведро и щётка", it: "Secchio e spazzola", fr: "Seau et brosse" }, tr: "Temizlik Görevlisi", en: "Cleaner", de: "Reinigungskraft", es: "Limpiador", zh: "清洁工", hi: "सफ़ाईकर्मी", ru: "Уборщик", it: "Addetto pulizie", fr: "Agent d'entretien" },
+          { hex: "#9333ea", tool: { tr: "Büyüteç & Pusula", en: "Magnifier & Compass", de: "Lupe & Kompass", es: "Lupa y brújula", zh: "放大镜和指南针", hi: "आवर्धक और कंपास", ru: "Лупа и компас", it: "Lente e bussola", fr: "Loupe et boussole" }, tr: "Kaşif", en: "Explorer", de: "Entdecker", es: "Explorador", zh: "探险家", hi: "खोजकर्ता", ru: "Исследователь", it: "Esploratore", fr: "Explorateur" },
+          { hex: "#16a34a", tool: { tr: "Kedi & Stetoskop", en: "Pet & Stethoscope", de: "Tier & Stethoskop", es: "Mascota y estetoscopio", zh: "宠物和听诊器", hi: "पशु और स्टेथोस्कोप", ru: "Питомец и стетоскоп", it: "Animale e stetoscopio", fr: "Animal et stéthoscope" }, tr: "Veteriner", en: "Veterinarian", de: "Tierarzt", es: "Veterinario", zh: "兽医", hi: "पशु चिकित्सक", ru: "Ветеринар", it: "Veterinario", fr: "Vétérinaire" },
+          { hex: "#4f46e5", tool: { tr: "Teleskop", en: "Telescope", de: "Teleskop", es: "Telescopio", zh: "望远镜", hi: "दूरबीन", ru: "Телескоп", it: "Telescopio", fr: "Télescope" }, tr: "Gökbilimci", en: "Astronomer", de: "Astronom", es: "Astrónomo", zh: "天文学家", hi: "खगोलशास्त्री", ru: "Астроном", it: "Astronomo", fr: "Astronome" },
+          { hex: "#fb7185", tool: { tr: "Çiçek & Makas", en: "Flowers & Shears", de: "Blumen & Schere", es: "Flores y tijeras", zh: "花朵和花剪", hi: "फूल और कैंची", ru: "Цветы и ножницы", it: "Fiori e forbici", fr: "Fleurs et ciseaux" }, tr: "Çiçekçi", en: "Florist", de: "Florist", es: "Florista", zh: "花店老板", hi: "फूलवाला", ru: "Флорист", it: "Fiorista", fr: "Fleuriste" }
+        ]
       }
-      return "en";
+    ];
+
+    // Her öğeye `./assets/bolum{1..10}/{01..25}.png` yolunu ekle
+    const LEVELS = RAW_LEVELS.map((lvl, lIdx) => {
+      const num = lIdx + 1;
+      return {
+        index: lIdx,
+        mode: lvl.mode,
+        items: lvl.items.map((it, iIdx) => {
+          const fileNo = String(iIdx + 1).padStart(2, "0");
+          return {
+            id: `b${num}_${fileNo}`,
+            img: `./assets/bolum${num}/${fileNo}.png`,
+            ...it
+          };
+        })
+      };
+    });
+
+    // =========================================================================
+    // 3. KALICI DURUM, TEKRAR ÖNLEYİCİ KUYRUK VE SES MOTORU
+    // =========================================================================
+    const STORAGE_KEY = "minik_kasif_v3_state";
+
+    function detectDeviceLang() {
+      const raw = (navigator.language || "en").slice(0, 2).toLowerCase();
+      return UI_TEXT[raw] ? raw : "en";
     }
 
-    function freshState() {
+    function defaultState() {
       return {
-        lang: detectDeviceLanguage(),
-        unlockedLevel: 1,
-        currentLevel: 1,
+        lang: detectDeviceLang(),
+        soundEnabled: true,
         lives: 3,
-        maxLives: 5,
+        maxLives: 3,
         stars: 0,
-        correctTotal: 0,
-        trophies: [],
-        soundOn: true,
-        progress: {}
+        streak: 0,
+        praiseCount: 0,
+        unlockedLevel: 0,
+        completedLevels: [],
+        rewards: [],
+        levelProgress: LEVELS.map(() => 0),
+        levelQueues: LEVELS.map((lvl) => shuffledIndices(lvl.items.length))
       };
     }
 
-    let st = loadState();
-    let curQ = null;
-    let lastSay = "";
-    let busy = false;
-    let audioCtx = null;
+    function shuffledIndices(len) {
+      const arr = Array.from({ length: len }, (_, i) => i);
+      for (let i = arr.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [arr[i], arr[j]] = [arr[j], arr[i]];
+      }
+      return arr;
+    }
 
     function loadState() {
       try {
-        const raw = localStorage.getItem(SAVE_KEY);
-        const parsed = raw ? JSON.parse(raw) : {};
-        const init = freshState();
-        const lang = parsed.lang && LANGS[parsed.lang] ? parsed.lang : init.lang;
-        return { ...init, ...parsed, lang };
+        const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null");
+        if (!saved) return defaultState();
+        const base = defaultState();
+        return {
+          ...base,
+          ...saved,
+          levelProgress: Array.isArray(saved.levelProgress) && saved.levelProgress.length === 10
+            ? saved.levelProgress : base.levelProgress,
+          levelQueues: Array.isArray(saved.levelQueues) && saved.levelQueues.length === 10
+            ? saved.levelQueues : base.levelQueues
+        };
       } catch {
-        return freshState();
+        return defaultState();
       }
     }
+
+    let state = loadState();
+    let currentLevelIdx = Math.min(state.unlockedLevel, 9);
+    let currentRound = null;
+    let isLockedTurn = false;
+    let audioCtx = null;
 
     function saveState() {
       try {
-        localStorage.setItem(SAVE_KEY, JSON.stringify(st));
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
       } catch {}
     }
 
-    function tPack() {
-      return LANGS[st.lang] || LANGS.en;
+    function playChime(type) {
+      if (!state.soundEnabled) return;
+      try {
+        if (!audioCtx) {
+          const Ctx = window.AudioContext || window.webkitAudioContext;
+          audioCtx = new Ctx();
+        }
+        if (audioCtx.state === "suspended") audioCtx.resume();
+        const now = audioCtx.currentTime;
+        const notes = type === "ok"
+          ? [523.25, 659.25, 783.99, 1046.5]
+          : type === "chest"
+            ? [587.33, 783.99, 987.77, 1174.66]
+            : [290, 220];
+        notes.forEach((freq, i) => {
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = type === "no" ? "triangle" : "sine";
+          osc.frequency.setValueAtTime(freq, now + i * 0.08);
+          gain.gain.setValueAtTime(0.11, now + i * 0.08);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + i * 0.08 + 0.24);
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start(now + i * 0.08);
+          osc.stop(now + i * 0.08 + 0.25);
+        });
+      } catch {}
     }
 
-    function getPraiseForCount(correctCount) {
-      const list = tPack().praises;
-      // 1. doğru -> index 0 (Aferin), 2. doğru -> index 1 (Harika), 3. doğru -> index 2 (Mükemmel), sonra döngü
-      const idx = Math.max(0, (correctCount - 1) % list.length);
-      return list[idx];
-    }
-
-    function getAudio() {
-      if (!st.soundOn) return null;
-      if (!audioCtx) {
-        const Ctx = window.AudioContext || window.webkitAudioContext;
-        if (Ctx) audioCtx = new Ctx();
-      }
-      if (audioCtx && audioCtx.state === "suspended") {
-        audioCtx.resume().catch(() => {});
-      }
-      return audioCtx;
-    }
-
-    function tone(freq, dur, delay = 0, type = "sine", vol = 0.14) {
-      const ctx = getAudio();
-      if (!ctx) return;
-      const o = ctx.createOscillator();
-      const g = ctx.createGain();
-      o.type = type;
-      o.frequency.setValueAtTime(freq, ctx.currentTime + delay);
-      g.gain.setValueAtTime(0.001, ctx.currentTime + delay);
-      g.gain.exponentialRampToValueAtTime(vol, ctx.currentTime + delay + 0.02);
-      g.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + delay + dur);
-      o.connect(g);
-      g.connect(ctx.destination);
-      o.start(ctx.currentTime + delay);
-      o.stop(ctx.currentTime + delay + dur + 0.02);
-    }
-
-    function sfxOk() {
-      tone(523.25, 0.12, 0, "triangle", 0.15);
-      tone(659.25, 0.12, 0.1, "triangle", 0.15);
-      tone(783.99, 0.22, 0.2, "triangle", 0.17);
-    }
-
-    function sfxNo() {
-      tone(250, 0.15, 0, "sine", 0.13);
-      tone(200, 0.18, 0.13, "sine", 0.13);
-    }
-
-    function sfxBonus() {
-      [523.25, 659.25, 783.99, 1046.5].forEach((f, i) => tone(f, 0.15, i * 0.08, "triangle", 0.16));
-    }
-
-    function say(text) {
-      lastSay = text;
-      if (!st.soundOn || !("speechSynthesis" in window)) return;
+    function speakText(text, opts = {}) {
+      if (!state.soundEnabled || !("speechSynthesis" in window)) return;
       try {
         window.speechSynthesis.cancel();
-        const u = new SpeechSynthesisUtterance(text);
-        u.lang = tPack().tts;
-        u.rate = 0.94;
-        u.pitch = 1.08;
-        window.speechSynthesis.speak(u);
+        const utter = new SpeechSynthesisUtterance(text);
+        const meta = LANG_META.find((m) => m.code === state.lang) || LANG_META[1];
+        utter.lang = meta.tts;
+        utter.pitch = opts.excited ? 1.28 : 1.05;
+        utter.rate = opts.excited ? 1.06 : 0.96;
+        window.speechSynthesis.speak(utter);
       } catch {}
     }
 
-    function confetti(n = 24) {
-      const cols = ["#0ea5e9", "#22c55e", "#eab308", "#f97316", "#a855f7", "#ec4899"];
-      for (let i = 0; i < n; i++) {
-        const d = document.createElement("div");
-        d.className = "confetti";
-        d.style.left = Math.random() * 100 + "vw";
-        d.style.background = cols[i % cols.length];
-        d.style.animationDuration = (1.2 + Math.random() * 1) + "s";
-        document.body.appendChild(d);
-        setTimeout(() => d.remove(), 2400);
+    // =========================================================================
+    // 4. YEDEK VEKTÖR ÇİZİM (PNG HENÜZ YÜKLENMEDİYSE KIRIK KUTU ÇIKMAZ)
+    // =========================================================================
+    function renderFallbackSvg(item, levelMode) {
+      const hex = item.hex || "#38bdf8";
+      if (levelMode === 1 && item.shape) {
+        const s = item.shape;
+        if (s === "circle" || s === "sphere") return `<svg viewBox="0 0 80 80"><circle cx="40" cy="40" r="28" fill="${hex}"/></svg>`;
+        if (s === "square" || s === "cube") return `<svg viewBox="0 0 80 80"><rect x="16" y="16" width="48" height="48" rx="8" fill="${hex}"/></svg>`;
+        if (s === "triangle" || s === "cone" || s === "pyramid") return `<svg viewBox="0 0 80 80"><polygon points="40,14 68,62 12,62" fill="${hex}"/></svg>`;
+        if (s === "star") return `<svg viewBox="0 0 80 80"><polygon points="40,10 49,29 70,32 54,47 58,68 40,58 22,68 26,47 10,32 31,29" fill="${hex}"/></svg>`;
+        if (s === "heart") return `<svg viewBox="0 0 80 80"><path d="M40 66 C14 48, 10 24, 25 17 C33 13, 38 18, 40 23 C42 18, 47 13, 55 17 C70 24, 66 48, 40 66 Z" fill="${hex}"/></svg>`;
+      }
+      const initial = (item[state.lang] || item.en || "?").slice(0, 2);
+      return `<svg viewBox="0 0 80 80"><circle cx="40" cy="40" r="30" fill="${hex}" opacity="0.22" stroke="${hex}" stroke-width="4"/><text x="40" y="47" font-size="22" font-weight="900" text-anchor="middle" fill="#1e293b">${initial}</text></svg>`;
+    }
+
+    function createItemArtHtml(item, levelIndex, isSilhouette = false) {
+      const fallback = renderFallbackSvg(item, levelIndex);
+      const silClass = isSilhouette ? "silhouette" : "";
+      return `<img src="${item.img}" alt="${item[state.lang] || item.en}" class="${silClass}" onerror="this.outerHTML=${JSON.stringify(fallback)}" />`;
+    }
+
+    // =========================================================================
+    // 5. DİL DEĞİŞİMİ VE EKRAN YÖNETİMİ
+    // =========================================================================
+    const splashScreen = document.getElementById("splashScreen");
+    const gameScreen = document.getElementById("gameScreen");
+    const splashTop = document.getElementById("splashTop");
+    const splashMain = document.getElementById("splashMain");
+    const splashSub = document.getElementById("splashSub");
+    const langBoardTitle = document.getElementById("langBoardTitle");
+    const langGrid = document.getElementById("langGrid");
+    const splashResetBtn = document.getElementById("splashResetBtn");
+    const startBtn = document.getElementById("startBtn");
+    const startBtnText = document.getElementById("startBtnText");
+    const splashSoundBtn = document.getElementById("splashSoundBtn");
+
+    const heartsView = document.getElementById("heartsView");
+    const livesView = document.getElementById("livesView");
+    const starsView = document.getElementById("starsView");
+    const chestFill = document.getElementById("chestFill");
+    const chestText = document.getElementById("chestText");
+    const homeBtn = document.getElementById("homeBtn");
+    const soundBtn = document.getElementById("soundBtn");
+    const speakBtn = document.getElementById("speakBtn");
+    const restartLvlBtn = document.getElementById("restartLvlBtn");
+    const levelsStrip = document.getElementById("levelsStrip");
+    const lvlTag = document.getElementById("lvlTag");
+    const qHeading = document.getElementById("qHeading");
+    const qProgress = document.getElementById("qProgress");
+    const dropZone = document.getElementById("dropZone");
+    const dropVisual = document.getElementById("dropVisual");
+    const dropTitle = document.getElementById("dropTitle");
+    const dropSub = document.getElementById("dropSub");
+    const cardsRow = document.getElementById("cardsRow");
+    const rewardsBar = document.getElementById("rewardsBar");
+    const skipBtn = document.getElementById("skipBtn");
+
+    const toastBox = document.getElementById("toastBox");
+    const toastTitle = document.getElementById("toastTitle");
+    const toastSub = document.getElementById("toastSub");
+    const modalMask = document.getElementById("modalMask");
+    const modalIcon = document.getElementById("modalIcon");
+    const modalTitle = document.getElementById("modalTitle");
+    const modalDesc = document.getElementById("modalDesc");
+    const modalBtn = document.getElementById("modalBtn");
+
+    function buildLangButtons() {
+      langGrid.innerHTML = "";
+      LANG_META.forEach((m) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "lang-pill" + (state.lang === m.code ? " active" : "");
+        btn.dataset.lang = m.code;
+        btn.innerHTML = `<span>${m.flag}</span><span>${m.short}</span>`;
+        btn.addEventListener("click", () => {
+          applyLanguage(m.code, true);
+        });
+        langGrid.appendChild(btn);
+      });
+    }
+
+    function applyLanguage(code, speakSample = false) {
+      if (!UI_TEXT[code]) code = "en";
+      state.lang = code;
+      document.documentElement.lang = code;
+      saveState();
+
+      const t = UI_TEXT[code];
+      splashTop.textContent = t.top;
+      splashMain.textContent = t.main;
+      splashSub.textContent = t.sub;
+      langBoardTitle.textContent = t.langPick;
+      startBtnText.textContent = t.start;
+      splashResetBtn.title = t.settingsTitle;
+      splashResetBtn.setAttribute("aria-label", t.settingsTitle);
+      splashSoundBtn.title = t.soundTitle;
+      splashSoundBtn.setAttribute("aria-label", t.soundTitle);
+      splashSoundBtn.textContent = state.soundEnabled ? "🔊" : "🔇";
+
+      homeBtn.textContent = t.home;
+      soundBtn.textContent = state.soundEnabled ? t.soundOn : t.soundOff;
+      speakBtn.textContent = t.speak;
+      restartLvlBtn.textContent = t.restart;
+      skipBtn.textContent = t.skip;
+
+      document.querySelectorAll(".lang-pill").forEach((el) => {
+        el.classList.toggle("active", el.dataset.lang === code);
+      });
+
+      renderHud();
+      renderLevelsStrip();
+      if (currentRound) {
+        renderRound();
+      }
+
+      if (speakSample && state.soundEnabled) {
+        speakText(`${t.top} ${t.main}!`, { excited: true });
       }
     }
 
-    let toastTimer = null;
-    function toast(title, sub, gold = false) {
-      const el = document.getElementById("toastBanner");
-      document.getElementById("toastTitle").textContent = title;
-      document.getElementById("toastSub").textContent = sub;
-      el.classList.toggle("gold", gold);
-      el.classList.add("show");
-      clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => el.classList.remove("show"), gold ? 1800 : 1200);
+    function switchScreen(which) {
+      splashScreen.classList.toggle("active", which === "splash");
+      gameScreen.classList.toggle("active", which === "game");
     }
 
-    function shuffle(arr) {
-      const a = [...arr];
-      for (let i = a.length - 1; i > 0; i--) {
-        const j = Math.floor(Math.random() * (i + 1));
-        [a[i], a[j]] = [a[j], a[i]];
-      }
-      return a;
+    function showToast(title, sub, isGold = false) {
+      toastTitle.textContent = title;
+      toastSub.textContent = sub;
+      toastBox.className = "toast show" + (isGold ? " gold" : "");
+      clearTimeout(showToast._t);
+      showToast._t = setTimeout(() => {
+        toastBox.className = "toast" + (isGold ? " gold" : "");
+      }, 1500);
     }
 
-    function makeQuestion(levelId, pIdx, target) {
-      const tp = tPack();
-      const ratio = target > 1 ? pIdx / (target - 1) : 0;
-
-      if (levelId === 1) {
-        const pool = ANIMAL_ROWS.slice(0, 25);
-        const ansRow = pool[Math.floor(Math.random() * pool.length)];
-        const ansName = getAnimalName(ansRow, st.lang);
-        const dist = shuffle(pool.filter((r) => r[1] !== ansRow[1])).slice(0, 2);
-        return {
-          title: tp.qShadow(ansName),
-          say: ansName,
-          drag: true,
-          art: () => `<div style="font-size:4.2rem;">${ansRow[0]}</div>`,
-          label: ansName,
-          choices: shuffle([ansRow, ...dist]).map((r) => ({
-            label: getAnimalName(r, st.lang),
-            ok: r[1] === ansRow[1],
-            art: () => `<div style="font-size:3rem;filter:brightness(0) opacity(0.75);">${r[0]}</div>`
-          }))
-        };
+    function spawnConfetti() {
+      const palette = ["#ef4444", "#facc15", "#22c55e", "#38bdf8", "#a855f7", "#ec4899"];
+      for (let i = 0; i < 22; i++) {
+        const piece = document.createElement("div");
+        piece.className = "confetti";
+        piece.style.left = (Math.random() * 100) + "vw";
+        piece.style.background = palette[i % palette.length];
+        piece.style.animationDuration = (1.1 + Math.random() * 0.9) + "s";
+        document.body.appendChild(piece);
+        setTimeout(() => piece.remove(), 2200);
       }
+    }
 
-      if (levelId === 2) {
-        const center = Math.min(99, Math.floor(ratio * 85) + Math.floor(Math.random() * 14));
-        const start = Math.max(0, center - 12);
-        const pool = ANIMAL_ROWS.slice(start, Math.min(100, start + 25));
-        const ansRow = pool[Math.floor(Math.random() * pool.length)];
-        const ansName = getAnimalName(ansRow, st.lang);
-        const part = PART_TRANSFORMS[(ANIMAL_ROWS.indexOf(ansRow)) % 3];
-        const qText = part.key === "ear" ? tp.qEar : part.key === "eye" ? tp.qEye : tp.qMouth;
-        const tagText = part.key === "ear" ? tp.tagEar : part.key === "eye" ? tp.tagEye : tp.tagMouth;
-        const dist = shuffle(ANIMAL_ROWS.filter((r) => r[1] !== ansRow[1])).slice(0, 2);
-
-        return {
-          title: qText,
-          say: qText,
-          drag: false,
-          art: () => `
-            <div style="width:116px;height:116px;border-radius:22px;overflow:hidden;background:#fff;border:2px solid #93c5fd;display:flex;align-items:center;justify-content:center;">
-              <div style="font-size:3.8rem;transform:${part.t};">${ansRow[0]}</div>
-            </div>
-          `,
-          label: tagText,
-          choices: shuffle([ansRow, ...dist]).map((r) => ({
-            label: getAnimalName(r, st.lang),
-            ok: r[1] === ansRow[1],
-            art: () => `<div style="font-size:3rem;">${r[0]}</div>`
-          }))
-        };
-      }
-
-      if (levelId === 3) {
-        const ansRow = OBJ_3_ROWS[Math.floor(Math.random() * OBJ_3_ROWS.length)];
-        const ansName = getAnimalName(ansRow, st.lang);
-        const dist = shuffle(OBJ_3_ROWS.filter((r) => r[1] !== ansRow[1])).slice(0, 2);
-        return {
-          title: tp.qWhich(ansName),
-          say: ansName,
-          drag: true,
-          art: () => `<div style="font-size:3.8rem;">${ansRow[0]}</div>`,
-          label: ansName,
-          choices: shuffle([ansRow, ...dist]).map((r) => ({
-            label: getAnimalName(r, st.lang),
-            ok: r[1] === ansRow[1],
-            art: () => `<div style="font-size:2.9rem;">${r[0]}</div>`
-          }))
-        };
-      }
-
-      if (levelId === 4) {
-        const item = FUNC_4_ITEMS[Math.floor(Math.random() * FUNC_4_ITEMS.length)];
-        const qText = item.q[st.lang] || item.q.en;
-        const ansRow = item.opts[item.ansIdx];
-        return {
-          title: qText,
-          say: qText,
-          drag: false,
-          art: () => `<div style="font-size:3.8rem;">${item.hint}</div>`,
-          label: tp.levels[3].short,
-          choices: shuffle(item.opts).map((r) => ({
-            label: getAnimalName(r, st.lang),
-            ok: r[1] === ansRow[1],
-            art: () => `<div style="font-size:2.9rem;">${r[0]}</div>`
-          }))
-        };
-      }
-
-      if (levelId === 5) {
-        const ansRow = VEH_5_ROWS[Math.floor(Math.random() * VEH_5_ROWS.length)];
-        const ansName = getAnimalName(ansRow, st.lang);
-        const dist = shuffle(VEH_5_ROWS.filter((r) => r[1] !== ansRow[1])).slice(0, 2);
-        return {
-          title: tp.qWhich(ansName),
-          say: ansName,
-          drag: true,
-          art: () => `<div style="font-size:3.8rem;">${ansRow[0]}</div>`,
-          label: ansName,
-          choices: shuffle([ansRow, ...dist]).map((r) => ({
-            label: getAnimalName(r, st.lang),
-            ok: r[1] === ansRow[1],
-            art: () => `<div style="font-size:2.9rem;">${r[0]}</div>`
-          }))
-        };
-      }
-
-      if (levelId === 6) {
-        const item = HAB_6_ITEMS[Math.floor(Math.random() * HAB_6_ITEMS.length)];
-        const qText = item.q[st.lang] || item.q.en;
-        const ansRow = item.opts[item.ansIdx];
-        return {
-          title: qText,
-          say: qText,
-          drag: false,
-          art: () => `<div style="font-size:3.8rem;">${item.hint}</div>`,
-          label: tp.levels[5].short,
-          choices: shuffle(item.opts).map((r) => ({
-            label: getAnimalName(r, st.lang),
-            ok: r[1] === ansRow[1],
-            art: () => `<div style="font-size:2.9rem;">${r[0]}</div>`
-          }))
-        };
-      }
-
-      if (levelId === 7) {
-        const cIdxMap = { tr: 2, en: 3, de: 4, es: 5, zh: 6, hi: 7, ru: 8, it: 9, fr: 10 };
-        const ci = cIdxMap[st.lang] || 3;
-        const ansRow = COLOR_7_ROWS[Math.floor(Math.random() * COLOR_7_ROWS.length)];
-        const ansName = ansRow[ci];
-        const dist = shuffle(COLOR_7_ROWS.filter((r) => r[2] !== ansRow[2])).slice(0, 2);
-        return {
-          title: tp.qColor(ansName),
-          say: ansName,
-          drag: false,
-          art: () => `<div style="width:94px;height:94px;border-radius:24px;background:${ansRow[0]};border:3px solid #fff;box-shadow:0 6px 14px rgba(0,0,0,0.12);"></div>`,
-          label: ansName,
-          choices: shuffle([ansRow, ...dist]).map((r) => ({
-            label: r[ci],
-            ok: r[2] === ansRow[2],
-            art: () => `<div style="width:58px;height:58px;border-radius:50%;background:${r[0]};border:3px solid #fff;box-shadow:0 3px 8px rgba(0,0,0,0.12);display:flex;align-items:center;justify-content:center;font-size:1.5rem;">${r[1]}</div>`
-          }))
-        };
-      }
-
-      if (levelId === 8) {
-        const ansRow = SHAPE_8_ROWS[Math.floor(Math.random() * SHAPE_8_ROWS.length)];
-        const ansName = getAnimalName(ansRow, st.lang);
-        const dist = shuffle(SHAPE_8_ROWS.filter((r) => r[1] !== ansRow[1])).slice(0, 2);
-        return {
-          title: tp.qShape(ansName),
-          say: ansName,
-          drag: false,
-          art: () => `<div style="font-size:3.8rem;">${ansRow[0]}</div>`,
-          label: ansName,
-          choices: shuffle([ansRow, ...dist]).map((r) => ({
-            label: getAnimalName(r, st.lang),
-            ok: r[1] === ansRow[1],
-            art: () => `<div style="font-size:2.9rem;">${r[0]}</div>`
-          }))
-        };
-      }
-
-      if (levelId === 9) {
-        const ansRow = FOOD_9_ROWS[Math.floor(Math.random() * FOOD_9_ROWS.length)];
-        const ansName = getAnimalName(ansRow, st.lang);
-        const dist = shuffle(FOOD_9_ROWS.filter((r) => r[1] !== ansRow[1])).slice(0, 2);
-        return {
-          title: tp.qWhich(ansName),
-          say: ansName,
-          drag: true,
-          art: () => `<div style="font-size:3.8rem;">${ansRow[0]}</div>`,
-          label: ansName,
-          choices: shuffle([ansRow, ...dist]).map((r) => ({
-            label: getAnimalName(r, st.lang),
-            ok: r[1] === ansRow[1],
-            art: () => `<div style="font-size:2.9rem;">${r[0]}</div>`
-          }))
-        };
-      }
-
-      const item = NAT_10_ITEMS[Math.floor(Math.random() * NAT_10_ITEMS.length)];
-      const qText = item.q[st.lang] || item.q.en;
-      return {
-        title: qText,
-        say: qText,
-        drag: false,
-        art: () => `<div style="font-size:3.8rem;">${item.hint}</div>`,
-        label: tp.levels[9].short,
-        choices: shuffle(item.optRows).map((r) => ({
-          label: getAnimalName(r, st.lang),
-          ok: r[1] === item.ansRow[1],
-          art: () => `<div style="font-size:2.9rem;">${r[0]}</div>`
-        }))
+    function openModal(icon, title, desc, btnLabel, onClick) {
+      modalIcon.textContent = icon;
+      modalTitle.textContent = title;
+      modalDesc.textContent = desc;
+      modalBtn.textContent = btnLabel;
+      modalBtn.onclick = () => {
+        modalMask.classList.remove("open");
+        if (onClick) onClick();
       };
+      modalMask.classList.add("open");
     }
 
+    // =========================================================================
+    // 6. HUD, BÖLÜMLER VE SORU HAVUZU MANTIĞI
+    // =========================================================================
     function renderHud() {
-      const tp = tPack();
-      document.getElementById("langSelect").value = st.lang;
-      document.getElementById("heartsIcons").textContent = "❤️".repeat(Math.max(0, st.lives)) || "💔";
-      document.getElementById("livesNum").textContent = st.lives;
-      document.getElementById("starsNum").textContent = st.stars;
+      const t = UI_TEXT[state.lang];
+      heartsView.textContent = "❤️".repeat(Math.max(0, state.lives)) || "🖤";
+      livesView.textContent = String(state.lives);
+      starsView.textContent = String(state.stars);
 
-      const mod = st.correctTotal % 10;
-      document.getElementById("chestTxt").textContent = `${mod}/10`;
-      document.getElementById("chestBar").style.width = `${(mod / 10) * 100}%`;
+      const rem = state.streak % 10;
+      chestFill.style.width = (rem * 10) + "%";
+      chestText.textContent = `${rem}/10`;
 
-      document.getElementById("btnSound").textContent = st.soundOn ? tp.soundOn : tp.soundOff;
-      document.getElementById("btnSpeak").textContent = tp.speak;
-      document.getElementById("btnReset").textContent = tp.reset;
-      document.getElementById("btnRestartLevel").textContent = tp.restart;
-
-      document.getElementById("trophyLine").textContent = st.trophies.length
-        ? `${tp.trophiesLabel}: ${st.trophies.join(" ")}`
-        : tp.trophiesEmpty;
+      if (!state.rewards.length) {
+        rewardsBar.textContent = t.chestEmpty;
+      } else {
+        const names = state.rewards.map((r) => `${r.icon} ${r[state.lang] || r.en}`).join(" • ");
+        rewardsBar.textContent = `${t.chestHave}: ${names}`;
+      }
     }
 
-    function renderLevels() {
-      const tp = tPack();
-      const bar = document.getElementById("levelsBar");
-      bar.innerHTML = "";
-      tp.levels.forEach((lvlObj, i) => {
-        const id = i + 1;
-        const locked = id > st.unlockedLevel;
-        const active = id === st.currentLevel;
-        const done = id < st.unlockedLevel;
-        const b = document.createElement("button");
-        b.type = "button";
-        b.className = `lvl-chip ${locked ? "locked" : ""} ${active ? "active" : ""} ${done ? "done" : ""}`;
-        b.textContent = `${locked ? "🔒" : done ? "✅" : "⭐"} ${lvlObj.short}`;
-        b.addEventListener("click", () => {
-          if (locked) {
-            b.classList.remove("shake");
-            void b.offsetWidth;
-            b.classList.add("shake");
-            sfxNo();
-            toast(tp.lockedTitle, tp.lockedDesc(id - 1), false);
+    function renderLevelsStrip() {
+      const t = UI_TEXT[state.lang];
+      levelsStrip.innerHTML = "";
+      LEVELS.forEach((lvl, idx) => {
+        const unlocked = idx <= state.unlockedLevel;
+        const completed = state.completedLevels.includes(idx);
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "lvl-btn";
+        if (idx === currentLevelIdx) btn.classList.add("active");
+        else if (!unlocked) btn.classList.add("locked");
+        else if (completed) btn.classList.add("done");
+
+        const icon = !unlocked ? "🔒" : completed ? "✅" : "⭐";
+        btn.textContent = `${icon} ${t.levels[idx]}`;
+        btn.addEventListener("click", () => {
+          if (!unlocked) {
+            openModal("🔒", t.lockedTitle, t.lockedDesc(idx + 1), t.tryAgain);
             return;
           }
-          st.currentLevel = id;
-          saveState();
-          nextRound();
+          currentLevelIdx = idx;
+          prepareRound();
         });
-        bar.appendChild(b);
+        levelsStrip.appendChild(btn);
       });
     }
 
-    function nextRound() {
+    function popNextTargetIndex(lvlIdx) {
+      const len = LEVELS[lvlIdx].items.length;
+      if (!Array.isArray(state.levelQueues[lvlIdx]) || state.levelQueues[lvlIdx].length === 0) {
+        state.levelQueues[lvlIdx] = shuffledIndices(len);
+      }
+      return state.levelQueues[lvlIdx].pop();
+    }
+
+    function prepareRound() {
+      isLockedTurn = false;
+      dropZone.classList.remove("hover", "matched");
+
+      const lvl = LEVELS[currentLevelIdx];
+      const targetIdx = popNextTargetIndex(currentLevelIdx);
+      const targetItem = lvl.items[targetIdx];
+
+      // 2 çeldirici kart seç
+      const pool = lvl.items.filter((_, idx) => idx !== targetIdx);
+      const shuffledPool = shuffledIndices(pool.length);
+      const distractors = [pool[shuffledPool[0]], pool[shuffledPool[1]]];
+
+      // 3 kartı karıştır
+      const rawCards = [
+        { item: targetItem, isCorrect: true },
+        { item: distractors[0], isCorrect: false },
+        { item: distractors[1], isCorrect: false }
+      ];
+      const order = shuffledIndices(3);
+      const cards = order.map((i) => rawCards[i]);
+
+      currentRound = {
+        levelIdx: currentLevelIdx,
+        targetItem,
+        cards
+      };
+
+      saveState();
       renderHud();
-      renderLevels();
-
-      const tp = tPack();
-      const id = st.currentLevel;
-      const lvlObj = tp.levels[id - 1] || tp.levels[0];
-      const target = LEVEL_TARGETS[id - 1] || 8;
-      const p = st.progress[id] || 0;
-
-      document.getElementById("lvlBadge").textContent = `${lvlObj.short} • ${lvlObj.title}`;
-      document.getElementById("qSub").textContent = `${tp.progress}: ${p} / ${target}`;
-
-      curQ = makeQuestion(id, p, target);
-      document.getElementById("qTitle").textContent = curQ.title;
-      document.getElementById("targetArt").innerHTML = curQ.art();
-      document.getElementById("targetLabel").textContent = curQ.label;
-
-      const tBox = document.getElementById("targetBox");
-      tBox.classList.toggle("draggable", Boolean(curQ.drag));
-      document.getElementById("targetHint").textContent = curQ.drag ? tp.dragHint : tp.pickHint;
-
-      const col = document.getElementById("choicesCol");
-      col.innerHTML = "";
-      curQ.choices.forEach((ch, idx) => {
-        const tile = document.createElement("button");
-        tile.type = "button";
-        tile.className = "choice-tile";
-        tile.dataset.idx = idx;
-        tile.innerHTML = `${ch.art()}<div class="choice-name">${ch.label}</div>`;
-        tile.addEventListener("click", () => pickChoice(ch, tile));
-        col.appendChild(tile);
-      });
-
-      bindDrag(tBox);
-      say(curQ.say);
+      renderLevelsStrip();
+      renderRound();
     }
 
-    function bindDrag(box) {
-      box.onpointerdown = null;
-      box.style.transform = "";
-      if (!curQ.drag) return;
-
-      box.onpointerdown = (e) => {
-        if (e.button !== 0 && e.pointerType === "mouse") return;
-        const sx = e.clientX;
-        const sy = e.clientY;
-        let dragged = false;
-        box.setPointerCapture(e.pointerId);
-        box.style.zIndex = "15";
-
-        const move = (ev) => {
-          const dx = ev.clientX - sx;
-          const dy = ev.clientY - sy;
-          if (Math.hypot(dx, dy) > 10) dragged = true;
-          box.style.transform = `translate(${dx}px, ${dy}px)`;
-          document.querySelectorAll(".choice-tile").forEach((el) => {
-            const r = el.getBoundingClientRect();
-            const over = ev.clientX >= r.left && ev.clientX <= r.right && ev.clientY >= r.top && ev.clientY <= r.bottom;
-            el.classList.toggle("drag-over", over);
-          });
+    function getTargetSlotContent(lvl, item) {
+      const lang = state.lang;
+      if (lvl.mode === "shadow") {
+        return {
+          html: createItemArtHtml(item, lvl.index, true),
+          title: item[lang] || item.en
         };
-
-        const up = (ev) => {
-          box.releasePointerCapture(e.pointerId);
-          box.removeEventListener("pointermove", move);
-          box.removeEventListener("pointerup", up);
-          box.style.transform = "";
-          box.style.zIndex = "";
-
-          let hit = null;
-          document.querySelectorAll(".choice-tile").forEach((el) => {
-            const r = el.getBoundingClientRect();
-            const over = ev.clientX >= r.left && ev.clientX <= r.right && ev.clientY >= r.top && ev.clientY <= r.bottom;
-            el.classList.remove("drag-over");
-            if (over) hit = el;
-          });
-
-          if (dragged && hit) {
-            pickChoice(curQ.choices[Number(hit.dataset.idx)], hit);
-          }
+      }
+      if (lvl.mode === "habitat" && item.place) {
+        return {
+          html: `<div style="font-size:3rem;">🏞️</div>`,
+          title: item.place[lang] || item.place.en
         };
-
-        box.addEventListener("pointermove", move);
-        box.addEventListener("pointerup", up);
+      }
+      if (lvl.mode === "function" && item.task) {
+        return {
+          html: `<div style="font-size:3rem;">✨</div>`,
+          title: item.task[lang] || item.task.en
+        };
+      }
+      if (lvl.mode === "profession" && item.tool) {
+        return {
+          html: `<div style="font-size:3rem;">🎒</div>`,
+          title: item.tool[lang] || item.tool.en
+        };
+      }
+      return {
+        html: createItemArtHtml(item, lvl.index, false),
+        title: item[lang] || item.en
       };
     }
 
-    function pickChoice(ch, tile) {
-      if (busy) return;
-      busy = true;
-      const tp = tPack();
+    function renderRound() {
+      if (!currentRound) return;
+      const t = UI_TEXT[state.lang];
+      const lvl = LEVELS[currentRound.levelIdx];
+      const lvlTitle = t.levels[currentRound.levelIdx];
+      const word = currentRound.targetItem[state.lang] || currentRound.targetItem.en;
+      const doneInLvl = state.levelProgress[currentRound.levelIdx] || 0;
 
-      if (ch.ok) {
-        tile.classList.add("ok");
-        sfxOk();
-        confetti(24);
+      lvlTag.textContent = lvlTitle;
+      qHeading.textContent = t.qPrompt(lvlTitle, word);
+      qProgress.textContent = `${t.progress}: ${doneInLvl}/10`;
 
-        st.stars += 1;
-        st.correctTotal += 1;
-        const praise = getPraiseForCount(st.correctTotal);
+      const slot = getTargetSlotContent(lvl, currentRound.targetItem);
+      dropVisual.className = "drop-visual" + (lvl.mode === "shadow" ? " silhouette" : "");
+      dropVisual.innerHTML = slot.html;
+      dropTitle.textContent = slot.title;
+      dropSub.textContent = t.dropHint;
 
-        const id = st.currentLevel;
-        const target = LEVEL_TARGETS[id - 1] || 8;
-        const nextP = (st.progress[id] || 0) + 1;
-        st.progress[id] = nextP;
+      cardsRow.innerHTML = "";
+      currentRound.cards.forEach((c) => {
+        const cardEl = document.createElement("div");
+        cardEl.className = "drag-card";
+        cardEl.dataset.correct = c.isCorrect ? "1" : "0";
+        cardEl.innerHTML = `
+          <div class="card-art">${createItemArtHtml(c.item, currentRound.levelIdx, false)}</div>
+          <div class="card-label">${c.item[state.lang] || c.item.en}</div>
+        `;
+        attachCardInteractions(cardEl, c.isCorrect);
+        cardsRow.appendChild(cardEl);
+      });
+    }
 
-        let note = tp.starPlus;
-        let gold = false;
+    // =========================================================================
+    // 7. SÜRÜKLE-BIRAK (POINTER) + TEK DOKUNUŞ DESTEĞİ
+    // =========================================================================
+    function isOverDropZone(clientX, clientY) {
+      const rect = dropZone.getBoundingClientRect();
+      const pad = 16;
+      return (
+        clientX >= rect.left - pad &&
+        clientX <= rect.right + pad &&
+        clientY >= rect.top - pad &&
+        clientY <= rect.bottom + pad
+      );
+    }
 
-        if (st.correctTotal % 5 === 0) {
-          gold = true;
-          if (st.lives < st.maxLives) {
-            st.lives += 1;
-            note += ` • ${tp.lifePlus}`;
+    function attachCardInteractions(cardEl, isCorrect) {
+      let startX = 0;
+      let startY = 0;
+      let moved = false;
+
+      cardEl.addEventListener("pointerdown", (e) => {
+        if (isLockedTurn) return;
+        e.preventDefault();
+        cardEl.setPointerCapture(e.pointerId);
+        startX = e.clientX;
+        startY = e.clientY;
+        moved = false;
+        cardEl.classList.add("dragging");
+      });
+
+      cardEl.addEventListener("pointermove", (e) => {
+        if (!cardEl.classList.contains("dragging") || isLockedTurn) return;
+        const dx = e.clientX - startX;
+        const dy = e.clientY - startY;
+        if (Math.hypot(dx, dy) > 8) moved = true;
+        cardEl.style.transform = `translate(${dx}px, ${dy}px) scale(1.06)`;
+        dropZone.classList.toggle("hover", isOverDropZone(e.clientX, e.clientY));
+      });
+
+      const finishPointer = (e) => {
+        if (!cardEl.classList.contains("dragging")) return;
+        cardEl.classList.remove("dragging");
+        dropZone.classList.remove("hover");
+        const droppedOnZone = moved && isOverDropZone(e.clientX, e.clientY);
+        const tappedDirectly = !moved;
+
+        cardEl.style.transition = "transform 0.18s ease";
+        cardEl.style.transform = "translate(0px, 0px) scale(1)";
+        setTimeout(() => {
+          cardEl.style.transition = "";
+        }, 190);
+
+        if (isLockedTurn) return;
+        if (droppedOnZone || tappedDirectly) {
+          evaluateChoice(cardEl, isCorrect);
+        }
+      };
+
+      cardEl.addEventListener("pointerup", finishPointer);
+      cardEl.addEventListener("pointercancel", finishPointer);
+    }
+
+    function evaluateChoice(cardEl, isCorrect) {
+      const t = UI_TEXT[state.lang];
+      if (isCorrect) {
+        isLockedTurn = true;
+        cardEl.classList.add("ok");
+        dropZone.classList.add("matched");
+
+        state.stars += 1;
+        state.streak += 1;
+        state.levelProgress[currentLevelIdx] = Math.min(10, (state.levelProgress[currentLevelIdx] || 0) + 1);
+
+        let extraMsg = t.starPlus;
+        if (state.streak % 5 === 0) {
+          if (state.lives < state.maxLives) {
+            state.lives += 1;
+            extraMsg = t.lifePlus;
           } else {
-            note += ` • ${tp.lifeFull}`;
+            extraMsg = t.lifeFull;
           }
         }
 
-        if (st.correctTotal % 10 === 0) {
-          gold = true;
-          const tr = TROPHIES[st.trophies.length % TROPHIES.length];
-          st.trophies.push(tr);
-          note += ` • ${tp.chestOpen(tr)}`;
+        const praiseList = t.praises;
+        const praiseText = praiseList[state.praiseCount % praiseList.length];
+        state.praiseCount += 1;
+
+        let chestReward = null;
+        if (state.streak % 10 === 0) {
+          chestReward = CHEST_REWARDS[(state.streak / 10 - 1) % CHEST_REWARDS.length];
+          if (!state.rewards.some((r) => r.tr === chestReward.tr)) {
+            state.rewards.push(chestReward);
+          }
+          extraMsg = t.chestOpen(chestReward[state.lang] || chestReward.en);
+          playChime("chest");
+          spawnConfetti();
+        } else {
+          playChime("ok");
         }
 
         saveState();
         renderHud();
-        toast(tp.praiseBanner(praise, ch.label), note, gold);
-        say(tp.praiseSpeech(praise, ch.label));
+        renderLevelsStrip();
+
+        showToast(praiseText, extraMsg, Boolean(chestReward));
+        speakText(`${praiseText} ${extraMsg.replace(/[^\p{L}\p{N}\s!?.]/gu, "")}`, { excited: true });
 
         setTimeout(() => {
-          busy = false;
-          if (nextP >= target) {
-            finishLevel(id);
+          if (state.levelProgress[currentLevelIdx] >= 10) {
+            if (!state.completedLevels.includes(currentLevelIdx)) {
+              state.completedLevels.push(currentLevelIdx);
+            }
+            if (currentLevelIdx < LEVELS.length - 1) {
+              state.unlockedLevel = Math.max(state.unlockedLevel, currentLevelIdx + 1);
+              saveState();
+              renderLevelsStrip();
+              const nextNum = currentLevelIdx + 2;
+              openModal(
+                "🎉",
+                t.doneTitle(currentLevelIdx + 1),
+                t.doneDesc(nextNum),
+                t.nextBtn(nextNum),
+                () => {
+                  currentLevelIdx += 1;
+                  state.levelProgress[currentLevelIdx] = 0;
+                  prepareRound();
+                }
+              );
+            } else {
+              saveState();
+              spawnConfetti();
+              openModal("🏆", t.allTitle, t.allDesc, t.backBtn, () => {
+                currentLevelIdx = 0;
+                state.levelProgress[0] = 0;
+                prepareRound();
+              });
+            }
           } else {
-            nextRound();
+            prepareRound();
           }
-        }, 1200);
+        }, 1250);
       } else {
-        tile.classList.add("no");
-        sfxNo();
-        st.lives = Math.max(0, st.lives - 1);
+        cardEl.classList.add("no", "shake");
+        state.lives = Math.max(0, state.lives - 1);
         saveState();
         renderHud();
+        playChime("no");
+        showToast(t.tryAgain, t.lifeLost, false);
+        speakText(t.tryAgain, { excited: false });
 
-        if (st.lives <= 0) {
-          setTimeout(() => {
-            busy = false;
-            showModal("🌟", tp.gameOverTitle, tp.gameOverDesc, tp.playAgain, () => {
-              st.lives = 3;
-              st.progress[st.currentLevel] = 0;
+        setTimeout(() => {
+          cardEl.classList.remove("no", "shake");
+          if (state.lives <= 0) {
+            openModal("💛", t.overTitle, t.overDesc, t.overBtn, () => {
+              state.lives = state.maxLives;
+              state.streak = 0;
+              state.levelProgress[currentLevelIdx] = 0;
               saveState();
-              hideModal();
-              nextRound();
+              prepareRound();
             });
-          }, 450);
-        } else {
-          toast(tp.tryAgain, tp.lifeLost, false);
-          setTimeout(() => {
-            tile.classList.remove("no");
-            busy = false;
-          }, 600);
-        }
+          }
+        }, 420);
       }
     }
 
-    function finishLevel(id) {
-      const tp = tPack();
-      confetti(40);
-      sfxBonus();
-      if (id < 10 && st.unlockedLevel < id + 1) {
-        st.unlockedLevel = id + 1;
-      }
+    // =========================================================================
+    // 8. BUTON OLAYLARI VE BAŞLATMA
+    // =========================================================================
+    function toggleSound() {
+      state.soundEnabled = !state.soundEnabled;
       saveState();
-      renderLevels();
+      applyLanguage(state.lang, false);
+    }
 
-      if (id < 10) {
-        showModal("🎉", tp.lvlDoneTitle(id), tp.lvlDoneDesc(id + 1), tp.nextLvlBtn(id + 1), () => {
-          st.currentLevel = id + 1;
-          saveState();
-          hideModal();
-          nextRound();
-        });
+    function resetGameProgress() {
+      const lang = state.lang;
+      const sound = state.soundEnabled;
+      localStorage.removeItem(STORAGE_KEY);
+      state = defaultState();
+      state.lang = lang;
+      state.soundEnabled = sound;
+      currentLevelIdx = 0;
+      saveState();
+      applyLanguage(state.lang, false);
+      prepareRound();
+      showToast("⚙️", UI_TEXT[state.lang].resetDone, false);
+    }
+
+    startBtn.addEventListener("click", () => {
+      switchScreen("game");
+      if (!currentRound) {
+        prepareRound();
       } else {
-        showModal("👑", tp.allDoneTitle, tp.allDoneDesc, tp.backFirstBtn, () => {
-          st.currentLevel = 1;
-          saveState();
-          hideModal();
-          nextRound();
-        });
+        renderHud();
+        renderLevelsStrip();
+        renderRound();
       }
-    }
-
-    function showModal(emoji, title, desc, btnLabel, fn) {
-      document.getElementById("mEmoji").textContent = emoji;
-      document.getElementById("mTitle").textContent = title;
-      document.getElementById("mDesc").textContent = desc;
-      const b = document.getElementById("mBtn");
-      b.textContent = btnLabel;
-      b.onclick = fn;
-      document.getElementById("modalBg").classList.add("open");
-    }
-
-    function hideModal() {
-      document.getElementById("modalBg").classList.remove("open");
-    }
-
-    document.getElementById("langSelect").addEventListener("change", (e) => {
-      const chosen = e.target.value;
-      if (LANGS[chosen]) {
-        st.lang = chosen;
-        document.documentElement.lang = chosen;
-        saveState();
-        nextRound();
-      }
+      const t = UI_TEXT[state.lang];
+      speakText(t.start, { excited: true });
     });
 
-    document.getElementById("btnSound").addEventListener("click", () => {
-      st.soundOn = !st.soundOn;
-      saveState();
-      renderHud();
-      if (st.soundOn && lastSay) say(lastSay);
+    homeBtn.addEventListener("click", () => {
+      switchScreen("splash");
     });
 
-    document.getElementById("btnSpeak").addEventListener("click", () => {
-      if (lastSay) say(lastSay);
+    soundBtn.addEventListener("click", toggleSound);
+    splashSoundBtn.addEventListener("click", toggleSound);
+    splashResetBtn.addEventListener("click", resetGameProgress);
+
+    speakBtn.addEventListener("click", () => {
+      if (!currentRound) return;
+      const t = UI_TEXT[state.lang];
+      const word = currentRound.targetItem[state.lang] || currentRound.targetItem.en;
+      speakText(t.qPrompt(t.levels[currentRound.levelIdx], word), { excited: false });
     });
 
-    document.getElementById("btnRestartLevel").addEventListener("click", () => {
-      st.progress[st.currentLevel] = 0;
-      if (st.lives < 3) st.lives = 3;
-      saveState();
-      nextRound();
+    restartLvlBtn.addEventListener("click", () => {
+      state.levelProgress[currentLevelIdx] = 0;
+      prepareRound();
     });
 
-    document.getElementById("btnReset").addEventListener("click", () => {
-      const keepLang = st.lang;
-      st = { ...freshState(), lang: keepLang };
-      saveState();
-      nextRound();
-      toast(tPack().reset, tPack().resetToast, false);
+    skipBtn.addEventListener("click", () => {
+      if (!isLockedTurn) prepareRound();
     });
 
-    document.documentElement.lang = st.lang;
-    nextRound();
+    buildLangButtons();
+    applyLanguage(state.lang, false);
+    prepareRound();
   </script>
 </body>
 </html>
