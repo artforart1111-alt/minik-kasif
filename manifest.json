@@ -10,16 +10,16 @@
   "theme_color": "#0284c7",
   "icons": [
     {
-      "src": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAMAAAADACAYAAABlcTGuAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAAH0lEQVR4nO3BAQ0AAADCoPdPbQ43oAAAAAAAAAAAvg0hAAAB9K0Y+wAAAABJRU5ErkJggg==",
+      "src": "https://artforart1111-alt.github.io/minik-kasif/icon-192.png",
       "sizes": "192x192",
       "type": "image/png",
-      "purpose": "any maskable"
+      "purpose": "any"
     },
     {
-      "src": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAgAAAAIACAYAAAD0eNT6AAAACXBIWXMAAA7EAAAOxAGVKw4bAAAAH0lEQVR4nO3BAQ0AAADCoPdPbQ43oAAAAAAAAAAAvg0hAAAB9K0Y+wAAAABJRU5ErkJggg==",
+      "src": "https://artforart1111-alt.github.io/minik-kasif/icon-512.png",
       "sizes": "512x512",
       "type": "image/png",
-      "purpose": "any maskable"
+      "purpose": "maskable"
     }
   ]
 }
