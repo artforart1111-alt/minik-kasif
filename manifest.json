@@ -1,0 +1,9 @@
+{
+  "name": "Minik Kasif",
+  "short_name": "Minik Kasif",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#e0f2fe",
+  "theme_color": "#0284c7"
+}
