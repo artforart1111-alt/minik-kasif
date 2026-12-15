@@ -1,0 +1,1698 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <link rel="manifest" href="./manifest.json" />
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Little Explorer • Minik Kaşif</title>
+  <style>
+    :root {
+      --bg-grad: linear-gradient(180deg, #e0f2fe 0%, #f0fdf4 52%, #fef9c3 100%);
+      --surface: #ffffff;
+      --surface-soft: #f8fafc;
+      --ink: #0f172a;
+      --muted: #475569;
+      --primary: #0284c7;
+      --primary-dark: #0369a1;
+      --gold: #eab308;
+      --gold-dark: #ca8a04;
+      --success: #16a34a;
+      --danger: #dc2626;
+      --border: #e2e8f0;
+      --shadow: 0 10px 25px rgba(15, 23, 42, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100%;
+      background: #0f172a;
+      font-family: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+      color: var(--ink);
+      display: flex;
+      justify-content: center;
+    }
+
+    .phone-frame {
+      width: 100%;
+      max-width: 440px;
+      min-height: 100dvh;
+      background: var(--bg-grad);
+      display: flex;
+      flex-direction: column;
+      padding: 12px 14px 18px;
+      gap: 10px;
+      position: relative;
+      box-shadow: 0 0 50px rgba(0, 0, 0, 0.45);
+    }
+
+    .card-panel {
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(255, 255, 255, 0.9);
+      border-radius: 22px;
+      box-shadow: var(--shadow);
+    }
+
+    .hud {
+      padding: 10px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .hud-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .stat-chip {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 6px 9px;
+      font-size: 0.82rem;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .chest-wrap {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      background: #fefce8;
+      border: 1px solid #fef08a;
+      border-radius: 14px;
+      padding: 6px 9px;
+      font-size: 0.8rem;
+      font-weight: 800;
+      flex: 1;
+      min-width: 112px;
+      justify-content: flex-end;
+    }
+
+    .chest-track {
+      width: 50px;
+      height: 9px;
+      background: #fde68a;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .chest-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #f59e0b, #ea580c);
+      transition: width 0.25s ease;
+    }
+
+    .ctrl-btn, .lang-select {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 6px 8px;
+      font-size: 0.76rem;
+      font-weight: 800;
+      color: var(--ink);
+      cursor: pointer;
+    }
+
+    .ctrl-btn:active {
+      transform: scale(0.96);
+    }
+
+    .levels-bar {
+      padding: 8px 10px;
+      display: flex;
+      gap: 7px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+
+    .levels-bar::-webkit-scrollbar {
+      display: none;
+    }
+
+    .lvl-chip {
+      flex: 0 0 auto;
+      padding: 7px 10px;
+      border-radius: 14px;
+      border: 1.5px solid var(--border);
+      background: #ffffff;
+      font-size: 0.76rem;
+      font-weight: 800;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .lvl-chip.active {
+      border-color: var(--primary);
+      background: #e0f2fe;
+      color: var(--primary-dark);
+    }
+
+    .lvl-chip.done {
+      border-color: #86efac;
+      background: #f0fdf4;
+      color: #166534;
+    }
+
+    .lvl-chip.locked {
+      background: #f1f5f9;
+      color: #94a3b8;
+      border-color: #e2e8f0;
+      cursor: not-allowed;
+    }
+
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-5px); }
+      75% { transform: translateX(5px); }
+    }
+
+    .shake {
+      animation: shake 0.28s ease;
+    }
+
+    .play-area {
+      flex: 1;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .q-header {
+      text-align: center;
+    }
+
+    .q-badge {
+      display: inline-block;
+      font-size: 0.73rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      color: var(--primary-dark);
+      background: #e0f2fe;
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 6px;
+    }
+
+    .q-title {
+      margin: 0;
+      font-size: 1.2rem;
+      font-weight: 900;
+      line-height: 1.25;
+    }
+
+    .q-sub {
+      margin-top: 4px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--muted);
+    }
+
+    .target-box {
+      background: linear-gradient(180deg, #f8fafc 0%, #eff6ff 100%);
+      border: 2px solid #bfdbfe;
+      border-radius: 22px;
+      padding: 16px 12px;
+      min-height: 166px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      touch-action: none;
+      position: relative;
+    }
+
+    .target-box.draggable {
+      cursor: grab;
+    }
+
+    .target-label {
+      font-size: 1.02rem;
+      font-weight: 900;
+      color: #1e293b;
+    }
+
+    .target-hint {
+      font-size: 0.73rem;
+      font-weight: 800;
+      color: var(--primary-dark);
+      background: #dbeafe;
+      padding: 3px 9px;
+      border-radius: 999px;
+    }
+
+    .choices-col {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 9px;
+    }
+
+    .choice-tile {
+      background: #ffffff;
+      border: 2px solid var(--border);
+      border-radius: 20px;
+      padding: 12px 6px;
+      min-height: 122px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.05);
+      transition: transform 0.12s ease, border-color 0.14s ease;
+    }
+
+    .choice-tile:active {
+      transform: scale(0.96);
+    }
+
+    .choice-tile.drag-over {
+      border-color: var(--gold);
+      background: #fefce8;
+      transform: scale(1.03);
+    }
+
+    .choice-tile.ok {
+      border-color: var(--success) !important;
+      background: #f0fdf4 !important;
+    }
+
+    .choice-tile.no {
+      border-color: var(--danger) !important;
+      background: #fef2f2 !important;
+    }
+
+    .choice-name {
+      font-size: 0.82rem;
+      font-weight: 800;
+      text-align: center;
+      line-height: 1.2;
+    }
+
+    .bottom-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding-top: 4px;
+    }
+
+    .trophy-line {
+      font-size: 0.78rem;
+      font-weight: 800;
+      color: #78350f;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .btn-main {
+      background: linear-gradient(180deg, #0ea5e9, #0284c7);
+      color: #ffffff;
+      border: none;
+      border-radius: 14px;
+      padding: 10px 14px;
+      font-size: 0.84rem;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 4px 0 var(--primary-dark);
+      flex-shrink: 0;
+    }
+
+    .btn-main:active {
+      transform: translateY(2px);
+      box-shadow: 0 2px 0 var(--primary-dark);
+    }
+
+    .toast-banner {
+      position: fixed;
+      top: 22%;
+      left: 50%;
+      transform: translate(-50%, -50%) scale(0.9);
+      background: #ffffff;
+      border: 3px solid var(--success);
+      border-radius: 22px;
+      padding: 14px 20px;
+      text-align: center;
+      box-shadow: 0 18px 36px rgba(15, 23, 42, 0.25);
+      z-index: 40;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.18s ease, transform 0.2s ease;
+      width: min(86vw, 360px);
+    }
+
+    .toast-banner.show {
+      opacity: 1;
+      transform: translate(-50%, -50%) scale(1);
+    }
+
+    .toast-banner.gold {
+      border-color: var(--gold-dark);
+      background: #fffbeb;
+    }
+
+    .toast-banner h3 {
+      margin: 0 0 4px;
+      font-size: 1.15rem;
+      color: #15803d;
+    }
+
+    .toast-banner.gold h3 {
+      color: #b45309;
+    }
+
+    .toast-banner p {
+      margin: 0;
+      font-size: 0.88rem;
+      font-weight: 800;
+      color: #334155;
+    }
+
+    .modal-bg {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.6);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      z-index: 50;
+    }
+
+    .modal-bg.open {
+      display: flex;
+    }
+
+    .modal-box {
+      background: #ffffff;
+      border-radius: 24px;
+      padding: 22px;
+      width: min(100%, 360px);
+      text-align: center;
+      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.3);
+    }
+
+    .modal-box h2 {
+      margin: 0 0 8px;
+      font-size: 1.3rem;
+    }
+
+    .modal-box p {
+      margin: 0 0 16px;
+      font-size: 0.92rem;
+      color: var(--muted);
+      font-weight: 700;
+    }
+
+    .confetti {
+      position: fixed;
+      width: 10px;
+      height: 10px;
+      top: -16px;
+      z-index: 60;
+      pointer-events: none;
+      border-radius: 2px;
+      animation: drop linear forwards;
+    }
+
+    @keyframes drop {
+      to {
+        transform: translateY(105vh) rotate(600deg);
+        opacity: 0.85;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="phone-frame">
+    <header class="card-panel hud">
+      <div class="hud-row">
+        <div class="stat-chip">
+          <span id="heartsIcons">❤️❤️❤️</span>
+          <span id="livesNum">3</span>
+        </div>
+        <div class="stat-chip">
+          <span>⭐</span>
+          <span id="starsNum">0</span>
+        </div>
+        <div class="chest-wrap">
+          <span>🧰</span>
+          <div class="chest-track"><div class="chest-fill" id="chestBar"></div></div>
+          <span id="chestTxt">0/10</span>
+        </div>
+      </div>
+      <div class="hud-row">
+        <select class="lang-select" id="langSelect" aria-label="Language / Dil">
+          <option value="tr">🇹🇷 Türkçe</option>
+          <option value="en">🇬🇧 English</option>
+          <option value="de">🇩🇪 Deutsch</option>
+          <option value="es">🇪🇸 Español</option>
+          <option value="zh">🇨🇳 中文</option>
+          <option value="hi">🇮🇳 हिन्दी</option>
+          <option value="ru">🇷🇺 Русский</option>
+          <option value="it">🇮🇹 Italiano</option>
+          <option value="fr">🇫🇷 Français</option>
+        </select>
+        <button class="ctrl-btn" id="btnSound" type="button">🔊</button>
+        <button class="ctrl-btn" id="btnSpeak" type="button">🗣️</button>
+        <button class="ctrl-btn" id="btnReset" type="button">🔄</button>
+      </div>
+    </header>
+
+    <nav class="card-panel levels-bar" id="levelsBar"></nav>
+
+    <main class="card-panel play-area">
+      <div class="q-header">
+        <div class="q-badge" id="lvlBadge"></div>
+        <h1 class="q-title" id="qTitle"></h1>
+        <div class="q-sub" id="qSub"></div>
+      </div>
+
+      <div class="target-box" id="targetBox">
+        <div id="targetArt"></div>
+        <div class="target-label" id="targetLabel"></div>
+        <div class="target-hint" id="targetHint"></div>
+      </div>
+
+      <div class="choices-col" id="choicesCol"></div>
+
+      <div class="bottom-bar">
+        <div class="trophy-line" id="trophyLine"></div>
+        <button class="btn-main" id="btnRestartLevel" type="button"></button>
+      </div>
+    </main>
+  </div>
+
+  <div class="toast-banner" id="toastBanner">
+    <h3 id="toastTitle"></h3>
+    <p id="toastSub"></p>
+  </div>
+
+  <div class="modal-bg" id="modalBg">
+    <div class="modal-box">
+      <div id="mEmoji" style="font-size:2.8rem; margin-bottom:6px;">🌟</div>
+      <h2 id="mTitle"></h2>
+      <p id="mDesc"></p>
+      <button class="btn-main" id="mBtn" type="button"></button>
+    </div>
+  </div>
+
+  <script>
+    // 9 Dil Paketi (Türkçe, İngilizce, Almanca, İspanyolca, Çince, Hintçe, Rusça, İtalyanca, Fransızca)
+    const LANGS = {
+      tr: {
+        tts: "tr-TR",
+        soundOn: "🔊 Açık", soundOff: "🔇 Kapalı", speak: "🗣️ Oku", reset: "🔄 Sıfırla", restart: "↻ Yeniden",
+        progress: "İlerleme", dragHint: "Dokun veya sürükle", pickHint: "Kartı seç",
+        lockedTitle: "🔒 Kilitli Bölüm", lockedDesc: (n) => `Önce ${n}. Bölümü bitir.`,
+        starPlus: "+1 Yıldız", lifePlus: "+1 Can Kazandın! ❤️", lifeFull: "Canlar dolu!",
+        chestOpen: (tr) => `Sandık: ${tr}`,
+        praises: ["AFERİN", "HARİKA", "MÜKEMMEL"],
+        praiseBanner: (praise, w) => `${praise}! ${w}!`,
+        praiseSpeech: (praise, w) => `${praise}! ${w}`,
+        tryAgain: "Tekrar Dene", lifeLost: "1 can azaldı.",
+        gameOverTitle: "Tekrar Deneyelim mi?", gameOverDesc: "Canların bitti, yeniden başlayabilirsin.", playAgain: "Yeniden Oyna",
+        lvlDoneTitle: (n) => `${n}. Bölüm Bitti!`, lvlDoneDesc: (n) => `${n}. Bölüm açıldı.`, nextLvlBtn: (n) => `${n}. Bölüme Geç`,
+        allDoneTitle: "Tüm Bölümler Bitti!", allDoneDesc: "İstediğin bölümü tekrar oynayabilirsin.", backFirstBtn: "1. Bölüme Dön",
+        resetToast: "1. Bölümden başlandı.", trophiesEmpty: "🏆 Her 10 doğruda sandık açılır", trophiesLabel: "🏆 Ödüller",
+        qShadow: (w) => `"${w}" gölgesi hangisi?`,
+        qEar: "Bu hangi hayvanın kulağı?", tagEar: "Kulak Detayı",
+        qEye: "Bu hangi hayvanın gözü?", tagEye: "Göz Detayı",
+        qMouth: "Bu hangi hayvanın ağzı?", tagMouth: "Ağız Detayı",
+        qWhich: (w) => `"${w}" hangisi?`,
+        qColor: (w) => `"${w}" rengi seç`,
+        qShape: (w) => `"${w}" şekli hangisi?`,
+        levels: [
+          { short: "1. Hayvanlar", title: "Hayvan Gölgesi" },
+          { short: "2. Detay Avı", title: "Kulak • Göz • Ağız" },
+          { short: "3. Nesneler", title: "Günlük Eşyalar" },
+          { short: "4. Görevler", title: "Nesnelerin Görevi" },
+          { short: "5. Araçlar", title: "Ulaşım Araçları" },
+          { short: "6. Ortamlar", title: "Araçların Ortamı" },
+          { short: "7. Renkler", title: "Renkleri Tanı" },
+          { short: "8. Şekiller", title: "Şekilleri Bul" },
+          { short: "9. Yiyecekler", title: "Meyve & Sebze" },
+          { short: "10. Doğa", title: "Doğa ve Yaşam" }
+        ]
+      },
+      en: {
+        tts: "en-US",
+        soundOn: "🔊 On", soundOff: "🔇 Off", speak: "🗣️ Say", reset: "🔄 Reset", restart: "↻ Restart",
+        progress: "Progress", dragHint: "Tap or drag", pickHint: "Pick a card",
+        lockedTitle: "🔒 Locked Level", lockedDesc: (n) => `Finish Level ${n} first.`,
+        starPlus: "+1 Star", lifePlus: "+1 Life Earned! ❤️", lifeFull: "Lives full!",
+        chestOpen: (tr) => `Chest: ${tr}`,
+        praises: ["WELL DONE", "AWESOME", "PERFECT"],
+        praiseBanner: (praise, w) => `${praise}! ${w}!`,
+        praiseSpeech: (praise, w) => `${praise}! ${w}`,
+        tryAgain: "Try Again", lifeLost: "Lost 1 life.",
+        gameOverTitle: "Try Again?", gameOverDesc: "Out of lives, you can start over!", playAgain: "Play Again",
+        lvlDoneTitle: (n) => `Level ${n} Complete!`, lvlDoneDesc: (n) => `Level ${n} unlocked.`, nextLvlBtn: (n) => `Go to Level ${n}`,
+        allDoneTitle: "All Levels Complete!", allDoneDesc: "Replay any level you like.", backFirstBtn: "Back to Level 1",
+        resetToast: "Started from Level 1.", trophiesEmpty: "🏆 Chest opens every 10 right", trophiesLabel: "🏆 Rewards",
+        qShadow: (w) => `Which shadow is "${w}"?`,
+        qEar: "Whose ear is this?", tagEar: "Ear Detail",
+        qEye: "Whose eye is this?", tagEye: "Eye Detail",
+        qMouth: "Whose mouth is this?", tagMouth: "Mouth Detail",
+        qWhich: (w) => `Which one is "${w}"?`,
+        qColor: (w) => `Pick "${w}"`,
+        qShape: (w) => `Which shape is "${w}"?`,
+        levels: [
+          { short: "1. Animals", title: "Animal Shadow" },
+          { short: "2. Details", title: "Ear • Eye • Mouth" },
+          { short: "3. Objects", title: "Everyday Items" },
+          { short: "4. Uses", title: "What It Does" },
+          { short: "5. Vehicles", title: "Transport" },
+          { short: "6. Places", title: "Where It Goes" },
+          { short: "7. Colors", title: "Learn Colors" },
+          { short: "8. Shapes", title: "Find Shapes" },
+          { short: "9. Food", title: "Fruits & Food" },
+          { short: "10. Nature", title: "Nature & Habitats" }
+        ]
+      },
+      de: {
+        tts: "de-DE",
+        soundOn: "🔊 An", soundOff: "🔇 Aus", speak: "🗣️ Sagen", reset: "🔄 Neu", restart: "↻ Nochmal",
+        progress: "Fortschritt", dragHint: "Tippen oder ziehen", pickHint: "Karte wählen",
+        lockedTitle: "🔒 Gesperrt", lockedDesc: (n) => `Beende zuerst Level ${n}.`,
+        starPlus: "+1 Stern", lifePlus: "+1 Leben erhalten! ❤️", lifeFull: "Leben voll!",
+        chestOpen: (tr) => `Truhe: ${tr}`,
+        praises: ["GUT GEMACHT", "TOLL", "PERFEKT"],
+        praiseBanner: (praise, w) => `${praise}! ${w}!`,
+        praiseSpeech: (praise, w) => `${praise}! ${w}`,
+        tryAgain: "Nochmal", lifeLost: "1 Leben verloren.",
+        gameOverTitle: "Nochmal versuchen?", gameOverDesc: "Keine Leben mehr, du kannst neu starten.", playAgain: "Neu spielen",
+        lvlDoneTitle: (n) => `Level ${n} geschafft!`, lvlDoneDesc: (n) => `Level ${n} freigeschaltet.`, nextLvlBtn: (n) => `Zu Level ${n}`,
+        allDoneTitle: "Alle Level geschafft!", allDoneDesc: "Spiele jedes Level erneut.", backFirstBtn: "Zu Level 1",
+        resetToast: "Neu gestartet.", trophiesEmpty: "🏆 Truhe alle 10 Treffer", trophiesLabel: "🏆 Preise",
+        qShadow: (w) => `Welcher Schatten ist "${w}"?`,
+        qEar: "Wessen Ohr ist das?", tagEar: "Ohr-Detail",
+        qEye: "Wessen Auge ist das?", tagEye: "Augen-Detail",
+        qMouth: "Wessen Mund ist das?", tagMouth: "Mund-Detail",
+        qWhich: (w) => `Was ist "${w}"?`,
+        qColor: (w) => `Wähle "${w}"`,
+        qShape: (w) => `Welche Form ist "${w}"?`,
+        levels: [
+          { short: "1. Tiere", title: "Tierschatten" },
+          { short: "2. Details", title: "Ohr • Auge • Mund" },
+          { short: "3. Dinge", title: "Alltagsdinge" },
+          { short: "4. Nutzen", title: "Wofür ist das?" },
+          { short: "5. Fahrzeuge", title: "Fahrzeuge" },
+          { short: "6. Orte", title: "Wo fährt es?" },
+          { short: "7. Farben", title: "Farben erkennen" },
+          { short: "8. Formen", title: "Formen finden" },
+          { short: "9. Essen", title: "Essen & Obst" },
+          { short: "10. Natur", title: "Natur & Lebensraum" }
+        ]
+      },
+      es: {
+        tts: "es-ES",
+        soundOn: "🔊 Sí", soundOff: "🔇 No", speak: "🗣️ Decir", reset: "🔄 Reiniciar", restart: "↻ Repetir",
+        progress: "Progreso", dragHint: "Toca o arrastra", pickHint: "Elige una tarjeta",
+        lockedTitle: "🔒 Bloqueado", lockedDesc: (n) => `Completa el nivel ${n} primero.`,
+        starPlus: "+1 Estrella", lifePlus: "¡+1 Vida ganada! ❤️", lifeFull: "¡Vidas al máximo!",
+        chestOpen: (tr) => `Cofre: ${tr}`,
+        praises: ["MUY BIEN", "GENIAL", "PERFECTO"],
+        praiseBanner: (praise, w) => `¡${praise}! ${w}!`,
+        praiseSpeech: (praise, w) => `${praise}! ${w}`,
+        tryAgain: "Inténtalo de nuevo", lifeLost: "Perdiste 1 vida.",
+        gameOverTitle: "¿Intentar de nuevo?", gameOverDesc: "¡Sin vidas, puedes volver a empezar!", playAgain: "Jugar de nuevo",
+        lvlDoneTitle: (n) => `¡Nivel ${n} listo!`, lvlDoneDesc: (n) => `Nivel ${n} desbloqueado.`, nextLvlBtn: (n) => `Ir al nivel ${n}`,
+        allDoneTitle: "¡Todos los niveles listos!", allDoneDesc: "Repite el nivel que quieras.", backFirstBtn: "Volver al nivel 1",
+        resetToast: "Reiniciado desde el nivel 1.", trophiesEmpty: "🏆 Cofre cada 10 aciertos", trophiesLabel: "🏆 Premios",
+        qShadow: (w) => `¿Qué sombra es "${w}"?`,
+        qEar: "¿De qué animal es esta oreja?", tagEar: "Detalle de oreja",
+        qEye: "¿De qué animal es este ojo?", tagEye: "Detalle de ojo",
+        qMouth: "¿De qué animal es esta boca?", tagMouth: "Detalle de boca",
+        qWhich: (w) => `¿Cuál es "${w}"?`,
+        qColor: (w) => `Elige "${w}"`,
+        qShape: (w) => `¿Qué forma es "${w}"?`,
+        levels: [
+          { short: "1. Animales", title: "Sombra animal" },
+          { short: "2. Detalles", title: "Oreja • Ojo • Boca" },
+          { short: "3. Objetos", title: "Cosas diarias" },
+          { short: "4. Usos", title: "¿Para qué sirve?" },
+          { short: "5. Vehículos", title: "Transporte" },
+          { short: "6. Lugares", title: "¿Dónde va?" },
+          { short: "7. Colores", title: "Colores" },
+          { short: "8. Formas", title: "Formas" },
+          { short: "9. Comida", title: "Comida y frutas" },
+          { short: "10. Naturaleza", title: "Naturaleza" }
+        ]
+      },
+      zh: {
+        tts: "zh-CN",
+        soundOn: "🔊 开", soundOff: "🔇 关", speak: "🗣️ 朗读", reset: "🔄 重置", restart: "↻ 重来",
+        progress: "进度", dragHint: "点击或拖动", pickHint: "选择卡片",
+        lockedTitle: "🔒 尚未解锁", lockedDesc: (n) => `请先完成第 ${n} 关。`,
+        starPlus: "+1 星星", lifePlus: "获得 +1 生命！❤️", lifeFull: "生命已满！",
+        chestOpen: (tr) => `宝箱：${tr}`,
+        praises: ["做得好", "太棒了", "完美"],
+        praiseBanner: (praise, w) => `${praise}！${w}！`,
+        praiseSpeech: (praise, w) => `${praise}，${w}`,
+        tryAgain: "再试一次", lifeLost: "失去 1 点生命。",
+        gameOverTitle: "再试一次吗？", gameOverDesc: "生命用完了，重新开始吧！", playAgain: "重新开始",
+        lvlDoneTitle: (n) => `第 ${n} 关完成！`, lvlDoneDesc: (n) => `已解锁第 ${n} 关。`, nextLvlBtn: (n) => `进入第 ${n} 关`,
+        allDoneTitle: "全部关卡完成！", allDoneDesc: "可以随时重玩任意关卡。", backFirstBtn: "回到第 1 关",
+        resetToast: "已从第 1 关重新开始。", trophiesEmpty: "🏆 每答对10题开宝箱", trophiesLabel: "🏆 奖励",
+        qShadow: (w) => `哪个影子是“${w}”？`,
+        qEar: "这是谁的耳朵？", tagEar: "耳朵细节",
+        qEye: "这是谁的眼睛？", tagEye: "眼睛细节",
+        qMouth: "这是谁的嘴巴？", tagMouth: "嘴巴细节",
+        qWhich: (w) => `哪个是“${w}”？`,
+        qColor: (w) => `选出“${w}”`,
+        qShape: (w) => `哪个形状是“${w}”？`,
+        levels: [
+          { short: "1. 动物", title: "动物影子" },
+          { short: "2. 细节", title: "耳朵 • 眼睛 • 嘴巴" },
+          { short: "3. 物品", title: "日常物品" },
+          { short: "4. 用途", title: "物品用途" },
+          { short: "5. 交通", title: "交通工具" },
+          { short: "6. 场景", title: "出行环境" },
+          { short: "7. 颜色", title: "认识颜色" },
+          { short: "8. 形状", title: "认识形状" },
+          { short: "9. 美食", title: "食物与水果" },
+          { short: "10. 自然", title: "自然与家园" }
+        ]
+      },
+      hi: {
+        tts: "hi-IN",
+        soundOn: "🔊 चालू", soundOff: "🔇 बंद", speak: "🗣️ बोलें", reset: "🔄 रीसेट", restart: "↻ फिर से",
+        progress: "प्रगति", dragHint: "छुएं या खींचें", pickHint: "कार्ड चुनें",
+        lockedTitle: "🔒 बंद स्तर", lockedDesc: (n) => `पहले स्तर ${n} पूरा करें।`,
+        starPlus: "+1 तारा", lifePlus: "+1 जीवन मिला! ❤️", lifeFull: "जीवन पूरे हैं!",
+        chestOpen: (tr) => `संदूक: ${tr}`,
+        praises: ["शाबाश", "बहुत बढ़िया", "उत्कृष्ट"],
+        praiseBanner: (praise, w) => `${praise}! ${w}!`,
+        praiseSpeech: (praise, w) => `${praise}! ${w}`,
+        tryAgain: "फिर कोशिश करें", lifeLost: "1 जीवन कम हुआ।",
+        gameOverTitle: "फिर से खेलें?", gameOverDesc: "जीवन खत्म हो गए, फिर शुरू करें!", playAgain: "फिर खेलें",
+        lvlDoneTitle: (n) => `स्तर ${n} पूरा!`, lvlDoneDesc: (n) => `स्तर ${n} खुला।`, nextLvlBtn: (n) => `स्तर ${n} पर जाएं`,
+        allDoneTitle: "सभी स्तर पूरे!", allDoneDesc: "कोई भी स्तर फिर खेलें।", backFirstBtn: "स्तर 1 पर जाएं",
+        resetToast: "स्तर 1 से शुरू किया गया।", trophiesEmpty: "🏆 हर 10 सही पर संदूक", trophiesLabel: "🏆 इनाम",
+        qShadow: (w) => `"${w}" की परछाई कौन सी है?`,
+        qEar: "यह किसका कान है?", tagEar: "कान",
+        qEye: "यह किसकी आँख है?", tagEye: "आँख",
+        qMouth: "यह किसका मुँह है?", tagMouth: "मुँह",
+        qWhich: (w) => `"${w}" कौन सा है?`,
+        qColor: (w) => `"${w}" रंग चुनें`,
+        qShape: (w) => `"${w}" आकार कौन सा है?`,
+        levels: [
+          { short: "1. जानवर", title: "जानवर की परछाई" },
+          { short: "2. हिस्से", title: "कान • आँख • मुँह" },
+          { short: "3. चीज़ें", title: "रोज़मर्रा की चीज़ें" },
+          { short: "4. काम", title: "चीज़ों का काम" },
+          { short: "5. वाहन", title: "यातायात" },
+          { short: "6. जगह", title: "वाहन कहाँ चलते हैं" },
+          { short: "7. रंग", title: "रंग पहचानें" },
+          { short: "8. आकार", title: "आकार पहचानें" },
+          { short: "9. खाना", title: "फल और खाना" },
+          { short: "10. प्रकृति", title: "प्रकृति और घर" }
+        ]
+      },
+      ru: {
+        tts: "ru-RU",
+        soundOn: "🔊 Вкл", soundOff: "🔇 Выкл", speak: "🗣️ Озвучить", reset: "🔄 Сброс", restart: "↻ Заново",
+        progress: "Прогресс", dragHint: "Нажми или перетащи", pickHint: "Выбери карточку",
+        lockedTitle: "🔒 Закрыто", lockedDesc: (n) => `Сначала пройди уровень ${n}.`,
+        starPlus: "+1 Звезда", lifePlus: "+1 Жизнь! ❤️", lifeFull: "Жизни полные!",
+        chestOpen: (tr) => `Сундук: ${tr}`,
+        praises: ["МОЛОДЕЦ", "ЗДОРОВО", "ПРЕВОСХОДНО"],
+        praiseBanner: (praise, w) => `${praise}! ${w}!`,
+        praiseSpeech: (praise, w) => `${praise}! ${w}`,
+        tryAgain: "Попробуй ещё", lifeLost: "Минус 1 жизнь.",
+        gameOverTitle: "Попробуем снова?", gameOverDesc: "Жизни закончились, начнём заново!", playAgain: "Играть снова",
+        lvlDoneTitle: (n) => `Уровень ${n} пройден!`, lvlDoneDesc: (n) => `Открыт уровень ${n}.`, nextLvlBtn: (n) => `К уровню ${n}`,
+        allDoneTitle: "Все уровни пройдены!", allDoneDesc: "Можно переиграть любой уровень.", backFirstBtn: "К уровню 1",
+        resetToast: "Начали с 1 уровня.", trophiesEmpty: "🏆 Сундук за каждые 10", trophiesLabel: "🏆 Награды",
+        qShadow: (w) => `Где тень «${w}»?`,
+        qEar: "Чьё это ухо?", tagEar: "Ухо",
+        qEye: "Чей это глаз?", tagEye: "Глаз",
+        qMouth: "Чей это рот?", tagMouth: "Рот",
+        qWhich: (w) => `Где «${w}»?`,
+        qColor: (w) => `Выбери цвет «${w}»`,
+        qShape: (w) => `Какая фигура «${w}»?`,
+        levels: [
+          { short: "1. Звери", title: "Тени животных" },
+          { short: "2. Детали", title: "Ухо • Глаз • Рот" },
+          { short: "3. Вещи", title: "Предметы" },
+          { short: "4. Зачем", title: "Для чего нужно" },
+          { short: "5. Транспорт", title: "Транспорт" },
+          { short: "6. Среда", title: "Где едет/плывёт" },
+          { short: "7. Цвета", title: "Цвета" },
+          { short: "8. Фигуры", title: "Фигуры" },
+          { short: "9. Еда", title: "Еда и фрукты" },
+          { short: "10. Природа", title: "Природа" }
+        ]
+      },
+      it: {
+        tts: "it-IT",
+        soundOn: "🔊 Sì", soundOff: "🔇 No", speak: "🗣️ Leggi", reset: "🔄 Azzera", restart: "↻ Ricomincia",
+        progress: "Progresso", dragHint: "Tocca o trascina", pickHint: "Scegli carta",
+        lockedTitle: "🔒 Bloccato", lockedDesc: (n) => `Completa prima il livello ${n}.`,
+        starPlus: "+1 Stella", lifePlus: "+1 Vita vinta! ❤️", lifeFull: "Vite al massimo!",
+        chestOpen: (tr) => `Scrigno: ${tr}`,
+        praises: ["BRAVO", "FANTASTICO", "PERFETTO"],
+        praiseBanner: (praise, w) => `${praise}! ${w}!`,
+        praiseSpeech: (praise, w) => `${praise}! ${w}`,
+        tryAgain: "Riprova", lifeLost: "Persa 1 vita.",
+        gameOverTitle: "Riproviamo?", gameOverDesc: "Vite finite, puoi ricominciare!", playAgain: "Gioca ancora",
+        lvlDoneTitle: (n) => `Livello ${n} completato!`, lvlDoneDesc: (n) => `Sbloccato il livello ${n}.`, nextLvlBtn: (n) => `Vai al livello ${n}`,
+        allDoneTitle: "Tutti i livelli finiti!", allDoneDesc: "Rigioca il livello che vuoi.", backFirstBtn: "Torna al livello 1",
+        resetToast: "Ripartito dal livello 1.", trophiesEmpty: "🏆 Scrigno ogni 10 giuste", trophiesLabel: "🏆 Premi",
+        qShadow: (w) => `Qual è l'ombra di "${w}"?`,
+        qEar: "Di che animale è questo orecchio?", tagEar: "Orecchio",
+        qEye: "Di che animale è questo occhio?", tagEye: "Occhio",
+        qMouth: "Di che animale è questa bocca?", tagMouth: "Bocca",
+        qWhich: (w) => `Dov'è "${w}"?`,
+        qColor: (w) => `Scegli "${w}"`,
+        qShape: (w) => `Quale forma è "${w}"?`,
+        levels: [
+          { short: "1. Animali", title: "Ombra animale" },
+          { short: "2. Dettagli", title: "Orecchio • Occhio • Bocca" },
+          { short: "3. Oggetti", title: "Oggetti comuni" },
+          { short: "4. A cosa serve", title: "Funzione oggetti" },
+          { short: "5. Veicoli", title: "Mezzi di trasporto" },
+          { short: "6. Dove va", title: "Terra, aria, acqua" },
+          { short: "7. Colori", title: "Colori" },
+          { short: "8. Forme", title: "Forme" },
+          { short: "9. Cibo", title: "Cibo e frutta" },
+          { short: "10. Natura", title: "Natura" }
+        ]
+      },
+      fr: {
+        tts: "fr-FR",
+        soundOn: "🔊 Oui", soundOff: "🔇 Non", speak: "🗣️ Lire", reset: "🔄 Réinit.", restart: "↻ Rejouer",
+        progress: "Progression", dragHint: "Touche ou glisse", pickHint: "Choisis une carte",
+        lockedTitle: "🔒 Verrouillé", lockedDesc: (n) => `Termine d'abord le niveau ${n}.`,
+        starPlus: "+1 Étoile", lifePlus: "+1 Vie gagnée ! ❤️", lifeFull: "Vies au max !",
+        chestOpen: (tr) => `Coffre : ${tr}`,
+        praises: ["BRAVO", "SUPER", "PARFAIT"],
+        praiseBanner: (praise, w) => `${praise} ! ${w} !`,
+        praiseSpeech: (praise, w) => `${praise} ! ${w}`,
+        tryAgain: "Réessaie", lifeLost: "1 vie perdue.",
+        gameOverTitle: "On réessaie ?", gameOverDesc: "Plus de vies, tu peux recommencer !", playAgain: "Rejouer",
+        lvlDoneTitle: (n) => `Niveau ${n} réussi !`, lvlDoneDesc: (n) => `Niveau ${n} débloqué.`, nextLvlBtn: (n) => `Niveau ${n}`,
+        allDoneTitle: "Tous les niveaux finis !", allDoneDesc: "Rejoue n'importe quel niveau.", backFirstBtn: "Retour au niveau 1",
+        resetToast: "Réinitialisé au niveau 1.", trophiesEmpty: "🏆 Coffre toutes les 10", trophiesLabel: "🏆 Trophées",
+        qShadow: (w) => `Quelle ombre est « ${w} » ?`,
+        qEar: "À quel animal est cette oreille ?", tagEar: "Oreille",
+        qEye: "À quel animal est cet œil ?", tagEye: "Œil",
+        qMouth: "À quel animal est cette bouche ?", tagMouth: "Bouche",
+        qWhich: (w) => `Lequel est « ${w} » ?`,
+        qColor: (w) => `Choisis « ${w} »`,
+        qShape: (w) => `Quelle forme est « ${w} » ?`,
+        levels: [
+          { short: "1. Animaux", title: "Ombre d'animal" },
+          { short: "2. Détails", title: "Oreille • Œil • Bouche" },
+          { short: "3. Objets", title: "Objets du quotidien" },
+          { short: "4. Utilité", title: "À quoi ça sert" },
+          { short: "5. Véhicules", title: "Transports" },
+          { short: "6. Milieux", title: "Où il va" },
+          { short: "7. Couleurs", title: "Couleurs" },
+          { short: "8. Formes", title: "Formes" },
+          { short: "9. Nourriture", title: "Nourriture & fruits" },
+          { short: "10. Nature", title: "Nature" }
+        ]
+      }
+    };
+
+    // 100 Hayvan (bilindikten nadire sıralı) — 9 dil karşılığıyla
+    const ANIMAL_ROWS = [
+      ["🐱","Kedi","Cat","Katze","Gato","猫","बिल्ली","Кошка","Gatto","Chat"],
+      ["🐶","Köpek","Dog","Hund","Perro","狗","कुत्ता","Собака","Cane","Chien"],
+      ["🐮","İnek","Cow","Kuh","Vaca","奶牛","गाय","Корова","Mucca","Vache"],
+      ["🐔","Tavuk","Chicken","Huhn","Gallina","鸡","मुर्गी","Курица","Gallina","Poule"],
+      ["🦆","Ördek","Duck","Ente","Pato","鸭子","बतख","Утка","Anatra","Canard"],
+      ["🐴","At","Horse","Pferd","Caballo","马","घोड़ा","Лошадь","Cavallo","Cheval"],
+      ["🐑","Koyun","Sheep","Schaf","Oveja","绵羊","भेड़","Овца","Pecora","Mouton"],
+      ["🐷","Domuz","Pig","Schwein","Cerdo","猪","सूअर","Свинья","Maiale","Cochon"],
+      ["🐰","Tavşan","Rabbit","Hase","Conejo","兔子","खरगोश","Кролик","Coniglio","Lapin"],
+      ["🦁","Aslan","Lion","Löwe","León","狮子","शेर","Лев","Leone","Lion"],
+      ["🐘","Fil","Elephant","Elefant","Elefante","大象","हाथी","Слон","Elefante","Éléphant"],
+      ["🐵","Maymun","Monkey","Affe","Mono","猴子","बंदर","Обезьяна","Scimmia","Singe"],
+      ["🐻","Ayı","Bear","Bär","Oso","熊","भालू","Медведь","Orso","Ours"],
+      ["🐸","Kurbağa","Frog","Frosch","Rana","青蛙","मेंढक","Лягушка","Rana","Grenouille"],
+      ["🐟","Balık","Fish","Fisch","Pez","鱼","मछली","Рыба","Pesce","Poisson"],
+      ["🐦","Kuş","Bird","Vogel","Pájaro","鸟","पक्षी","Птица","Uccello","Oiseau"],
+      ["🦋","Kelebek","Butterfly","Schmetterling","Mariposa","蝴蝶","तितली","Бабочка","Farfalla","Papillon"],
+      ["🐝","Arı","Bee","Biene","Abeja","蜜蜂","मधुमक्खी","Пчела","Ape","Abeille"],
+      ["🐢","Kaplumbağa","Turtle","Schildkröte","Tortuga","乌龟","कछुआ","Черепаха","Tartaruga","Tortue"],
+      ["🐍","Yılan","Snake","Schlange","Serpiente","蛇","साँप","Змея","Serpente","Serpent"],
+      ["🦒","Zürafa","Giraffe","Giraffe","Jirafa","长颈鹿","जिराफ़","Жираф","Giraffa","Girafe"],
+      ["🦓","Zebra","Zebra","Zebra","Cebra","斑马","ज़ेबरा","Зебра","Zebra","Zèbre"],
+      ["🐧","Penguen","Penguin","Pinguin","Pingüino","企鹅","पेंगुइन","Пингвин","Pinguino","Pingouin"],
+      ["🦉","Baykuş","Owl","Eule","Búho","猫头鹰","उल्लू","Сова","Gufo","Hibou"],
+      ["🐿️","Sincap","Squirrel","Eichhörnchen","Ardilla","松鼠","गिलहरी","Белка","Scoiattolo","Écureuil"],
+      ["🦊","Tilki","Fox","Fuchs","Zorro","狐狸","लोमड़ी","Лиса","Volpe","Renard"],
+      ["🐺","Kurt","Wolf","Wolf","Lobo","狼","भेड़िया","Волк","Lupo","Loup"],
+      ["🐼","Panda","Panda","Panda","Panda","熊猫","पांडा","Панда","Panda","Panda"],
+      ["🐨","Koala","Koala","Koala","Koala","考拉","कोआला","Коала","Koala","Koala"],
+      ["🦘","Kanguru","Kangaroo","Känguru","Canguro","袋鼠","कंगारू","Кенгуру","Canguro","Kangourou"],
+      ["🐪","Deve","Camel","Kamel","Camello","骆驼","ऊँट","Верблюд","Cammello","Chameau"],
+      ["🦌","Geyik","Deer","Hirsch","Ciervo","鹿","हिरण","Олень","Cervo","Cerf"],
+      ["🐐","Keçi","Goat","Ziege","Cabra","山羊","बकरी","Коза","Capra","Chèvre"],
+      ["🐭","Fare","Mouse","Maus","Ratón","老鼠","चूहा","Мышь","Topo","Souris"],
+      ["🦔","Kirpi","Hedgehog","Igel","Erizo","刺猬","काँटेदार चूहा","Ёж","Riccio","Hérisson"],
+      ["🐬","Yunus","Dolphin","Delfin","Delfín","海豚","डॉल्फिन","Дельфин","Delfino","Dauphin"],
+      ["🐳","Balina","Whale","Wal","Ballena","鲸鱼","व्हेल","Кит","Balena","Baleine"],
+      ["🦈","Köpekbalığı","Shark","Hai","Tiburón","鲨鱼","शार्क","Акула","Squalo","Requin"],
+      ["🐙","Ahtapot","Octopus","Krake","Pulpo","章鱼","ऑक्टोपस","Осьминог","Polpo","Poulpe"],
+      ["🦀","Yengeç","Crab","Krabbe","Cangrejo","螃蟹","केकड़ा","Краб","Granchio","Crabe"],
+      ["🦐","Karides","Shrimp","Garnele","Gamba","虾","झींगा","Креветка","Gambero","Crevette"],
+      ["🐌","Salyangoz","Snail","Schnecke","Caracol","蜗牛","घोंघा","Улитка","Lumaca","Escargot"],
+      ["🐞","Uğur Böceği","Ladybug","Marienkäfer","Mariquita","瓢虫","लेडीबग","Божья коровка","Coccinella","Coccinelle"],
+      ["🐜","Karınca","Ant","Ameise","Hormiga","蚂蚁","चींटी","Муравей","Formica","Fourmi"],
+      ["🐊","Timsah","Crocodile","Krokodil","Cocodrilo","鳄鱼","मगरमच्छ","Крокодил","Coccodrillo","Crocodile"],
+      ["🦛","Su Aygırı","Hippo","Nilpferd","Hipopótamo","河马","दरियाई घोड़ा","Бегемот","Ippopotamo","Hippopotame"],
+      ["🦏","Gergedan","Rhino","Nashorn","Rinoceronte","犀牛","गैंडा","Носорог","Rinoceronte","Rhinocéros"],
+      ["🦅","Kartal","Eagle","Adler","Águila","老鹰","चील","Орёл","Aquila","Aigle"],
+      ["🦚","Tavus Kuşu","Peacock","Pfau","Pavo real","孔雀","मोर","Павлин","Pavone","Paon"],
+      ["🦩","Flamingo","Flamingo","Flamingo","Flamenco","火烈鸟","फ़्लेमिंगो","Фламинго","Fenicottero","Flamant"],
+      ["🦢","Kuğu","Swan","Schwan","Cisne","天鹅","हंस","Лебедь","Cigno","Cygne"],
+      ["🦃","Hindi","Turkey","Truthahn","Pavo","火鸡","टर्की","Индюк","Tacchino","Dinde"],
+      ["🕊️","Güvercin","Dove","Taube","Paloma","鸽子","कबूतर","Голубь","Colomba","Colombe"],
+      ["🐦‍⬛","Karga","Crow","Krähe","Cuervo","乌鸦","कौआ","Ворона","Corvo","Corbeau"],
+      ["🦇","Yarasa","Bat","Fledermaus","Murciélago","蝙蝠","चमगादड़","Летучая мышь","Pipistrello","Chauve-souris"],
+      ["🦎","Bukalemun","Chameleon","Chamäleon","Camaleón","变色龙","गिरगिट","Хамелеон","Camaleonte","Caméléon"],
+      ["🦎","İguana","Iguana","Leguan","Iguana","鬣蜥","इगुआना","Игуана","Iguana","Iguane"],
+      ["🦦","Mirket","Meerkat","Erdmännchen","Suricata","猫鼬","मीयरकैट","Сурикат","Suricato","Suricate"],
+      ["🦫","Kunduz","Beaver","Biber","Castor","海狸","बीवर","Бобёр","Castoro","Castor"],
+      ["🦡","Porsuk","Badger","Dachs","Tejón","獾","बैजर","Барсук","Tasso","Blaireau"],
+      ["🦙","Lama","Llama","Lama","Llama","羊驼","लामा","Лама","Llama","Lama"],
+      ["🦙","Alpaka","Alpaca","Alpaka","Alpaca","羊驼","अल्पैका","Альпака","Alpaca","Alpaga"],
+      ["🐃","Manda","Buffalo","Büffel","Búfalo","水牛","भैंस","Буйвол","Bufalo","Buffle"],
+      ["🐗","Yaban Domuzu","Wild Boar","Wildschwein","Jabalí","野猪","जंगली सूअर","Кабан","Cinghiale","Sanglier"],
+      ["🐻‍❄️","Kutup Ayısı","Polar Bear","Eisbär","Oso polar","北极熊","ध्रुवीय भालू","Белый медведь","Orso polare","Ours polaire"],
+      ["🦭","Fok","Seal","Seehund","Foca","海豹","सील","Тюлень","Foca","Phoque"],
+      ["🐠","Denizatı","Seahorse","Seepferdchen","Caballito de mar","海马","समुद्री घोड़ा","Морской конёк","Cavalluccio","Hippocampe"],
+      ["🪼","Denizanası","Jellyfish","Qualle","Medusa","水母","जेलिफ़िश","Медуза","Medusa","Méduse"],
+      ["⭐","Denizyıldızı","Starfish","Seestern","Estrella de mar","海星","तारा मछली","Морская звезда","Stella marina","Étoile de mer"],
+      ["🦑","Kalamar","Squid","Tintenfisch","Calamar","鱿鱼","स्क्विड","Кальмар","Calamaro","Calamar"],
+      ["🦞","Istakoz","Lobster","Hummer","Langosta","龙虾","झींगा मछली","Омар","Aragosta","Homard"],
+      ["🦂","Akrep","Scorpion","Skorpion","Escorpión","蝎子","बिच्छू","Скорпион","Scorpione","Scorpion"],
+      ["🕷️","Örümcek","Spider","Spinne","Araña","蜘蛛","मकड़ी","Паук","Ragno","Araignée"],
+      ["🦗","Çekirge","Grasshopper","Heuschrecke","Saltamontes","蚱蜢","टिड्डा","Кузнечик","Cavalletta","Sauterelle"],
+      ["🪰","Yusufçuk","Dragonfly","Libelle","Libélula","蜻蜓","व्याधपतंग","Стрекоза","Libellula","Libellule"],
+      ["🦥","Tembel Hayvan","Sloth","Faultier","Perezoso","树懒","आलसी जानवर","Ленивец","Bradipo","Paresseux"],
+      ["🦦","Su Samuru","Otter","Fischotter","Nutria","水獭","ऊदबिलाव","Выдра","Lontra","Loutre"],
+      ["🦢","Pelikan","Pelican","Pelikan","Pelícano","鹈鹕","पेलिकन","Пеликан","Pellicano","Pélican"],
+      ["🐆","Çita","Cheetah","Gepard","Guepardo","猎豹","चीता","Гепард","Ghepardo","Guépard"],
+      ["🐆","Leopar","Leopard","Leopard","Leopardo","豹子","तेंदुआ","Леопард","Leopardo","Léopard"],
+      ["🐆","Jaguar","Jaguar","Jaguar","Jaguar","美洲豹","जगुआर","Ягуар","Giaguaro","Jaguar"],
+      ["🐱","Vaşak","Lynx","Luchs","Lince","猞猁","लिंक्स","Рысь","Lince","Lynx"],
+      ["🐺","Sırtlan","Hyena","Hyäne","Hiena","鬣狗","लकड़बग्घा","Гиена","Iena","Hyène"],
+      ["🦊","Çakal","Jackal","Schakal","Chacal","豺","सियार","Шакал","Sciacallo","Chacal"],
+      ["🦦","Gelincik","Weasel","Wiesel","Comadreja","黄鼠狼","नेवला","Ласка","Donnola","Belette"],
+      ["🐭","Tarla Faresi","Field Mouse","Feldmaus","Ratón de campo","田鼠","मैदानी चूहा","Полёвка","Arvicola","Campagnol"],
+      ["🐹","Çöl Gelinciği","Ferret","Frettchen","Hurón","雪貂","फ़ेरेट","Хорёк","Furetto","Furet"],
+      ["🐹","Hamster","Hamster","Hamster","Hámster","仓鼠","हैम्स्टर","Хомяк","Criceto","Hamster"],
+      ["🐹","Kobay","Guinea Pig","Meerschweinchen","Conejillo","豚鼠","गिनी पिग","Морская свинка","Porcellino","Cochon d'Inde"],
+      ["🦬","Bizon","Bison","Bison","Bisonte","野牛","बाइसन","Бизон","Bisonte","Bison"],
+      ["🦌","Ren Geyiği","Reindeer","Rentier","Reno","驯鹿","बारहसिंगा","Северный олень","Renna","Renne"],
+      ["🐬","Orka","Orca","Schwertwal","Orca","虎鲸","ओर्का","Косатка","Orca","Orque"],
+      ["🐟","Vatoz","Stingray","Rochen","Mantarraya","鳐鱼","स्टिंग्रे","Скат","Razza","Raie"],
+      ["🐡","Kirpi Balığı","Pufferfish","Kugelfisch","Pez globo","河豚","पफ़रफ़िश","Иглобрюх","Pesce palla","Poisson-globe"],
+      ["🐠","Palyaço Balığı","Clownfish","Clownfisch","Pez payaso","小丑鱼","क्लाउनफ़िश","Клоун","Pesce pagliaccio","Poisson-clown"],
+      ["🐦","Sinek Kuşu","Hummingbird","Kolibri","Colibrí","蜂鸟","गुंजन पक्षी","Колибри","Colibrì","Colibri"],
+      ["🦢","Leylek","Stork","Storch","Cigüeña","鹳","सारस","Аист","Cicogna","Cigogne"],
+      ["🐦‍⬛","Karabatak","Cormorant","Kormoran","Cormorán","鸬鹚","कॉर्मोरेंट","Баклан","Cormorano","Cormoran"],
+      ["🦎","Axolotl","Axolotl","Axolotl","Ajolote","墨西哥钝口螈","एक्सोलॉटल","Аксолотль","Axolotl","Axolotl"],
+      ["🦎","Narval","Narwhal","Narwal","Narval","独角鲸","नारव्हेल","Нарвал","Narvalo","Narval"]
+    ];
+
+    const PART_TRANSFORMS = [
+      { key: "ear", t: "scale(2.35) translate(0%, 14%)" },
+      { key: "eye", t: "scale(2.45) translate(0%, 4%)" },
+      { key: "mouth", t: "scale(2.45) translate(0%, -14%)" }
+    ];
+
+    const LANG_INDEX = { tr: 1, en: 2, de: 3, es: 4, zh: 5, hi: 6, ru: 7, it: 8, fr: 9 };
+
+    function getAnimalName(row, lang) {
+      return row[LANG_INDEX[lang] || 2];
+    }
+
+    const OBJ_3_ROWS = [
+      ["⚽", "Top", "Ball", "Ball", "Pelota", "球", "गेंद", "Мяч", "Palla", "Ballon"],
+      ["👟", "Ayakkabı", "Shoe", "Schuh", "Zapato", "鞋子", "जूता", "Ботинок", "Scarpa", "Chaussure"],
+      ["🥄", "Kaşık", "Spoon", "Löffel", "Cuchara", "勺子", "चम्मच", "Ложка", "Cucchiaio", "Cuillère"],
+      ["🥛", "Bardak", "Cup", "Becher", "Taza", "杯子", "कप", "Чашка", "Tazza", "Tasse"],
+      ["📕", "Kitap", "Book", "Buch", "Libro", "书", "किताब", "Книга", "Libro", "Livre"],
+      ["☂️", "Şemsiye", "Umbrella", "Regenschirm", "Paraguas", "雨伞", "छाता", "Зонт", "Ombrello", "Parapluie"],
+      ["🔑", "Anahtar", "Key", "Schlüssel", "Llave", "钥匙", "चाबी", "Ключ", "Chiave", "Clé"],
+      ["⏰", "Saat", "Clock", "Uhr", "Reloj", "钟", "घड़ी", "Часы", "Orologio", "Horloge"],
+      ["🎒", "Çanta", "Bag", "Tasche", "Mochila", "书包", "बैग", "Рюкзак", "Zaino", "Sac"],
+      ["🧢", "Şapka", "Cap", "Mütze", "Gorra", "帽子", "टोपी", "Шапка", "Cappello", "Chapeau"]
+    ];
+
+    const VEH_5_ROWS = [
+      ["🚗", "Araba", "Car", "Auto", "Coche", "汽车", "कार", "Машина", "Auto", "Voiture"],
+      ["🚌", "Otobüs", "Bus", "Bus", "Autobús", "公交车", "बस", "Автобус", "Autobus", "Bus"],
+      ["🚂", "Tren", "Train", "Zug", "Tren", "火车", "ट्रेन", "Поезд", "Treno", "Train"],
+      ["✈️", "Uçak", "Plane", "Flugzeug", "Avión", "飞机", "हवाई जहाज", "Самолёт", "Aereo", "Avion"],
+      ["🚢", "Gemi", "Ship", "Schiff", "Barco", "船", "जहाज", "Корабль", "Nave", "Bateau"],
+      ["🚲", "Bisiklet", "Bicycle", "Fahrrad", "Bicicleta", "自行车", "साइकिल", "Велосипед", "Bicicletta", "Vélo"],
+      ["🚁", "Helikopter", "Helicopter", "Hubschrauber", "Helicóptero", "直升机", "हेलीकॉप्टर", "Вертолёт", "Elicottero", "Hélicoptère"],
+      ["🚒", "İtfaiye", "Fire Truck", "Feuerwehr", "Camión de bomberos", "消防车", "दमकल", "Пожарная", "Camion pompieri", "Pompiers"],
+      ["🚀", "Roket", "Rocket", "Rakete", "Cohete", "火箭", "रॉकेट", "Ракета", "Razzo", "Fusée"]
+    ];
+
+    const COLOR_7_ROWS = [
+      ["#ef4444", "🍓", "Kırmızı", "Red", "Rot", "Rojo", "红色", "लाल", "Красный", "Rosso", "Rouge"],
+      ["#3b82f6", "🦋", "Mavi", "Blue", "Blau", "Azul", "蓝色", "नीला", "Синий", "Blu", "Bleu"],
+      ["#eab308", "🍌", "Sarı", "Yellow", "Gelb", "Amarillo", "黄色", "पीला", "Жёлтый", "Giallo", "Jaune"],
+      ["#22c55e", "🐸", "Yeşil", "Green", "Grün", "Verde", "绿色", "हरा", "Зелёный", "Verde", "Vert"],
+      ["#f97316", "🍊", "Turuncu", "Orange", "Orange", "Naranja", "橙色", "नारंगी", "Оранжевый", "Arancione", "Orange"],
+      ["#a855f7", "🍇", "Mor", "Purple", "Lila", "Morado", "紫色", "बैंगनी", "Фиолетовый", "Viola", "Violet"]
+    ];
+
+    const SHAPE_8_ROWS = [
+      ["⚪", "Daire", "Circle", "Kreis", "Círculo", "圆形", "गोला", "Круг", "Cerchio", "Cercle"],
+      ["🟦", "Kare", "Square", "Quadrat", "Cuadrado", "正方形", "वर्ग", "Квадрат", "Quadrato", "Carré"],
+      ["🔺", "Üçgen", "Triangle", "Dreieck", "Triángulo", "三角形", "त्रिकोण", "Треугольник", "Triangolo", "Triangle"],
+      ["⭐", "Yıldız", "Star", "Stern", "Estrella", "星星", "तारा", "Звезда", "Stella", "Étoile"],
+      ["❤️", "Kalp", "Heart", "Herz", "Corazón", "爱心", "दिल", "Сердце", "Cuore", "Cœur"],
+      ["💎", "Elmas", "Diamond", "Diamant", "Diamante", "钻石", "हीरा", "Алмаз", "Diamante", "Diamant"]
+    ];
+
+    const FOOD_9_ROWS = [
+      ["🍓", "Çilek", "Strawberry", "Erdbeere", "Fresa", "草莓", "स्ट्रॉबेरी", "Клубника", "Fragola", "Fraise"],
+      ["🍌", "Muz", "Banana", "Banane", "Plátano", "香蕉", "केला", "Банан", "Banana", "Banane"],
+      ["🍎", "Elma", "Apple", "Apfel", "Manzana", "苹果", "सेब", "Яблоко", "Mela", "Pomme"],
+      ["🥕", "Havuç", "Carrot", "Karotte", "Zanahoria", "胡萝卜", "गाजर", "Морковь", "Carota", "Carotte"],
+      ["🍅", "Domates", "Tomato", "Tomate", "Tomate", "番茄", "टमाटर", "Помидор", "Pomodoro", "Tomate"],
+      ["🍉", "Karpuz", "Watermelon", "Wassermelone", "Sandía", "西瓜", "तरबूज", "Арбуз", "Anguria", "Pastèque"],
+      ["🍞", "Ekmek", "Bread", "Brot", "Pan", "面包", "रोटी", "Хлеб", "Pane", "Pain"],
+      ["🧀", "Peynir", "Cheese", "Käse", "Queso", "奶酪", "पनीर", "Сыр", "Formaggio", "Fromage"]
+    ];
+
+    const FUNC_4_ITEMS = [
+      { hint: "🪥", ansIdx: 0, opts: [OBJ_3_ROWS[5], OBJ_3_ROWS[2], OBJ_3_ROWS[1]],
+        q: { tr:"Hangisi yağmurda korur?", en:"Which protects from rain?", de:"Was schützt vor Regen?", es:"¿Qué protege de la lluvia?", zh:"哪个挡雨？", hi:"बारिश से कौन बचाता है?", ru:"Что защитит от дождя?", it:"Cosa ripara dalla pioggia?", fr:"Quoi pour la pluie ?" } },
+      { hint: "⏳", ansIdx: 0, opts: [OBJ_3_ROWS[7], OBJ_3_ROWS[3], OBJ_3_ROWS[0]],
+        q: { tr:"Saati ne gösterir?", en:"What shows the time?", de:"Was zeigt die Zeit?", es:"¿Qué muestra la hora?", zh:"什么看时间？", hi:"समय क्या दिखाता है?", ru:"Что показывает время?", it:"Cosa indica l'ora?", fr:"Quoi pour l'heure ?" } },
+      { hint: "🚪", ansIdx: 0, opts: [OBJ_3_ROWS[6], OBJ_3_ROWS[4], OBJ_3_ROWS[9]],
+        q: { tr:"Kapıyı ne açar?", en:"What opens the door?", de:"Was öffnet die Tür?", es:"¿Qué abre la puerta?", zh:"什么开门？", hi:"दरवाज़ा क्या खोलता है?", ru:"Что открывает дверь?", it:"Cosa apre la porta?", fr:"Quoi pour la porte ?" } },
+      { hint: "📚", ansIdx: 0, opts: [OBJ_3_ROWS[8], OBJ_3_ROWS[2], OBJ_3_ROWS[0]],
+        q: { tr:"Eşyalar neye konur?", en:"Where go school things?", de:"Wohin kommen Sachen?", es:"¿Dónde van las cosas?", zh:"书本放哪里？", hi:"सामान किसमें रखते हैं?", ru:"Куда класть вещи?", it:"Dove metti le cose?", fr:"Où ranger les affaires ?" } }
+    ];
+
+    const HAB_6_ITEMS = [
+      { hint: "☁️", ansIdx: 0, opts: [VEH_5_ROWS[3], VEH_5_ROWS[4], VEH_5_ROWS[2]],
+        q: { tr:"Hangisi gökte uçar?", en:"Which flies in the sky?", de:"Was fliegt am Himmel?", es:"¿Qué vuela en el cielo?", zh:"哪个在天上飞？", hi:"आसमान में कौन उड़ता है?", ru:"Кто летит в небе?", it:"Cosa vola nel cielo?", fr:"Quoi vole dans le ciel ?" } },
+      { hint: "🌊", ansIdx: 0, opts: [VEH_5_ROWS[4], VEH_5_ROWS[1], VEH_5_ROWS[5]],
+        q: { tr:"Hangisi suda yüzer?", en:"Which sails on water?", de:"Was fährt auf Wasser?", es:"¿Qué flota en el agua?", zh:"哪个在水上行驶？", hi:"पानी में कौन चलता है?", ru:"Что плывёт по воде?", it:"Cosa va sull'acqua?", fr:"Quoi flotte sur l'eau ?" } },
+      { hint: "🛤️", ansIdx: 0, opts: [VEH_5_ROWS[2], VEH_5_ROWS[6], VEH_5_ROWS[4]],
+        q: { tr:"Hangisi rayda gider?", en:"Which rides on tracks?", de:"Was fährt auf Schienen?", es:"¿Qué va por vías?", zh:"哪个在轨道上行驶？", hi:"पटरी पर कौन चलता है?", ru:"Что едет по рельсам?", it:"Cosa va sui binari?", fr:"Quoi va sur les rails ?" } },
+      { hint: "🌙", ansIdx: 0, opts: [VEH_5_ROWS[8], VEH_5_ROWS[1], VEH_5_ROWS[5]],
+        q: { tr:"Uzaya hangisi gider?", en:"Which goes to space?", de:"Was fliegt ins All?", es:"¿Qué va al espacio?", zh:"哪个去太空？", hi:"अंतरिक्ष में कौन जाता है?", ru:"Что летит в космос?", it:"Cosa va nello spazio?", fr:"Quoi va dans l'espace ?" } }
+    ];
+
+    const NAT_10_ITEMS = [
+      { hint: "🌊", ansRow: ANIMAL_ROWS[14], optRows: [ANIMAL_ROWS[14], ANIMAL_ROWS[3], ANIMAL_ROWS[0]],
+        q: { tr:"Hangisi suda yaşar?", en:"Which lives in water?", de:"Wer lebt im Wasser?", es:"¿Cuál vive en el agua?", zh:"哪个住在水里？", hi:"पानी में कौन रहता है?", ru:"Кто живёт в воде?", it:"Chi vive nell'acqua?", fr:"Qui vit dans l'eau ?" } },
+      { hint: "🏜️", ansRow: ANIMAL_ROWS[30], optRows: [ANIMAL_ROWS[30], ANIMAL_ROWS[22], ANIMAL_ROWS[35]],
+        q: { tr:"Çölde hangisi yürür?", en:"Which walks in desert?", de:"Wer läuft in der Wüste?", es:"¿Cuál anda en el desierto?", zh:"哪个在沙漠走？", hi:"रेगिस्तान में कौन चलता है?", ru:"Кто идёт по пустыне?", it:"Chi cammina nel deserto?", fr:"Qui marche au désert ?" } },
+      { hint: "❄️", ansRow: ANIMAL_ROWS[64], optRows: [ANIMAL_ROWS[64], ANIMAL_ROWS[9], ANIMAL_ROWS[12]],
+        q: { tr:"Buzda hangisi yaşar?", en:"Which lives on ice?", de:"Wer lebt im Eis?", es:"¿Cuál vive en el hielo?", zh:"哪个住在冰上？", hi:"बर्फ़ में कौन रहता है?", ru:"Кто живёт на льду?", it:"Chi vive sul ghiaccio?", fr:"Qui vit sur la glace ?" } },
+      { hint: "🌳", ansRow: ANIMAL_ROWS[24], optRows: [ANIMAL_ROWS[24], ANIMAL_ROWS[36], ANIMAL_ROWS[18]],
+        q: { tr:"Ormanda hangisi tırmanır?", en:"Which climbs trees?", de:"Wer klettert auf Bäume?", es:"¿Cuál trepa árboles?", zh:"哪个会爬树？", hi:"पेड़ पर कौन चढ़ता है?", ru:"Кто лазает по деревьям?", it:"Chi sale sugli alberi?", fr:"Qui grimpe aux arbres ?" } }
+    ];
+
+    const LEVEL_TARGETS = [8, 10, 8, 8, 8, 8, 8, 8, 8, 8];
+    const TROPHIES = ["🏆", "🥇", "🎖️", "👑", "🌈", "💎"];
+    const SAVE_KEY = "minik_kasif_9lang_v2";
+
+    function detectDeviceLanguage() {
+      const supported = Object.keys(LANGS);
+      const candidates = Array.isArray(navigator.languages) && navigator.languages.length
+        ? navigator.languages
+        : [navigator.language || "en"];
+
+      for (const raw of candidates) {
+        const base = String(raw || "").toLowerCase().split("-")[0];
+        if (base === "zh") return "zh";
+        if (supported.includes(base)) return base;
+      }
+      return "en";
+    }
+
+    function freshState() {
+      return {
+        lang: detectDeviceLanguage(),
+        unlockedLevel: 1,
+        currentLevel: 1,
+        lives: 3,
+        maxLives: 5,
+        stars: 0,
+        correctTotal: 0,
+        trophies: [],
+        soundOn: true,
+        progress: {}
+      };
+    }
+
+    let st = loadState();
+    let curQ = null;
+    let lastSay = "";
+    let busy = false;
+    let audioCtx = null;
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(SAVE_KEY);
+        const parsed = raw ? JSON.parse(raw) : {};
+        const init = freshState();
+        const lang = parsed.lang && LANGS[parsed.lang] ? parsed.lang : init.lang;
+        return { ...init, ...parsed, lang };
+      } catch {
+        return freshState();
+      }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(SAVE_KEY, JSON.stringify(st));
+      } catch {}
+    }
+
+    function tPack() {
+      return LANGS[st.lang] || LANGS.en;
+    }
+
+    function getPraiseForCount(correctCount) {
+      const list = tPack().praises;
+      // 1. doğru -> index 0 (Aferin), 2. doğru -> index 1 (Harika), 3. doğru -> index 2 (Mükemmel), sonra döngü
+      const idx = Math.max(0, (correctCount - 1) % list.length);
+      return list[idx];
+    }
+
+    function getAudio() {
+      if (!st.soundOn) return null;
+      if (!audioCtx) {
+        const Ctx = window.AudioContext || window.webkitAudioContext;
+        if (Ctx) audioCtx = new Ctx();
+      }
+      if (audioCtx && audioCtx.state === "suspended") {
+        audioCtx.resume().catch(() => {});
+      }
+      return audioCtx;
+    }
+
+    function tone(freq, dur, delay = 0, type = "sine", vol = 0.14) {
+      const ctx = getAudio();
+      if (!ctx) return;
+      const o = ctx.createOscillator();
+      const g = ctx.createGain();
+      o.type = type;
+      o.frequency.setValueAtTime(freq, ctx.currentTime + delay);
+      g.gain.setValueAtTime(0.001, ctx.currentTime + delay);
+      g.gain.exponentialRampToValueAtTime(vol, ctx.currentTime + delay + 0.02);
+      g.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + delay + dur);
+      o.connect(g);
+      g.connect(ctx.destination);
+      o.start(ctx.currentTime + delay);
+      o.stop(ctx.currentTime + delay + dur + 0.02);
+    }
+
+    function sfxOk() {
+      tone(523.25, 0.12, 0, "triangle", 0.15);
+      tone(659.25, 0.12, 0.1, "triangle", 0.15);
+      tone(783.99, 0.22, 0.2, "triangle", 0.17);
+    }
+
+    function sfxNo() {
+      tone(250, 0.15, 0, "sine", 0.13);
+      tone(200, 0.18, 0.13, "sine", 0.13);
+    }
+
+    function sfxBonus() {
+      [523.25, 659.25, 783.99, 1046.5].forEach((f, i) => tone(f, 0.15, i * 0.08, "triangle", 0.16));
+    }
+
+    function say(text) {
+      lastSay = text;
+      if (!st.soundOn || !("speechSynthesis" in window)) return;
+      try {
+        window.speechSynthesis.cancel();
+        const u = new SpeechSynthesisUtterance(text);
+        u.lang = tPack().tts;
+        u.rate = 0.94;
+        u.pitch = 1.08;
+        window.speechSynthesis.speak(u);
+      } catch {}
+    }
+
+    function confetti(n = 24) {
+      const cols = ["#0ea5e9", "#22c55e", "#eab308", "#f97316", "#a855f7", "#ec4899"];
+      for (let i = 0; i < n; i++) {
+        const d = document.createElement("div");
+        d.className = "confetti";
+        d.style.left = Math.random() * 100 + "vw";
+        d.style.background = cols[i % cols.length];
+        d.style.animationDuration = (1.2 + Math.random() * 1) + "s";
+        document.body.appendChild(d);
+        setTimeout(() => d.remove(), 2400);
+      }
+    }
+
+    let toastTimer = null;
+    function toast(title, sub, gold = false) {
+      const el = document.getElementById("toastBanner");
+      document.getElementById("toastTitle").textContent = title;
+      document.getElementById("toastSub").textContent = sub;
+      el.classList.toggle("gold", gold);
+      el.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.remove("show"), gold ? 1800 : 1200);
+    }
+
+    function shuffle(arr) {
+      const a = [...arr];
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    }
+
+    function makeQuestion(levelId, pIdx, target) {
+      const tp = tPack();
+      const ratio = target > 1 ? pIdx / (target - 1) : 0;
+
+      if (levelId === 1) {
+        const pool = ANIMAL_ROWS.slice(0, 25);
+        const ansRow = pool[Math.floor(Math.random() * pool.length)];
+        const ansName = getAnimalName(ansRow, st.lang);
+        const dist = shuffle(pool.filter((r) => r[1] !== ansRow[1])).slice(0, 2);
+        return {
+          title: tp.qShadow(ansName),
+          say: ansName,
+          drag: true,
+          art: () => `<div style="font-size:4.2rem;">${ansRow[0]}</div>`,
+          label: ansName,
+          choices: shuffle([ansRow, ...dist]).map((r) => ({
+            label: getAnimalName(r, st.lang),
+            ok: r[1] === ansRow[1],
+            art: () => `<div style="font-size:3rem;filter:brightness(0) opacity(0.75);">${r[0]}</div>`
+          }))
+        };
+      }
+
+      if (levelId === 2) {
+        const center = Math.min(99, Math.floor(ratio * 85) + Math.floor(Math.random() * 14));
+        const start = Math.max(0, center - 12);
+        const pool = ANIMAL_ROWS.slice(start, Math.min(100, start + 25));
+        const ansRow = pool[Math.floor(Math.random() * pool.length)];
+        const ansName = getAnimalName(ansRow, st.lang);
+        const part = PART_TRANSFORMS[(ANIMAL_ROWS.indexOf(ansRow)) % 3];
+        const qText = part.key === "ear" ? tp.qEar : part.key === "eye" ? tp.qEye : tp.qMouth;
+        const tagText = part.key === "ear" ? tp.tagEar : part.key === "eye" ? tp.tagEye : tp.tagMouth;
+        const dist = shuffle(ANIMAL_ROWS.filter((r) => r[1] !== ansRow[1])).slice(0, 2);
+
+        return {
+          title: qText,
+          say: qText,
+          drag: false,
+          art: () => `
+            <div style="width:116px;height:116px;border-radius:22px;overflow:hidden;background:#fff;border:2px solid #93c5fd;display:flex;align-items:center;justify-content:center;">
+              <div style="font-size:3.8rem;transform:${part.t};">${ansRow[0]}</div>
+            </div>
+          `,
+          label: tagText,
+          choices: shuffle([ansRow, ...dist]).map((r) => ({
+            label: getAnimalName(r, st.lang),
+            ok: r[1] === ansRow[1],
+            art: () => `<div style="font-size:3rem;">${r[0]}</div>`
+          }))
+        };
+      }
+
+      if (levelId === 3) {
+        const ansRow = OBJ_3_ROWS[Math.floor(Math.random() * OBJ_3_ROWS.length)];
+        const ansName = getAnimalName(ansRow, st.lang);
+        const dist = shuffle(OBJ_3_ROWS.filter((r) => r[1] !== ansRow[1])).slice(0, 2);
+        return {
+          title: tp.qWhich(ansName),
+          say: ansName,
+          drag: true,
+          art: () => `<div style="font-size:3.8rem;">${ansRow[0]}</div>`,
+          label: ansName,
+          choices: shuffle([ansRow, ...dist]).map((r) => ({
+            label: getAnimalName(r, st.lang),
+            ok: r[1] === ansRow[1],
+            art: () => `<div style="font-size:2.9rem;">${r[0]}</div>`
+          }))
+        };
+      }
+
+      if (levelId === 4) {
+        const item = FUNC_4_ITEMS[Math.floor(Math.random() * FUNC_4_ITEMS.length)];
+        const qText = item.q[st.lang] || item.q.en;
+        const ansRow = item.opts[item.ansIdx];
+        return {
+          title: qText,
+          say: qText,
+          drag: false,
+          art: () => `<div style="font-size:3.8rem;">${item.hint}</div>`,
+          label: tp.levels[3].short,
+          choices: shuffle(item.opts).map((r) => ({
+            label: getAnimalName(r, st.lang),
+            ok: r[1] === ansRow[1],
+            art: () => `<div style="font-size:2.9rem;">${r[0]}</div>`
+          }))
+        };
+      }
+
+      if (levelId === 5) {
+        const ansRow = VEH_5_ROWS[Math.floor(Math.random() * VEH_5_ROWS.length)];
+        const ansName = getAnimalName(ansRow, st.lang);
+        const dist = shuffle(VEH_5_ROWS.filter((r) => r[1] !== ansRow[1])).slice(0, 2);
+        return {
+          title: tp.qWhich(ansName),
+          say: ansName,
+          drag: true,
+          art: () => `<div style="font-size:3.8rem;">${ansRow[0]}</div>`,
+          label: ansName,
+          choices: shuffle([ansRow, ...dist]).map((r) => ({
+            label: getAnimalName(r, st.lang),
+            ok: r[1] === ansRow[1],
+            art: () => `<div style="font-size:2.9rem;">${r[0]}</div>`
+          }))
+        };
+      }
+
+      if (levelId === 6) {
+        const item = HAB_6_ITEMS[Math.floor(Math.random() * HAB_6_ITEMS.length)];
+        const qText = item.q[st.lang] || item.q.en;
+        const ansRow = item.opts[item.ansIdx];
+        return {
+          title: qText,
+          say: qText,
+          drag: false,
+          art: () => `<div style="font-size:3.8rem;">${item.hint}</div>`,
+          label: tp.levels[5].short,
+          choices: shuffle(item.opts).map((r) => ({
+            label: getAnimalName(r, st.lang),
+            ok: r[1] === ansRow[1],
+            art: () => `<div style="font-size:2.9rem;">${r[0]}</div>`
+          }))
+        };
+      }
+
+      if (levelId === 7) {
+        const cIdxMap = { tr: 2, en: 3, de: 4, es: 5, zh: 6, hi: 7, ru: 8, it: 9, fr: 10 };
+        const ci = cIdxMap[st.lang] || 3;
+        const ansRow = COLOR_7_ROWS[Math.floor(Math.random() * COLOR_7_ROWS.length)];
+        const ansName = ansRow[ci];
+        const dist = shuffle(COLOR_7_ROWS.filter((r) => r[2] !== ansRow[2])).slice(0, 2);
+        return {
+          title: tp.qColor(ansName),
+          say: ansName,
+          drag: false,
+          art: () => `<div style="width:94px;height:94px;border-radius:24px;background:${ansRow[0]};border:3px solid #fff;box-shadow:0 6px 14px rgba(0,0,0,0.12);"></div>`,
+          label: ansName,
+          choices: shuffle([ansRow, ...dist]).map((r) => ({
+            label: r[ci],
+            ok: r[2] === ansRow[2],
+            art: () => `<div style="width:58px;height:58px;border-radius:50%;background:${r[0]};border:3px solid #fff;box-shadow:0 3px 8px rgba(0,0,0,0.12);display:flex;align-items:center;justify-content:center;font-size:1.5rem;">${r[1]}</div>`
+          }))
+        };
+      }
+
+      if (levelId === 8) {
+        const ansRow = SHAPE_8_ROWS[Math.floor(Math.random() * SHAPE_8_ROWS.length)];
+        const ansName = getAnimalName(ansRow, st.lang);
+        const dist = shuffle(SHAPE_8_ROWS.filter((r) => r[1] !== ansRow[1])).slice(0, 2);
+        return {
+          title: tp.qShape(ansName),
+          say: ansName,
+          drag: false,
+          art: () => `<div style="font-size:3.8rem;">${ansRow[0]}</div>`,
+          label: ansName,
+          choices: shuffle([ansRow, ...dist]).map((r) => ({
+            label: getAnimalName(r, st.lang),
+            ok: r[1] === ansRow[1],
+            art: () => `<div style="font-size:2.9rem;">${r[0]}</div>`
+          }))
+        };
+      }
+
+      if (levelId === 9) {
+        const ansRow = FOOD_9_ROWS[Math.floor(Math.random() * FOOD_9_ROWS.length)];
+        const ansName = getAnimalName(ansRow, st.lang);
+        const dist = shuffle(FOOD_9_ROWS.filter((r) => r[1] !== ansRow[1])).slice(0, 2);
+        return {
+          title: tp.qWhich(ansName),
+          say: ansName,
+          drag: true,
+          art: () => `<div style="font-size:3.8rem;">${ansRow[0]}</div>`,
+          label: ansName,
+          choices: shuffle([ansRow, ...dist]).map((r) => ({
+            label: getAnimalName(r, st.lang),
+            ok: r[1] === ansRow[1],
+            art: () => `<div style="font-size:2.9rem;">${r[0]}</div>`
+          }))
+        };
+      }
+
+      const item = NAT_10_ITEMS[Math.floor(Math.random() * NAT_10_ITEMS.length)];
+      const qText = item.q[st.lang] || item.q.en;
+      return {
+        title: qText,
+        say: qText,
+        drag: false,
+        art: () => `<div style="font-size:3.8rem;">${item.hint}</div>`,
+        label: tp.levels[9].short,
+        choices: shuffle(item.optRows).map((r) => ({
+          label: getAnimalName(r, st.lang),
+          ok: r[1] === item.ansRow[1],
+          art: () => `<div style="font-size:2.9rem;">${r[0]}</div>`
+        }))
+      };
+    }
+
+    function renderHud() {
+      const tp = tPack();
+      document.getElementById("langSelect").value = st.lang;
+      document.getElementById("heartsIcons").textContent = "❤️".repeat(Math.max(0, st.lives)) || "💔";
+      document.getElementById("livesNum").textContent = st.lives;
+      document.getElementById("starsNum").textContent = st.stars;
+
+      const mod = st.correctTotal % 10;
+      document.getElementById("chestTxt").textContent = `${mod}/10`;
+      document.getElementById("chestBar").style.width = `${(mod / 10) * 100}%`;
+
+      document.getElementById("btnSound").textContent = st.soundOn ? tp.soundOn : tp.soundOff;
+      document.getElementById("btnSpeak").textContent = tp.speak;
+      document.getElementById("btnReset").textContent = tp.reset;
+      document.getElementById("btnRestartLevel").textContent = tp.restart;
+
+      document.getElementById("trophyLine").textContent = st.trophies.length
+        ? `${tp.trophiesLabel}: ${st.trophies.join(" ")}`
+        : tp.trophiesEmpty;
+    }
+
+    function renderLevels() {
+      const tp = tPack();
+      const bar = document.getElementById("levelsBar");
+      bar.innerHTML = "";
+      tp.levels.forEach((lvlObj, i) => {
+        const id = i + 1;
+        const locked = id > st.unlockedLevel;
+        const active = id === st.currentLevel;
+        const done = id < st.unlockedLevel;
+        const b = document.createElement("button");
+        b.type = "button";
+        b.className = `lvl-chip ${locked ? "locked" : ""} ${active ? "active" : ""} ${done ? "done" : ""}`;
+        b.textContent = `${locked ? "🔒" : done ? "✅" : "⭐"} ${lvlObj.short}`;
+        b.addEventListener("click", () => {
+          if (locked) {
+            b.classList.remove("shake");
+            void b.offsetWidth;
+            b.classList.add("shake");
+            sfxNo();
+            toast(tp.lockedTitle, tp.lockedDesc(id - 1), false);
+            return;
+          }
+          st.currentLevel = id;
+          saveState();
+          nextRound();
+        });
+        bar.appendChild(b);
+      });
+    }
+
+    function nextRound() {
+      renderHud();
+      renderLevels();
+
+      const tp = tPack();
+      const id = st.currentLevel;
+      const lvlObj = tp.levels[id - 1] || tp.levels[0];
+      const target = LEVEL_TARGETS[id - 1] || 8;
+      const p = st.progress[id] || 0;
+
+      document.getElementById("lvlBadge").textContent = `${lvlObj.short} • ${lvlObj.title}`;
+      document.getElementById("qSub").textContent = `${tp.progress}: ${p} / ${target}`;
+
+      curQ = makeQuestion(id, p, target);
+      document.getElementById("qTitle").textContent = curQ.title;
+      document.getElementById("targetArt").innerHTML = curQ.art();
+      document.getElementById("targetLabel").textContent = curQ.label;
+
+      const tBox = document.getElementById("targetBox");
+      tBox.classList.toggle("draggable", Boolean(curQ.drag));
+      document.getElementById("targetHint").textContent = curQ.drag ? tp.dragHint : tp.pickHint;
+
+      const col = document.getElementById("choicesCol");
+      col.innerHTML = "";
+      curQ.choices.forEach((ch, idx) => {
+        const tile = document.createElement("button");
+        tile.type = "button";
+        tile.className = "choice-tile";
+        tile.dataset.idx = idx;
+        tile.innerHTML = `${ch.art()}<div class="choice-name">${ch.label}</div>`;
+        tile.addEventListener("click", () => pickChoice(ch, tile));
+        col.appendChild(tile);
+      });
+
+      bindDrag(tBox);
+      say(curQ.say);
+    }
+
+    function bindDrag(box) {
+      box.onpointerdown = null;
+      box.style.transform = "";
+      if (!curQ.drag) return;
+
+      box.onpointerdown = (e) => {
+        if (e.button !== 0 && e.pointerType === "mouse") return;
+        const sx = e.clientX;
+        const sy = e.clientY;
+        let dragged = false;
+        box.setPointerCapture(e.pointerId);
+        box.style.zIndex = "15";
+
+        const move = (ev) => {
+          const dx = ev.clientX - sx;
+          const dy = ev.clientY - sy;
+          if (Math.hypot(dx, dy) > 10) dragged = true;
+          box.style.transform = `translate(${dx}px, ${dy}px)`;
+          document.querySelectorAll(".choice-tile").forEach((el) => {
+            const r = el.getBoundingClientRect();
+            const over = ev.clientX >= r.left && ev.clientX <= r.right && ev.clientY >= r.top && ev.clientY <= r.bottom;
+            el.classList.toggle("drag-over", over);
+          });
+        };
+
+        const up = (ev) => {
+          box.releasePointerCapture(e.pointerId);
+          box.removeEventListener("pointermove", move);
+          box.removeEventListener("pointerup", up);
+          box.style.transform = "";
+          box.style.zIndex = "";
+
+          let hit = null;
+          document.querySelectorAll(".choice-tile").forEach((el) => {
+            const r = el.getBoundingClientRect();
+            const over = ev.clientX >= r.left && ev.clientX <= r.right && ev.clientY >= r.top && ev.clientY <= r.bottom;
+            el.classList.remove("drag-over");
+            if (over) hit = el;
+          });
+
+          if (dragged && hit) {
+            pickChoice(curQ.choices[Number(hit.dataset.idx)], hit);
+          }
+        };
+
+        box.addEventListener("pointermove", move);
+        box.addEventListener("pointerup", up);
+      };
+    }
+
+    function pickChoice(ch, tile) {
+      if (busy) return;
+      busy = true;
+      const tp = tPack();
+
+      if (ch.ok) {
+        tile.classList.add("ok");
+        sfxOk();
+        confetti(24);
+
+        st.stars += 1;
+        st.correctTotal += 1;
+        const praise = getPraiseForCount(st.correctTotal);
+
+        const id = st.currentLevel;
+        const target = LEVEL_TARGETS[id - 1] || 8;
+        const nextP = (st.progress[id] || 0) + 1;
+        st.progress[id] = nextP;
+
+        let note = tp.starPlus;
+        let gold = false;
+
+        if (st.correctTotal % 5 === 0) {
+          gold = true;
+          if (st.lives < st.maxLives) {
+            st.lives += 1;
+            note += ` • ${tp.lifePlus}`;
+          } else {
+            note += ` • ${tp.lifeFull}`;
+          }
+        }
+
+        if (st.correctTotal % 10 === 0) {
+          gold = true;
+          const tr = TROPHIES[st.trophies.length % TROPHIES.length];
+          st.trophies.push(tr);
+          note += ` • ${tp.chestOpen(tr)}`;
+        }
+
+        saveState();
+        renderHud();
+        toast(tp.praiseBanner(praise, ch.label), note, gold);
+        say(tp.praiseSpeech(praise, ch.label));
+
+        setTimeout(() => {
+          busy = false;
+          if (nextP >= target) {
+            finishLevel(id);
+          } else {
+            nextRound();
+          }
+        }, 1200);
+      } else {
+        tile.classList.add("no");
+        sfxNo();
+        st.lives = Math.max(0, st.lives - 1);
+        saveState();
+        renderHud();
+
+        if (st.lives <= 0) {
+          setTimeout(() => {
+            busy = false;
+            showModal("🌟", tp.gameOverTitle, tp.gameOverDesc, tp.playAgain, () => {
+              st.lives = 3;
+              st.progress[st.currentLevel] = 0;
+              saveState();
+              hideModal();
+              nextRound();
+            });
+          }, 450);
+        } else {
+          toast(tp.tryAgain, tp.lifeLost, false);
+          setTimeout(() => {
+            tile.classList.remove("no");
+            busy = false;
+          }, 600);
+        }
+      }
+    }
+
+    function finishLevel(id) {
+      const tp = tPack();
+      confetti(40);
+      sfxBonus();
+      if (id < 10 && st.unlockedLevel < id + 1) {
+        st.unlockedLevel = id + 1;
+      }
+      saveState();
+      renderLevels();
+
+      if (id < 10) {
+        showModal("🎉", tp.lvlDoneTitle(id), tp.lvlDoneDesc(id + 1), tp.nextLvlBtn(id + 1), () => {
+          st.currentLevel = id + 1;
+          saveState();
+          hideModal();
+          nextRound();
+        });
+      } else {
+        showModal("👑", tp.allDoneTitle, tp.allDoneDesc, tp.backFirstBtn, () => {
+          st.currentLevel = 1;
+          saveState();
+          hideModal();
+          nextRound();
+        });
+      }
+    }
+
+    function showModal(emoji, title, desc, btnLabel, fn) {
+      document.getElementById("mEmoji").textContent = emoji;
+      document.getElementById("mTitle").textContent = title;
+      document.getElementById("mDesc").textContent = desc;
+      const b = document.getElementById("mBtn");
+      b.textContent = btnLabel;
+      b.onclick = fn;
+      document.getElementById("modalBg").classList.add("open");
+    }
+
+    function hideModal() {
+      document.getElementById("modalBg").classList.remove("open");
+    }
+
+    document.getElementById("langSelect").addEventListener("change", (e) => {
+      const chosen = e.target.value;
+      if (LANGS[chosen]) {
+        st.lang = chosen;
+        document.documentElement.lang = chosen;
+        saveState();
+        nextRound();
+      }
+    });
+
+    document.getElementById("btnSound").addEventListener("click", () => {
+      st.soundOn = !st.soundOn;
+      saveState();
+      renderHud();
+      if (st.soundOn && lastSay) say(lastSay);
+    });
+
+    document.getElementById("btnSpeak").addEventListener("click", () => {
+      if (lastSay) say(lastSay);
+    });
+
+    document.getElementById("btnRestartLevel").addEventListener("click", () => {
+      st.progress[st.currentLevel] = 0;
+      if (st.lives < 3) st.lives = 3;
+      saveState();
+      nextRound();
+    });
+
+    document.getElementById("btnReset").addEventListener("click", () => {
+      const keepLang = st.lang;
+      st = { ...freshState(), lang: keepLang };
+      saveState();
+      nextRound();
+      toast(tPack().reset, tPack().resetToast, false);
+    });
+
+    document.documentElement.lang = st.lang;
+    nextRound();
+  </script>
+</body>
+</html>
